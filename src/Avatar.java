@@ -9,7 +9,7 @@ import com.google.gson.*;
 
 final class Avatar extends JComponent {
     BufferedImage skin;boolean slim,follow=true;double yaw=-.24,pitch=.07;String identity="";
-    BufferedImage hat,cape; String pin="", title=""; double zoom=1, turn=0; boolean studio;
+    BufferedImage cape; String hat="", pin="", title=""; double zoom=1, turn=0; boolean studio;
     final javax.swing.Timer motion=new javax.swing.Timer(45,e->track());
     Avatar(){setPreferredSize(new Dimension(160,145));}
     public void addNotify(){super.addNotify();motion.start();}
@@ -46,11 +46,14 @@ final class Avatar extends JComponent {
     java.util.List<Layer> layers;
     double bodyAngle;
     void block(Graphics2D g,double cx,double cy,int w,int h,int d,int u,int v,double a,double p,Color color,double expand){
+        box(g,cx,cy,w,h,d,u,v,a,p,color,expand,skin);
+    }
+    private void box(Graphics2D g,double cx,double cy,int w,int h,int d,int u,int v,double a,double p,Color color,double expand,BufferedImage texture){
         V center=transform(cx,0,0,bodyAngle,0);
         cx=center.x;
         double x=w/2.+expand,y=h/2.+expand,z=d/2.+expand;V[] pts=new V[8];
         for(int i=0;i<8;i++)pts[i]=transform((i%2==0?-x:x),((i&2)==0?-y:y),((i&4)==0?-z:z),a,p);
-        int[][] faces={{4,5,6,u+d,v+d,w,h},{0,4,2,u,v+d,d,h},{5,1,7,u+d+w,v+d,d,h},{0,1,4,u+d,v,w,d},{6,7,2,u+d+w,v,w,d}};
+        int[][] faces={{4,5,6,u+d,v+d,w,h},{0,4,2,u,v+d,d,h},{5,1,7,u+d+w,v+d,d,h},{0,1,4,u+d,v,w,d},{1,0,3,u+2*d+w,v+d,w,h},{6,7,2,u+d+w,v,w,d}};
         for(int j=0;j<faces.length;j++){int[] f=faces[j];V tl=pts[f[0]],tr=pts[f[1]],bl=pts[f[2]];
             double ax=tr.x-tl.x,ay=tr.y-tl.y,bx=bl.x-tl.x,by=bl.y-tl.y;if(ax*by-ay*bx<=.001)continue;
             var at=new AffineTransform(ax/f[5],ay/f[5],bx/f[6],by/f[6],cx+tl.x,cy+tl.y);
@@ -58,10 +61,13 @@ final class Avatar extends JComponent {
             double depth=center.z+(tl.z+tr.z+bl.z)/3.;
             layers.add(new Layer(depth,()->{
                 var face=(Graphics2D)g.create();face.transform(at);
-                if(skin!=null&&f[3]+f[5]<=64&&f[4]+f[6]<=skin.getHeight())
-                    face.drawImage(skin,0,0,f[5],f[6],f[3],f[4],f[3]+f[5],f[4]+f[6],null);
-                else if(expand==0){face.setColor(side==0?color:color.darker());face.fillRect(0,0,f[5],f[6]);}
-                if(skin!=null&&expand==0&&side!=0){face.setColor(new Color(0,0,0,40));face.fillRect(0,0,f[5],f[6]);}
+                if(expand==0){
+                    face.setColor(texture==null&&side!=0?color.darker():color);
+                    face.fillRect(0,0,f[5],f[6]);
+                }
+                if(texture!=null&&f[3]+f[5]<=texture.getWidth()&&f[4]+f[6]<=texture.getHeight())
+                    face.drawImage(texture,0,0,f[5],f[6],f[3],f[4],f[3]+f[5],f[4]+f[6],null);
+                if(texture!=null&&expand==0&&side!=0){face.setColor(new Color(0,0,0,40));face.fillRect(0,0,f[5],f[6]);}
                 face.dispose();
             }));
         }
@@ -74,6 +80,24 @@ final class Avatar extends JComponent {
             draw.scale(Math.cos(angle)*w/image.getWidth(),h/image.getHeight());
             draw.drawImage(image,0,0,null);draw.dispose();
         }));
+    }
+    private void drawHat(Graphics2D g,double angle){
+        switch(hat){
+            case "hood" -> {
+                box(g,0,-.5,10,3,10,0,0,angle,pitch,new Color(130,182,221),0,null);
+                box(g,0,-2.5,8,2,8,0,0,angle,pitch,new Color(174,215,241),0,null);
+            }
+            case "mushroom" -> {
+                box(g,0,-.5,13,2,13,0,0,angle,pitch,new Color(217,110,126),0,null);
+                box(g,0,-2.5,10,3,10,0,0,angle,pitch,new Color(239,139,134),0,null);
+                box(g,0,-4.5,6,1,6,0,0,angle,pitch,new Color(255,180,144),0,null);
+            }
+            case "top_hat" -> {
+                box(g,0,0,12,1,12,0,0,angle,pitch,new Color(41,35,54),0,null);
+                box(g,0,-1,8,1,8,0,0,angle,pitch,new Color(157,66,73),0,null);
+                box(g,0,-4,8,5,8,0,0,angle,pitch,new Color(49,40,63),0,null);
+            }
+        }
     }
     protected void paintComponent(Graphics gr){var g=(Graphics2D)gr.create();int w=getWidth(),h=getHeight();
         g.setPaint(new RadialGradientPaint(w*.5f,h*.55f,Math.max(1,h*.6f),new float[]{0,1},new Color[]{new Color(44,81,78),Look.INK}));g.fillRect(0,0,w,h);
@@ -90,7 +114,7 @@ final class Avatar extends JComponent {
         if(modern){block(g,0,14,8,12,4,16,32,body,0,Look.MINT,.18);block(g,-4-arm/2.,14,arm,12,4,40,32,body,0,Look.MUTED,.18);block(g,4+arm/2.,14,arm,12,4,48,48,body,0,Look.MUTED,.18);block(g,-2,26,4,12,4,0,32,body,0,Look.PANEL,.15);block(g,2,26,4,12,4,0,48,body,0,Look.PANEL,.15);}
         block(g,0,4,8,8,8,0,0,body+yaw,pitch,Look.GOLD,0);
         if(skin!=null)block(g,0,4,8,8,8,32,0,body+yaw,pitch,Look.GOLD,.38);
-        if(hat!=null)accessory(g,hat,-5,-4,4.4,10,10.0*hat.getHeight()/hat.getWidth(),body+yaw);
+        drawHat(g,body+yaw);
         if(!pin.isEmpty()&&Math.cos(body)>0){
             V pinCenter=transform(2,10,2.3,body,0);
             layers.add(new Layer(pinCenter.z,()->{

@@ -112,7 +112,7 @@ final class Wardrobe extends JDialog {
     void preview(){
         avatar.skin=steve;
         if(!skin.isEmpty())try{avatar.skin=ImageIO.read(new ByteArrayInputStream(Base64.getDecoder().decode(skin)));}catch(IOException ignored){}
-        avatar.hat=artwork.get(selected("hat"));avatar.cape=artwork.get(selected("cape"));avatar.pin=selected("accessory");avatar.title=name(selected("title"));avatar.repaint();
+        avatar.hat=selected("hat");avatar.cape=artwork.get(selected("cape"));avatar.pin=selected("accessory");avatar.title=name(selected("title"));avatar.repaint();
     }
     void draw(){
         tabs.removeAll();rows.removeAll();

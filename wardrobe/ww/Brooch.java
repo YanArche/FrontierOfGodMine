@@ -26,11 +26,15 @@ public final class Brooch extends RenderLayer<AbstractClientPlayer,PlayerModel<A
     }
     public void render(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,float limb,float distance,float tick,float age,float head,float pitch){
         if(player.isInvisible()||player.isSpectator())return;
-        var look=Client.lookup(player);if(look==null||look.accessory().isEmpty())return;
+        renderPin(getParentModel(),pose,buffers,light,Client.lookup(player),player.level(),player.getId());
+    }
+    static void renderPin(PlayerModel<AbstractClientPlayer> model,PoseStack pose,MultiBufferSource buffers,int light,
+        Client.Look look,net.minecraft.world.level.Level level,int seed){
+        if(look==null||look.accessory().isEmpty())return;
         Item item=look.accessory().equals("amethyst")?Items.AMETHYST_SHARD:Items.COPPER_INGOT;
         pose.pushPose();
-        try{getParentModel().body.translateAndRotate(pose);pose.translate(.15,.19,-.22);pose.scale(.16f,-.16f,.16f);
-            Minecraft.getInstance().getItemRenderer().renderStatic(item.getDefaultInstance(),ItemDisplayContext.FIXED,light,OverlayTexture.NO_OVERLAY,pose,buffers,player.level(),player.getId());
+        try{model.body.translateAndRotate(pose);pose.translate(.15,.19,-.22);pose.scale(.16f,-.16f,.16f);
+            Minecraft.getInstance().getItemRenderer().renderStatic(item.getDefaultInstance(),ItemDisplayContext.FIXED,light,OverlayTexture.NO_OVERLAY,pose,buffers,level,seed);
         }finally{pose.popPose();}
     }
 }

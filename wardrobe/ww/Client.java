@@ -96,12 +96,31 @@ public class Client {
             com.mojang.logging.LogUtils.getLogger().warn("Could not update the WoidWatch server entry",failure);
         }
     }
+    @SubscribeEvent public static void connectCommunity(ScreenEvent.Opening event){
+        if(!(event.getCurrentScreen() instanceof net.minecraft.client.gui.screens.TitleScreen parent)
+            ||!(event.getNewScreen() instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen))return;
+        event.setCanceled(true);
+        var mc=Minecraft.getInstance();
+        mc.tell(()->{
+            String address=System.getProperty("woidwatch.community","");
+            if(address.isBlank()){
+                mc.setScreen(new net.minecraft.client.gui.screens.ConfirmScreen(ignored->mc.setScreen(parent),
+                    Component.literal("Сервер Frontier недоступен"),Component.literal("Лаунчер пока не получил адрес сервера.")));
+                return;
+            }
+            net.minecraft.client.gui.screens.ConnectScreen.startConnecting(parent,mc,
+                net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(address),
+                new net.minecraft.client.multiplayer.ServerData("Frontier of God",address,
+                    net.minecraft.client.multiplayer.ServerData.Type.OTHER),false,null);
+        });
+    }
     @SubscribeEvent public static void preview(ScreenEvent.Render.Post event){
         if(!(event.getScreen() instanceof net.minecraft.client.gui.screens.TitleScreen))return;
         var mc=Minecraft.getInstance();
         var look=lookup(mc.getUser().getName());
         if(look==null||event.getScreen().width<270)return;
-        MenuAvatar.draw(event.getGuiGraphics(),look,event.getScreen().width/6,event.getScreen().height/2-28,2);
+        MenuAvatar.draw(event.getGuiGraphics(),look,event.getScreen().width/6,event.getScreen().height/2-48,25,
+            -18+Math.clamp((event.getMouseX()-event.getScreen().width/6)*.18f,-30,30),8);
     }
     @SubscribeEvent public static void menu(ScreenEvent.Init.Post event){
         var screen=event.getScreen();

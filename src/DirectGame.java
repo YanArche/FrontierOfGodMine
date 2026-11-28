@@ -148,6 +148,10 @@ final class DirectGame {
             jvm.add("-Dminecraft.api.session.host="+endpoint);
             jvm.add("-Dminecraft.api.services.host="+endpoint);
         }
+        if(!verifyOnly){
+            try{jvm.add("-Dwoidwatch.community="+Community.refresh());}
+            catch(Exception unavailable){log.accept("Адрес сервера сообщества пока недоступен");}
+        }
         if(!address.isEmpty()){
             if(gameTicket==null)throw new IOException("Для входа на сервер нужен игровой билет WoidWatch.");
             args.add("--quickPlayMultiplayer");args.add(Community.address(address));
@@ -160,6 +164,12 @@ final class DirectGame {
             var cmd=new ArrayList<>(List.of(Frontier.java().toString(),"@"+argfile));cmd.addAll(args);
             log.accept("Запуск Java 21…");
             if(!verifyOnly){
+                Path title=game.resolve("config/fancymenu/customization/frontier_title.txt");
+                if(Files.isRegularFile(title)){
+                    String old=Files.readString(title);
+                    String label=old.replace("label = Сетевая игра","label = Подключиться к серверу");
+                    if(!old.equals(label))Pack.write(title,label);
+                }
                 Path essential=game.resolve("essential/config.toml");
                 if(Files.isRegularFile(essential)){
                     String old=Files.readString(essential);

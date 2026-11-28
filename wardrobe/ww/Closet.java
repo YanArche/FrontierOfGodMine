@@ -6,13 +6,14 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 
 final class Closet extends Hub {
+    float yaw=-20;
     boolean shop,busy;int page;JsonObject state;String message="";
     Closet(Screen parent){super(parent,"Гардероб");}
     protected void init(){if(state==null&&!busy)send(new JsonObject());else drawButtons();}
     void send(JsonObject body){
         if(busy)return;busy=true;message="Синхронизация…";drawButtons();
         Client.api("/desktop/wardrobe",body).whenComplete((result,error)->net.minecraft.client.Minecraft.getInstance().execute(()->{
-            busy=false;if(error==null){state=result;message="";if(minecraft.player!=null)Client.next.remove(minecraft.player.getGameProfile().getName());}
+            busy=false;if(error==null){state=result;message="";Client.next.remove(minecraft.getUser().getName());}
             else message="Гардероб недоступен. Повторите вход в WoidWatch.";if(minecraft.screen==this)drawButtons();
         }));
     }
@@ -37,8 +38,15 @@ final class Closet extends Hub {
         }
         control("Назад",width/2-45,height-22,90,this::onClose);
     }
+    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(button==0&&width>=405&&x<width/2-152){yaw=(float)((yaw+dx*2.5)%360);return true;}
+        return super.mouseDragged(x,y,button,dx,dy);
+    }
     public void render(GuiGraphics g,int mx,int my,float tick){renderPanel(g,mx,my,tick);
         var look=Client.lookup(minecraft.getUser().getName());
-        if(look!=null&&width>=405)MenuAvatar.draw(g,look,42,height/2-30,2);
+        if(look!=null&&width>=405){
+            MenuAvatar.draw(g,look,(width/2-152)/2,height/2-53,25,yaw,8);
+            g.drawCenteredString(font,"Перетащи, чтобы повернуть",(width/2-152)/2,height/2+48,0xffb4d1c9);
+        }
         g.drawCenteredString(font,message,width/2,height-34,0xffffff);}
 }

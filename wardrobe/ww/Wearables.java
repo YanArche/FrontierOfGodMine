@@ -28,11 +28,19 @@ final class Wearables extends RenderLayer<AbstractClientPlayer,PlayerModel<Abstr
         if(player.isInvisible()||player.isSpectator())return;
         Client.Look look=Client.lookup(player);
         if(look==null)return;
+        renderOutfit(getParentModel(),pose,buffers,light,look,
+            player.getItemBySlot(EquipmentSlot.HEAD).isEmpty(),
+            player.isModelPartShown(PlayerModelPart.CAPE)&&!player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA),
+            !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty(),limb,movement);
+    }
+
+    static void renderOutfit(PlayerModel<AbstractClientPlayer> model,PoseStack pose,MultiBufferSource buffers,
+        int light,Client.Look look,boolean showHat,boolean showCape,boolean chestArmor,float limb,float movement){
         Float hatHeight=HAT_HEIGHTS.get(look.hat());
-        if(hatHeight!=null&&player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()){
+        if(hatHeight!=null&&showHat){
             pose.pushPose();
             try{
-                getParentModel().head.translateAndRotate(pose);
+                model.head.translateAndRotate(pose);
                 pose.translate(0,-.37,-.265);
                 VertexConsumer vertices=buffers.getBuffer(RenderType.entityCutoutNoCull(texture(look.hat())));
                 quad(pose.last(),vertices,light,.34f,-hatHeight,.08f);
@@ -42,12 +50,11 @@ final class Wearables extends RenderLayer<AbstractClientPlayer,PlayerModel<Abstr
             }finally{pose.popPose();}
         }
         ResourceLocation cape=CAPES.get(look.cape());
-        if(cape!=null&&player.isModelPartShown(PlayerModelPart.CAPE)
-            &&!player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)){
+        if(cape!=null&&showCape){
             pose.pushPose();
             try{
-                getParentModel().body.translateAndRotate(pose);
-                pose.translate(0,.06,player.getItemBySlot(EquipmentSlot.CHEST).isEmpty()?.17:.25);
+                model.body.translateAndRotate(pose);
+                pose.translate(0,.06,chestArmor?.25:.17);
                 pose.mulPose(Axis.XP.rotationDegrees(8+Math.min(1,movement)*25+
                     (float)Math.sin(limb*.75f)*Math.min(1,movement)*8));
                 VertexConsumer vertices=buffers.getBuffer(RenderType.entityCutoutNoCull(cape));

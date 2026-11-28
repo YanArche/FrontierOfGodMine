@@ -37,5 +37,8 @@ final class Closet extends Hub {
         }
         control("Назад",width/2-45,height-22,90,this::onClose);
     }
-    public void render(GuiGraphics g,int mx,int my,float tick){renderPanel(g,mx,my,tick);g.drawCenteredString(font,message,width/2,height-34,0xffffff);}
+    public void render(GuiGraphics g,int mx,int my,float tick){renderPanel(g,mx,my,tick);
+        var look=Client.lookup(minecraft.getUser().getName());
+        if(look!=null&&width>=405)MenuAvatar.draw(g,look,42,height/2-30,2);
+        g.drawCenteredString(font,message,width/2,height-34,0xffffff);}
 }

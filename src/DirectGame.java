@@ -159,6 +159,14 @@ final class DirectGame {
             Files.write(argfile,jvm.stream().map(s->"\""+s.replace("\\","\\\\").replace("\"","\\\"")+"\"").toList());
             var cmd=new ArrayList<>(List.of(Frontier.java().toString(),"@"+argfile));cmd.addAll(args);
             log.accept("Запуск Java 21…");
+            if(!verifyOnly){
+                Path essential=game.resolve("essential/config.toml");
+                if(Files.isRegularFile(essential)){
+                    String old=Files.readString(essential);
+                    String disabled=old.replaceAll("(?m)^(\\s*enable_essential\\s*=\\s*)true\\b","$1false");
+                    if(!old.equals(disabled))Pack.write(essential,disabled);
+                }
+            }
             var builder=new ProcessBuilder(cmd).directory(game.toFile()).redirectErrorStream(true);
             if(!verifyOnly){
                 try(var resource=DirectGame.class.getResourceAsStream("/woidwatch-wardrobe.jar")){

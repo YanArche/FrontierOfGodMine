@@ -38,14 +38,18 @@ public class Client {
             return JsonParser.parseString(r.body()).getAsJsonObject();});
     }
     public static Look lookup(AbstractClientPlayer player){
+        return lookup(player.getGameProfile().getName());
+    }
+    static Look lookup(String name){
         var mc=Minecraft.getInstance();
         if(ticket==null||!mc.isSameThread())return null;
-        String name=player.getGameProfile().getName();
         if(name==null||!name.matches("[a-zA-Z0-9_]{1,16}"))return null;
         if(next.getOrDefault(name,0L)<System.currentTimeMillis()&&pending.size()<8&&pending.add(name)){
             next.put(name,System.currentTimeMillis()+30000);
             api("/wardrobe/player/"+name,null).whenComplete((data,error)->mc.execute(()->{
-                pending.remove(name);if(error!=null||!data.get("member").getAsBoolean())return;
+                pending.remove(name);
+                if(error!=null){com.mojang.logging.LogUtils.getLogger().warn("WoidWatch skin lookup failed: {}",error.getMessage());return;}
+                if(!data.get("member").getAsBoolean())return;
                 try{ResourceLocation loc=steve;String png=data.get("skin").getAsString();
                     if(!png.isEmpty()){byte[] raw=Base64.getDecoder().decode(png);loc=ResourceLocation.fromNamespaceAndPath("woidwatch_wardrobe","skin/"+name.toLowerCase(Locale.ROOT)+"/"+Integer.toUnsignedString(Arrays.hashCode(raw)));
                         if(!looks.containsKey(name)||!loc.equals(looks.get(name).skin()))mc.getTextureManager().register(loc,new DynamicTexture(NativeImage.read(raw)));
@@ -53,7 +57,7 @@ public class Client {
                     var old=looks.put(name,new Look(loc,data.get("title").getAsString(),data.get("accessory").getAsString(),
                         data.has("hat")?data.get("hat").getAsString():"",data.has("cape")?data.get("cape").getAsString():""));
                     if(old!=null&&!old.skin().equals(loc)&&!old.skin().equals(steve))mc.getTextureManager().release(old.skin());
-                }catch(Exception ignored){}
+                }catch(Exception decodeError){com.mojang.logging.LogUtils.getLogger().warn("WoidWatch skin could not be rendered",decodeError);}
             }));
         }return looks.get(name);
     }
@@ -91,6 +95,13 @@ public class Client {
         }catch(java.io.IOException failure){
             com.mojang.logging.LogUtils.getLogger().warn("Could not update the WoidWatch server entry",failure);
         }
+    }
+    @SubscribeEvent public static void preview(ScreenEvent.Render.Post event){
+        if(!(event.getScreen() instanceof net.minecraft.client.gui.screens.TitleScreen))return;
+        var mc=Minecraft.getInstance();
+        var look=lookup(mc.getUser().getName());
+        if(look==null||event.getScreen().width<270)return;
+        MenuAvatar.draw(event.getGuiGraphics(),look,event.getScreen().width/6,event.getScreen().height/2-28,2);
     }
     @SubscribeEvent public static void menu(ScreenEvent.Init.Post event){
         var screen=event.getScreen();

@@ -1878,7 +1878,7 @@
     },
     "mods/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar": {
       "sha256": "b0a2cba551686031825d5fb7dc845c47efbc8738c79fbd6b0a5948ed421ed058",
-      "server": false,
+      "server": true,
       "repo": "pack/vendor/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar"
     },
     "mods/IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar": {
@@ -2628,7 +2628,7 @@
     },
     "mods/xaeros_waystones_compatibility-NeoForge-1.21.1-2.1.0.jar": {
       "sha256": "fcd0a18f5f5940b31353ee70ddb0194cf1cd9565a8bfc9557c93804e34422b89",
-      "server": false,
+      "server": true,
       "url": "https://edge.forgecdn.net/files/7976/140/xaeros_waystones_compatibility-NeoForge-1.21.1-2.1.0.jar"
     },
     "mods/xaeroworldmap-neoforge-1.21.1-1.47.0.jar": {

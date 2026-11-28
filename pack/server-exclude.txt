@@ -10,7 +10,6 @@ enchdesc-
 essential_
 fancymenu_
 fast-ip-ping-
-grandteleport-
 iris-
 jade-
 jadeaddons-
@@ -28,4 +27,3 @@ sodium-
 sounds-
 xaerominimap-
 xaeroworldmap-
-xaeros_waystones_

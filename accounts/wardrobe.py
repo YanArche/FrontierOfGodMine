@@ -12,7 +12,15 @@ CATALOG = {
     "mechanic": ("title", "Механик"),
     "amethyst": ("accessory", "Аметистовая брошь"),
     "copper": ("accessory", "Медная брошь"),
+    "hood": ("hat", "Дорожный капюшон"),
+    "mushroom": ("hat", "Грибная шляпа"),
+    "top_hat": ("hat", "Цилиндр"),
+    "cape_1": ("cape", "Янтарный плащ"),
+    "cape_2": ("cape", "Бирюзовый плащ"),
+    "cape_3": ("cape", "Плащ ночного неба"),
+    "cape_4": ("cape", "Алый плащ"),
 }
+SLOTS = ("title", "accessory", "hat", "cape")
 
 def skin_png(value):
     if not isinstance(value, str) or len(value) > 48000:
@@ -52,7 +60,10 @@ def install(app, database, digest):
 
     def read(db, name):
         row = db.execute("SELECT data FROM wardrobes WHERE name=?", (name,)).fetchone()
-        return json.loads(row[0]) if row else dict(skin="", title="", accessory="", owned=[], sets={})
+        state = dict.fromkeys(SLOTS, "") | dict(skin="", owned=[], sets={})
+        if row:
+            state.update(json.loads(row[0]))
+        return state
 
     @app.post("/desktop/wardrobe/ticket")
     def wardrobe_ticket():
@@ -70,7 +81,9 @@ def install(app, database, digest):
             if not db.execute("SELECT name FROM password_users WHERE name=? UNION SELECT name FROM users WHERE name=?", (name,name)).fetchone():
                 return jsonify(member=False)
             state = read(db, name)
-        return jsonify(member=True, skin=state["skin"], accessory=state["accessory"], title=CATALOG[state["title"]][1] if state["title"] else "")
+        return jsonify(member=True, skin=state["skin"], accessory=state["accessory"],
+                       hat=state["hat"], cape=state["cape"],
+                       title=CATALOG.get(state["title"], ("title", ""))[1])
 
     @app.post("/desktop/wardrobe")
     def wardrobe():
@@ -92,21 +105,24 @@ def install(app, database, digest):
                     if item not in state["owned"]:
                         abort(403)
                     state[CATALOG[item][0]] = item
-            elif op == "remove" and item in ("title","accessory"):
+            elif op == "remove" and item in SLOTS:
                 state[item] = ""
             elif op == "apply":
-                for slot in ("title", "accessory"):
-                    selected = data.get(slot)
+                selections = {}
+                for slot in SLOTS:
+                    selected = data.get(slot, state[slot]) if slot in ("hat", "cape") else data.get(slot)
                     if not isinstance(selected, str) or (selected and
                         (selected not in state["owned"] or CATALOG.get(selected, (None,))[0] != slot)):
                         abort(403)
-                state.update(title=data["title"], accessory=data["accessory"], skin=skin_png(data.get("skin")))
+                    selections[slot] = selected
+                state.update(selections, skin=skin_png(data.get("skin")))
             elif op == "skin":
                 state["skin"] = skin_png(data.get("skin"))
             elif op in ("save","load") and item in ("1","2"):
                 if op == "save":
-                    state["sets"][item] = {k:state[k] for k in ("title","accessory","skin")}
+                    state["sets"][item] = {k:state[k] for k in (*SLOTS, "skin")}
                 elif item in state["sets"]:
+                    state.update(dict.fromkeys(SLOTS, ""))
                     state.update(state["sets"][item])
                 else:
                     abort(400)

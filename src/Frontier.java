@@ -93,7 +93,7 @@ public class Frontier {
                 if(host==null)throw new IOException("Для запуска сервера используйте обновлённый Start-server.cmd.");
                 int code=new ProcessBuilder(host,System.getenv("WOIDWATCH_HOST_SCRIPT"),"--mode","server","--data",System.getenv("WOIDWATCH_HOST_DATA"),"--game",target.toString(),"--java",java().toString()).directory(target.toFile()).inheritIO().start().waitFor();
                 if(code!=0)throw new IOException("Сервер завершился с кодом "+code);
-            }else if(!prepare){DirectGame.run(target,identity,true,log,false,address);}
+            }else if(!prepare){DirectGame.run(target,identity,offline,log,false,address);}
         }
     }
     public static void main(String[] args)throws Exception{

@@ -15,9 +15,21 @@ public class LauncherChecks {
         JsonObject result=new JsonObject();result.addProperty("manifest",Base64.getEncoder().encodeToString(bytes));
         result.addProperty("signature",Base64.getEncoder().encodeToString(sig.sign()));return result;
     }
+    static void desktopCache(Path root)throws Exception{
+        Path base=root.resolve("minecraft"),vanilla=base.resolve("versions/1.21.1"),neo=base.resolve("versions").resolve(Frontier.ID);
+        Pack.write(vanilla.resolve("1.21.1.json"),"{\"libraries\":[],\"assetIndex\":{\"id\":\"test\"}}");
+        try{DirectGame.installation(base,true,message->{});throw new AssertionError("partial installation accepted");}
+        catch(java.io.IOException expected){}
+        Files.createFile(vanilla.resolve("1.21.1.jar"));
+        Pack.write(neo.resolve(Frontier.ID+".json"),"{\"inheritsFrom\":\"1.21.1\",\"libraries\":[]}");
+        Pack.write(base.resolve("assets/indexes/test.json"),"{\"objects\":{}}");
+        require(DirectGame.prepare(true,message->{}).base().equals(base),"app-managed cache is not reusable offline");
+        require(!Files.exists(base.resolve("launcher_profiles.json")),"cached launch changed launcher profiles");
+    }
     public static void main(String[] args)throws Exception{
         Path temp=Path.of(args[0]);Path root=LauncherUpdates.home();Files.createDirectories(root);
         require(root.startsWith(temp),"requires isolated user profile");
+        desktopCache(root);
         Path game=temp.resolve("existing");Files.createDirectories(game.resolve("mods"));Files.createFile(game.resolve("mods/frontier-campaign-data-qa.jar"));
         Files.createDirectories(game.resolve("saves/test"));Files.writeString(game.resolve("saves/test/level.dat"),"world");
         Files.writeString(game.resolve("options.txt"),"key_key.jump:key.keyboard.z");

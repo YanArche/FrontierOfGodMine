@@ -37,6 +37,17 @@ final class WoidWatchSetup {
         activity.findViewById(R.id.woidwatch_library).setOnClickListener(v -> open(activity));
     }
 
+    static boolean handlesProfile(LauncherActivity activity, String profile){
+        return PROFILE.equals(profile)&&WoidWatchApi.hasSession(activity);
+    }
+
+    static boolean selectReadyProfile(LauncherActivity activity){
+        if(!new File(Tools.DIR_HOME_VERSION,VERSION+"/"+VERSION+".json").isFile()
+            ||!new File(Tools.DIR_GAME_HOME,"WoidWatch/frontier-of-god/frontier-mobile.json").isFile())return false;
+        selectProfile(activity);
+        return true;
+    }
+
     private static void open(LauncherActivity activity) {
         Dialog dialog = new Dialog(activity);
         LinearLayout panel = new LinearLayout(activity);
@@ -110,6 +121,12 @@ final class WoidWatchSetup {
                 }
             });
         });
+        Button community = new Button(activity);
+        community.setText("Аккаунт, гардероб, друзья и сервер");
+        community.setAllCaps(false);community.setTextColor(Color.WHITE);
+        community.setBackgroundTintList(ColorStateList.valueOf(0xff27434a));
+        community.setOnClickListener(v->{dialog.dismiss();WoidWatchScreens.open(activity);});
+        panel.addView(community);
         dialog.setContentView(panel);
         dialog.show();
         if(dialog.getWindow()!=null){

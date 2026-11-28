@@ -21,9 +21,10 @@ import net.neoforged.neoforge.client.event.*;
 @EventBusSubscriber(modid="woidwatch_wardrobe",value=Dist.CLIENT)
 public class Client {
     static final String ticket=System.getenv("WW_COSMETICS");
-    static final String base="test".equals(System.getenv("WW_COSMETICS_MODE"))?"http://127.0.0.1:18787":"https://accounts.noboredgames.win";
+    static final String base="test".equals(System.getenv("WW_COSMETICS_MODE"))?
+        "http://127.0.0.1:"+Integer.getInteger("woidwatch.test.port",18787):"https://accounts.noboredgames.win";
     static final HttpClient http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
-    public record Look(ResourceLocation skin,String title,String accessory){}
+    public record Look(ResourceLocation skin,String title,String accessory,String hat,String cape){}
     static final ResourceLocation steve=ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
     static final Map<String,Look> looks=new HashMap<>();
     static final Map<String,Long> next=new HashMap<>();
@@ -49,7 +50,8 @@ public class Client {
                     if(!png.isEmpty()){byte[] raw=Base64.getDecoder().decode(png);loc=ResourceLocation.fromNamespaceAndPath("woidwatch_wardrobe","skin/"+name.toLowerCase(Locale.ROOT)+"/"+Integer.toUnsignedString(Arrays.hashCode(raw)));
                         if(!looks.containsKey(name)||!loc.equals(looks.get(name).skin()))mc.getTextureManager().register(loc,new DynamicTexture(NativeImage.read(raw)));
                     }
-                    var old=looks.put(name,new Look(loc,data.get("title").getAsString(),data.get("accessory").getAsString()));
+                    var old=looks.put(name,new Look(loc,data.get("title").getAsString(),data.get("accessory").getAsString(),
+                        data.has("hat")?data.get("hat").getAsString():"",data.has("cape")?data.get("cape").getAsString():""));
                     if(old!=null&&!old.skin().equals(loc)&&!old.skin().equals(steve))mc.getTextureManager().release(old.skin());
                 }catch(Exception ignored){}
             }));
@@ -58,10 +60,43 @@ public class Client {
     @SubscribeEvent public static void names(RenderNameTagEvent event){
         if(event.getEntity() instanceof AbstractClientPlayer p){var look=lookup(p);if(look!=null&&!look.title().isEmpty()&&p==Minecraft.getInstance().player&&!p.isInvisible()&&!p.isCrouching()&&!Minecraft.getInstance().options.getCameraType().isFirstPerson())event.setCanRender(net.neoforged.neoforge.common.util.TriState.TRUE);if(look!=null&&!look.title().isEmpty())event.setContent(event.getContent().copy().append(Component.literal(" · "+look.title()).withStyle(net.minecraft.ChatFormatting.GOLD)));}
     }
+    private static boolean communitySynced;
+    static void syncCommunity(Minecraft mc){
+        if(communitySynced||!Boolean.getBoolean("woidwatch.android"))return;
+        communitySynced=true;
+        String address=System.getProperty("woidwatch.community");
+        if(address==null)return;
+        var servers=new net.minecraft.client.multiplayer.ServerList(mc);
+        servers.load();
+        String name="WoidWatch · Frontier of God";
+        var marker=mc.gameDirectory.toPath().resolve("woidwatch-community-address.txt");
+        try{
+            String previous=java.nio.file.Files.isRegularFile(marker)?java.nio.file.Files.readString(marker)
+                :System.getProperty("woidwatch.community.previous","");
+            net.minecraft.client.multiplayer.ServerData owned=null;
+            for(int i=0;!previous.isEmpty()&&i<servers.size();i++){
+                var server=servers.get(i);
+                if(name.equals(server.name)&&previous.equals(server.ip)){
+                    owned=server;
+                    break;
+                }
+            }
+            if(owned!=null&&address.equals(previous))return;
+            if(owned!=null)servers.remove(owned);
+            boolean add=!address.isEmpty()&&servers.get(address)==null;
+            if(add)servers.add(new net.minecraft.client.multiplayer.ServerData(name,address,
+                net.minecraft.client.multiplayer.ServerData.Type.OTHER),false);
+            if(owned!=null||add)servers.save();
+            java.nio.file.Files.writeString(marker,add?address:"");
+        }catch(java.io.IOException failure){
+            com.mojang.logging.LogUtils.getLogger().warn("Could not update the WoidWatch server entry",failure);
+        }
+    }
     @SubscribeEvent public static void menu(ScreenEvent.Init.Post event){
         var screen=event.getScreen();
         if(!(screen instanceof PauseScreen||screen instanceof net.minecraft.client.gui.screens.TitleScreen))return;
         var mc=Minecraft.getInstance();
+        if(screen instanceof net.minecraft.client.gui.screens.TitleScreen)syncCommunity(mc);
         int y=screen.height-46;
         event.addListener(Hub.button("Гардероб",8,y,78,()->mc.setScreen(new Closet(screen))));
         event.addListener(Hub.button("Друзья",90,y,62,()->mc.setScreen(new Friends(screen))));

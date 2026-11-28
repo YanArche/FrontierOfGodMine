@@ -76,9 +76,9 @@ final class DirectGame {
     static void run(Path game,MinecraftAccount.Identity identity,boolean local,Consumer<String> log,boolean verifyOnly)throws Exception{
         run(game,identity,local,log,verifyOnly,"");
     }
-    static void run(Path game,MinecraftAccount.Identity identity,boolean local,Consumer<String> log,boolean verifyOnly,String address)throws Exception{
-        Path base=Files.exists(Frontier.mc().resolve("versions/1.21.1/1.21.1.json"))?Frontier.mc():LauncherUpdates.home().resolve("minecraft");
-        log.accept("Проверка файлов Minecraft и NeoForge…");
+    record Installation(Path base,JsonObject mc,JsonObject neo,List<String> classpath,String assetsIndex) {}
+
+    static Installation installation(Path base,boolean local,Consumer<String> log)throws Exception{
         JsonObject mc;
         if(local){
             Path version=base.resolve("versions/1.21.1/1.21.1.json");
@@ -87,11 +87,11 @@ final class DirectGame {
                 throw new IOException("Для локальной игры установите Minecraft 1.21.1 и NeoForge 21.1.267 на этом компьютере.");
             mc=Pack.read(version);
         }else{
-        Files.createDirectories(base);
-        if(!Files.exists(base.resolve("launcher_profiles.json"))&&!base.equals(Frontier.mc()))Pack.write(base.resolve("launcher_profiles.json"),"{\"profiles\":{}}");
-        mc=vanilla(base);
-        fetch(base.resolve("versions/1.21.1/1.21.1.jar"),mc.getAsJsonObject("downloads").getAsJsonObject("client"));
-        Frontier.loader(base,false,log);
+            Files.createDirectories(base);
+            if(!Files.exists(base.resolve("launcher_profiles.json")))Pack.write(base.resolve("launcher_profiles.json"),"{\"profiles\":{}}");
+            mc=vanilla(base);
+            fetch(base.resolve("versions/1.21.1/1.21.1.jar"),mc.getAsJsonObject("downloads").getAsJsonObject("client"));
+            Frontier.loader(base,false,log);
         }
         var neo=Pack.read(base.resolve("versions/"+Frontier.ID+"/"+Frontier.ID+".json"));
         if(!"1.21.1".equals(neo.get("inheritsFrom").getAsString()))throw new IOException("Неподдерживаемый профиль NeoForge");
@@ -105,11 +105,32 @@ final class DirectGame {
             else fetch(assets.resolve("objects/"+rel),"https://resources.download.minecraft.net/"+rel,h);
             if(++done%64==0||done==objects.size())log.accept("Ресурсы Minecraft: "+done+" / "+objects.size());
         }
+        return new Installation(base,mc,neo,cp,index);
+    }
+
+    static Installation prepare(boolean local,Consumer<String> log)throws Exception{
+        Path managed=LauncherUpdates.home().resolve("minecraft");
+        Exception missing=null;
+        for(Path base:List.of(managed,Frontier.mc())){
+            try{return installation(base,true,log);}
+            catch(IOException|JsonParseException|IllegalStateException failure){missing=failure;}
+        }
+        if(local)throw new IOException("Для локальной игры нужны Minecraft 1.21.1, NeoForge 21.1.267 и их ресурсы.",missing);
+        log.accept("Установка Minecraft в хранилище WoidWatch…");
+        return installation(managed,false,log);
+    }
+
+    static void run(Path game,MinecraftAccount.Identity identity,boolean local,Consumer<String> log,boolean verifyOnly,String address)throws Exception{
+        log.accept("Проверка файлов Minecraft и NeoForge…");
+        var installation=prepare(local,log);
+        Path base=installation.base(),assets=base.resolve("assets");
+        var mc=installation.mc();var neo=installation.neo();
+        var cp=installation.classpath();
         Path natives=game.resolve(".frontier/natives");Files.createDirectories(natives);
         var vars=Map.ofEntries(Map.entry("classpath",String.join(File.pathSeparator,cp)),Map.entry("library_directory",base.resolve("libraries").toString()),Map.entry("classpath_separator",File.pathSeparator),
             Map.entry("auth_player_name",identity.name()),Map.entry("auth_uuid",identity.uuid()),Map.entry("auth_access_token",identity.access()),Map.entry("auth_xuid",identity.xuid()),
             Map.entry("clientid",MinecraftAccount.clientId()),Map.entry("user_type","msa"),Map.entry("version_type","release"),Map.entry("version_name",Frontier.ID),Map.entry("game_directory",game.toString()),
-            Map.entry("assets_root",assets.toString()),Map.entry("assets_index_name",index),Map.entry("natives_directory",natives.toString()),Map.entry("launcher_name","WoidWatch"),Map.entry("launcher_version",LauncherUpdates.VERSION));
+            Map.entry("assets_root",assets.toString()),Map.entry("assets_index_name",installation.assetsIndex()),Map.entry("natives_directory",natives.toString()),Map.entry("launcher_name","WoidWatch"),Map.entry("launcher_version",LauncherUpdates.VERSION));
         var jvm=new ArrayList<>(List.of("-Xmx"+LauncherSettings.memory(LauncherSettings.read())+"G","-Xms512M"));var args=new ArrayList<String>();
         for(var version:List.of(mc,neo)){var a=version.getAsJsonObject("arguments");arguments(jvm,a.getAsJsonArray("jvm"),vars);arguments(args,a.getAsJsonArray("game"),vars);}
         jvm.add("-Dcustomskinloader.ignorePatchFailure=true");

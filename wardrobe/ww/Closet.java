@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 
 final class Closet extends Hub {
-    boolean shop,busy;JsonObject state;String message="";
+    boolean shop,busy;int page;JsonObject state;String message="";
     Closet(Screen parent){super(parent,"Гардероб");}
     protected void init(){if(state==null&&!busy)send(new JsonObject());else drawButtons();}
     void send(JsonObject body){
@@ -19,8 +19,22 @@ final class Closet extends Hub {
     Button control(String label,int x,int y,int w,Runnable action){return addRenderableWidget(Hub.button(label,x,y,w,action));}
     void drawButtons(){
         clearWidgets();int x=width/2-118;
-        control("Инвентарь",x,26,116,()->{shop=false;drawButtons();});control("Магазин",x+120,26,116,()->{shop=true;drawButtons();});
-        if(state!=null){int i=0;for(var c:Choice.rows(state,shop)){int col=i%2,row=i++/2;control(c.label(),width/2-152+col*153,48+21*row,151,()->send(c.request())).active=!busy&&!c.op().isEmpty();}}
+        control("Инвентарь",x,26,116,()->{shop=false;page=0;drawButtons();});control("Магазин",x+120,26,116,()->{shop=true;page=0;drawButtons();});
+        if(state!=null){
+            var choices=Choice.rows(state,shop);
+            int perPage=2*Math.max(1,(height-95)/21);
+            int pages=Math.max(1,(choices.size()+perPage-1)/perPage);
+            page=Math.min(page,pages-1);
+            for(int i=0;i<perPage&&page*perPage+i<choices.size();i++){
+                var choice=choices.get(page*perPage+i);
+                control(choice.label(),width/2-152+i%2*153,48+21*(i/2),151,()->send(choice.request()))
+                    .active=!busy&&!choice.op().isEmpty();
+            }
+            if(pages>1){
+                control("‹",width/2-96,height-22,46,()->{page--;drawButtons();}).active=page>0;
+                control("›",width/2+50,height-22,46,()->{page++;drawButtons();}).active=page+1<pages;
+            }
+        }
         control("Назад",width/2-45,height-22,90,this::onClose);
     }
     public void render(GuiGraphics g,int mx,int my,float tick){renderPanel(g,mx,my,tick);g.drawCenteredString(font,message,width/2,height-34,0xffffff);}

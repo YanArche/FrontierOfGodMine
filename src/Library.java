@@ -88,7 +88,7 @@ final class Library {
                     try{
 
                             Path dir=location();if(Files.exists(settings()))imported(dir);
-                            Frontier.run(dir,false,false,true,address,msg->SwingUtilities.invokeLater(()->{
+                            Frontier.run(dir,false,false,Boolean.getBoolean("woidwatch.local"),address,msg->SwingUtilities.invokeLater(()->{
                                 if(msg.startsWith("Ресурсы Minecraft: ")){
                                     String[] counts=msg.substring("Ресурсы Minecraft: ".length()).split(" / ");
                                     progress.setIndeterminate(false);progress.setMaximum(Integer.parseInt(counts[1]));progress.setValue(Integer.parseInt(counts[0]));

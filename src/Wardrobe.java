@@ -102,7 +102,7 @@ final class Wardrobe extends JDialog {
         }.execute();
     }
 
-    void restore(){fitting.clear();for(String slot:java.util.List.of("title","accessory"))fitting.put(slot,state.get(slot).getAsString());skin=state.get("skin").getAsString();}
+    void restore(){fitting.clear();for(String slot:java.util.List.of("title","accessory","hat","cape"))if(state.has(slot))fitting.put(slot,state.get(slot).getAsString());skin=state.get("skin").getAsString();}
     boolean owned(String id){return id.isEmpty()||state.getAsJsonArray("owned").contains(new JsonPrimitive(id));}
     String selected(String slot){return fitting.getOrDefault(slot,"");}
     String name(String id){
@@ -133,7 +133,7 @@ final class Wardrobe extends JDialog {
                 }}
                 default -> {
                     addAction("Снять предмет",()->select(""));
-                    for(var item:SAMPLES)if(item.slot().equals(category))tile(item.id(),true);
+                    for(var item:SAMPLES)if(item.slot().equals(category)&&!state.getAsJsonObject("catalog").has(item.id()))tile(item.id(),true);
                     for(var entry:state.getAsJsonObject("catalog").entrySet())if(entry.getValue().getAsJsonArray().get(0).getAsString().equals(category))tile(entry.getKey(),false);
                 }
             }
@@ -145,8 +145,9 @@ final class Wardrobe extends JDialog {
         var row=glass(new BorderLayout(8,0),160);rows.add(row);
         var item=Look.toggle(name(id),selected(category).equals(id));item.setOpaque(false);item.setForeground(Look.PAPER);item.setFont(Look.font(13,true));row.add(item);
         item.addActionListener(e->select(item.isSelected()?id:""));
-        if(sample){
-            var icon=artwork.get(id);int scale=Math.max(icon.getWidth(),icon.getHeight());
+        var icon=artwork.get(id);
+        if(icon!=null){
+            int scale=Math.max(icon.getWidth(),icon.getHeight());
             row.add(new JLabel(new ImageIcon(icon.getScaledInstance(Math.max(1,40*icon.getWidth()/scale),Math.max(1,40*icon.getHeight()/scale),Image.SCALE_FAST))),BorderLayout.WEST);
         }
         if(store&&!sample&&!owned(id)){
@@ -180,6 +181,7 @@ final class Wardrobe extends JDialog {
     void save(){if(state==null||busy||!savable())return;
         var body=request("apply","");body.addProperty("skin",skin);
         for(String slot:java.util.List.of("title","accessory"))body.addProperty(slot,selected(slot));
+        for(String slot:java.util.List.of("hat","cape"))if(state.has(slot))body.addProperty(slot,selected(slot));
         send(body,true);
     }
 }

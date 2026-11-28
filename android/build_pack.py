@@ -8,9 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTAL_RENDERER_EXCLUSIONS = (
     "mods/distanthorizons-", "mods/iris-", "mods/customskinloader_", "mods/essential_",
+    "mods/createbetterfps-",
 )
 MOBILE_OPTIONS = {
-    "renderDistance": "5", "simulationDistance": "4", "maxFps": "30",
+    "renderDistance": "5", "simulationDistance": "5", "maxFps": "30",
     "entityDistanceScaling": "0.75", "graphicsMode": "0", "particles": "1",
     "biomeBlendRadius": "0", "showSubtitles": "true", "lang": "ru_ru",
 }

@@ -190,3 +190,6 @@ install_game_login(app,database,digest)
 
 from social import install as install_social
 install_social(app,database,digest)
+
+from worlds import install as install_worlds
+install_worlds(app,database,digest)

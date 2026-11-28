@@ -17,7 +17,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class Brooch extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
     Brooch(PlayerRenderer renderer){super(renderer);}
     @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers event){
-        for(var skin:event.getSkins()){PlayerRenderer renderer=event.getSkin(skin);renderer.addLayer(new Brooch(renderer));}
+        for(var skin:event.getSkins()){
+            PlayerRenderer renderer=event.getSkin(skin);
+            if(renderer==null)continue;
+            renderer.addLayer(new Brooch(renderer));
+            renderer.addLayer(new Wearables(renderer));
+        }
     }
     public void render(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,float limb,float distance,float tick,float age,float head,float pitch){
         if(player.isInvisible()||player.isSpectator())return;

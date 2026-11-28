@@ -14,3 +14,6 @@ with tempfile.TemporaryDirectory() as tmp:
         for file in [*out.rglob("*.class")]:jar.write(file,file.relative_to(out))
         for file in (root/"wardrobe").rglob("*"):
             if file.suffix in (".toml",".json"):jar.write(file,file.relative_to(root/"wardrobe"))
+        for file in sorted((root/"launcher/art/wardrobe").glob("*.png")):
+            jar.write(file,"assets/woidwatch_wardrobe/textures/wearables/"+file.name)
+        jar.write(root/"launcher/art/wardrobe/CREDITS.md","assets/woidwatch_wardrobe/textures/wearables/CREDITS.md")

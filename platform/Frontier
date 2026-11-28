@@ -7,12 +7,34 @@ case "$(uname -m)" in
  *) exit 1 ;;
 esac
 runtime="$HOME/Library/Application Support/Frontier of God/runtime21-$arch-13-1"
-if [[ ! -x "$runtime/Contents/Home/bin/java" ]]; then
+java="$runtime/Contents/Home/bin/java"
+if [[ ! -x "$java" ]]; then
  mkdir -p "$(dirname "$runtime")"
  stage="$(mktemp -d "${runtime}.XXXXXX")"
- trap 'rm -rf "$stage"' EXIT
- tar -xzf "$res/runtime-$arch.tar.gz" --strip-components=1 -C "$stage"
- [[ -x "$stage/Contents/Home/bin/java" ]]
- if [[ ! -d "$runtime" ]]; then mv "$stage" "$runtime"; fi
+ mkdir "$stage/new"
+ lock=
+ cleanup() {
+  rm -rf "$stage"
+  if [[ -n "$lock" ]]; then rmdir "$lock"; fi
+ }
+ trap cleanup EXIT
+ tar -xzf "$res/runtime-$arch.tar.gz" --strip-components=1 -C "$stage/new"
+ [[ -x "$stage/new/Contents/Home/bin/java" ]]
+ if mkdir "${runtime}.installing" 2>/dev/null; then
+  lock="${runtime}.installing"
+  if [[ ! -x "$java" ]]; then
+   if [[ -e "$runtime" || -L "$runtime" ]]; then mv "$runtime" "$stage/incomplete"; fi
+   if ! mv "$stage/new" "$runtime"; then
+    if [[ -e "$stage/incomplete" || -L "$stage/incomplete" ]]; then mv "$stage/incomplete" "$runtime"; fi
+    exit 1
+   fi
+  fi
+ fi
+ if [[ ! -x "$java" ]]; then
+  "$stage/new/Contents/Home/bin/java" "-Dfrontier.resources=$res" -cp "$res/frontier.jar:$res/gson.jar" Frontier
+  exit
+ fi
+ cleanup
+ trap - EXIT
 fi
-exec "$runtime/Contents/Home/bin/java" "-Dfrontier.resources=$res" -cp "$res/frontier.jar:$res/gson.jar" Frontier
+exec "$java" "-Dfrontier.resources=$res" -cp "$res/frontier.jar:$res/gson.jar" Frontier

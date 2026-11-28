@@ -27,3 +27,5 @@ sodium-
 sounds-
 xaerominimap-
 xaeroworldmap-
+grandteleport-
+cirrus-

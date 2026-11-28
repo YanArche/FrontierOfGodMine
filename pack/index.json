@@ -1878,7 +1878,7 @@
     },
     "mods/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar": {
       "sha256": "b0a2cba551686031825d5fb7dc845c47efbc8738c79fbd6b0a5948ed421ed058",
-      "server": true,
+      "server": false,
       "repo": "pack/vendor/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar"
     },
     "mods/IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar": {
@@ -2133,7 +2133,7 @@
     },
     "mods/cirrus-neoforge-1.21.1-1.4.2.jar": {
       "sha256": "e70597f59549eed51a539a6d4b9bfbcd5938ec82d546a167e2321276e2ac07e2",
-      "server": true,
+      "server": false,
       "url": "https://edge.forgecdn.net/files/9396/939/cirrus-neoforge-1.21.1-1.4.2.jar"
     },
     "mods/cloth-config-15.0.140-neoforge.jar": {

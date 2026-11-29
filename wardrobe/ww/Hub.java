@@ -13,11 +13,14 @@ class Hub extends Screen {
     Hub(Screen parent){this(parent,"Менеджер WoidWatch");}
     Hub(Screen parent,String name){super(Component.literal(name));this.parent=parent;}
     static Button button(String text,int x,int y,int width,Runnable action){
+        return button(text,x,y,width,false,action);
+    }
+    static Button button(String text,int x,int y,int width,boolean selected,Runnable action){
         return new Button(x,y,width,18,Component.literal(text),b->action.run(),DEFAULT_NARRATION){
             @Override protected void renderWidget(GuiGraphics g,int mouseX,int mouseY,float tick){
                 int x=getX(),y=getY(),w=getWidth(),h=getHeight();
-                int edge=isFocused()?0xffe5c48e:isHovered()?0xff70d2b9:0xff446269;
-                int fill=!active?0xff172427:isHovered()?0xff295050:0xee20383e;
+                int edge=isFocused()?0xffe5c48e:isHovered()||selected?0xff70d2b9:0xff446269;
+                int fill=!active?0xff172427:selected?0xff34736b:isHovered()?0xff295050:0xee20383e;
                 g.fill(x,y,x+w,y+h,edge);g.fill(x+1,y+1,x+w-1,y+h-1,fill);
                 g.drawCenteredString(net.minecraft.client.Minecraft.getInstance().font,getMessage(),
                     x+w/2,y+(h-8)/2,active?0xffe5f2ef:0xff8a9a9a);

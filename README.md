@@ -1,8 +1,14 @@
 # FRONTIER OF GOD
 
-**WoidWatch 1.4 — вход по нику и паролю в лаунчере, регистрация по приглашению и отдельный тестовый сервер.** [Настройка и тест регистрации](accounts/README.md). В версии 1.3 использовался только локальный профиль. [Профиль, выбор ника и запуск](launcher/LOCAL.md). Описания предыдущих выпусков ниже относятся к историческим версиям.
+## WoidWatch Launcher 1.11.11
 
-[WoidWatch Launcher для Windows и macOS](https://github.com/YanArche/FrontierOfGodMine/releases/tag/launcher-v1.1.0) содержит библиотеку, импорт существующей папки и собственный подписанный канал обновления. [Переход с 1.0.0](launcher/MIGRATION.md). Версия модпака задаётся в pack/VERSION, версия приложения — в LauncherUpdates.java. Для выпуска приложения после сборки подпишите манифест tools/sign-launcher.ps1, загрузите файлы tools/publish.py с тегом launcher-vX.Y.Z и опубликуйте launcher/stable.json. Закрытый ключ хранится в личном хранилище сертификатов Windows пользователя выпуска.
+[Скачать для Windows или macOS](https://github.com/YanArche/FrontierOfGodMine/releases/tag/launcher-v1.11.11).
+
+- **Windows x64** — полностью распакуйте `WoidWatch-Windows.zip` и запустите `WoidWatch.exe`.
+- **macOS Intel и Apple Silicon** — полностью распакуйте `WoidWatch-macOS.zip` и откройте `WoidWatch Launcher.app`. Приложение без подписи Apple.
+- Войдите в аккаунт WoidWatch. Для регистрации нужен код приглашения сообщества. В библиотеке нажмите «Играть» для запуска сборки или «На сервер» для прямого подключения к Frontier.
+
+Описание ниже относится к исходному выпуску 1.0.0 и историческим версиям. [Действующая инструкция для серверного ПК](SERVER-DEPLOY.md).
 
 Minecraft Java Edition 1.21.1 · NeoForge 21.1.267
 

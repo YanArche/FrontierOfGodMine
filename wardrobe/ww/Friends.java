@@ -41,7 +41,7 @@ final class Friends extends Hub {
         int left=Math.max(5,width/2-152), available=Math.min(width-10,304), cell=available/3;
         for(int i=0;i<SECTIONS.size();i++){
             int choice=i;var section=SECTIONS.get(i);
-            var b=button((tab==i?"• ":"")+section.name,left+(i%3)*cell,26+(i/3)*20,cell-3,()->{tab=choice;page=0;layout();});
+            var b=button(section.name,left+(i%3)*cell,26+(i/3)*20,cell-3,tab==i,()->{tab=choice;page=0;layout();});
             addRenderableWidget(b);
         }
         nickname=new EditBox(font,left,69,available-142,18,Component.literal("Ник WoidWatch"));

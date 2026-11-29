@@ -24,7 +24,7 @@ public class Client {
     static final String base="test".equals(System.getenv("WW_COSMETICS_MODE"))?
         "http://127.0.0.1:"+Integer.getInteger("woidwatch.test.port",18787):"https://accounts.noboredgames.win";
     static final HttpClient http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
-    public record Look(ResourceLocation skin,String title,String accessory,String hat,String cape){}
+    public record Look(ResourceLocation skin,String title,String accessory,String hat,String cape,boolean slim){}
     static final ResourceLocation steve=ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
     static final Map<String,Look> looks=new HashMap<>();
     static final Map<String,Long> next=new HashMap<>();
@@ -50,12 +50,17 @@ public class Client {
                 pending.remove(name);
                 if(error!=null){com.mojang.logging.LogUtils.getLogger().warn("WoidWatch skin lookup failed: {}",error.getMessage());return;}
                 if(!data.get("member").getAsBoolean())return;
-                try{ResourceLocation loc=steve;String png=data.get("skin").getAsString();
+                try{ResourceLocation loc=steve;boolean slim=false;String png=data.get("skin").getAsString();
                     if(!png.isEmpty()){byte[] raw=Base64.getDecoder().decode(png);loc=ResourceLocation.fromNamespaceAndPath("woidwatch_wardrobe","skin/"+name.toLowerCase(Locale.ROOT)+"/"+Integer.toUnsignedString(Arrays.hashCode(raw)));
-                        if(!looks.containsKey(name)||!loc.equals(looks.get(name).skin()))mc.getTextureManager().register(loc,new DynamicTexture(NativeImage.read(raw)));
+                        var previous=looks.get(name);
+                        if(previous==null||!loc.equals(previous.skin())){
+                            var image=NativeImage.read(raw);
+                            slim=SkinGeometry.isSlim(image.getWidth(),image.getHeight(),image::getPixelRGBA);
+                            mc.getTextureManager().register(loc,new DynamicTexture(image));
+                        }else slim=previous.slim();
                     }
                     var old=looks.put(name,new Look(loc,data.get("title").getAsString(),data.get("accessory").getAsString(),
-                        data.has("hat")?data.get("hat").getAsString():"",data.has("cape")?data.get("cape").getAsString():""));
+                        data.has("hat")?data.get("hat").getAsString():"",data.has("cape")?data.get("cape").getAsString():"",slim));
                     if(old!=null&&!old.skin().equals(loc)&&!old.skin().equals(steve))mc.getTextureManager().release(old.skin());
                 }catch(Exception decodeError){com.mojang.logging.LogUtils.getLogger().warn("WoidWatch skin could not be rendered",decodeError);}
             }));
@@ -63,6 +68,10 @@ public class Client {
     }
     @SubscribeEvent public static void names(RenderNameTagEvent event){
         if(event.getEntity() instanceof AbstractClientPlayer p){var look=lookup(p);if(look!=null&&!look.title().isEmpty()&&p==Minecraft.getInstance().player&&!p.isInvisible()&&!p.isCrouching()&&!Minecraft.getInstance().options.getCameraType().isFirstPerson())event.setCanRender(net.neoforged.neoforge.common.util.TriState.TRUE);if(look!=null&&!look.title().isEmpty())event.setContent(event.getContent().copy().append(Component.literal(" · "+look.title()).withStyle(net.minecraft.ChatFormatting.GOLD)));}
+    }
+    @SubscribeEvent public static void worldReady(ClientPlayerNetworkEvent.LoggingIn event){
+        if(!Minecraft.getInstance().hasSingleplayerServer())
+            com.mojang.logging.LogUtils.getLogger().info("WoidWatch: remote world ready");
     }
     private static boolean communitySynced;
     static void syncCommunity(Minecraft mc){
@@ -119,7 +128,7 @@ public class Client {
         var mc=Minecraft.getInstance();
         var look=lookup(mc.getUser().getName());
         if(look==null||event.getScreen().width<270)return;
-        MenuAvatar.draw(event.getGuiGraphics(),look,event.getScreen().width/6,event.getScreen().height/2-48,25,
+        MenuAvatar.draw(event.getGuiGraphics(),look,event.getScreen().width/6,event.getScreen().height/2-24,19,
             -18+Math.clamp((event.getMouseX()-event.getScreen().width/6)*.18f,-30,30),8);
     }
     @SubscribeEvent public static void menu(ScreenEvent.Init.Post event){

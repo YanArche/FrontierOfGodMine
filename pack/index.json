@@ -1876,11 +1876,6 @@
       "server": true,
       "url": "https://edge.forgecdn.net/files/8109/792/GlitchCore-neoforge-1.21.1-2.1.0.2.jar"
     },
-    "mods/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar": {
-      "sha256": "b0a2cba551686031825d5fb7dc845c47efbc8738c79fbd6b0a5948ed421ed058",
-      "server": false,
-      "repo": "pack/vendor/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar"
-    },
     "mods/IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar": {
       "sha256": "5adfdd0df0c5dbe81e4458da50442b58863f9db9f22abc182f81e487eef0e6db",
       "server": true,

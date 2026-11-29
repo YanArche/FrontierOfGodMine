@@ -14,7 +14,7 @@ abstract class SkinMixin {
         if(look!=null&&look.skin()!=null){
             var original=out.getReturnValue();
             out.setReturnValue(new PlayerSkin(look.skin(),null,look.cape().isEmpty()?original.capeTexture():null,
-                original.elytraTexture(),PlayerSkin.Model.WIDE,false));
+                original.elytraTexture(),look.slim()?PlayerSkin.Model.SLIM:PlayerSkin.Model.WIDE,false));
         }
     }
 }

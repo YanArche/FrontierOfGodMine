@@ -11,10 +11,14 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 final class MenuAvatar {
-    private static PlayerModel<AbstractClientPlayer> model;
+    private static PlayerModel<AbstractClientPlayer> wide,slim;
 
     static void draw(GuiGraphics gui,Client.Look look,int x,int y,int scale,float yaw,float pitch){
-        if(model==null)model=new PlayerModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.PLAYER),false);
+        var models=Minecraft.getInstance().getEntityModels();
+        if(wide==null)wide=new PlayerModel<>(models.bakeLayer(ModelLayers.PLAYER),false);
+        if(slim==null)slim=new PlayerModel<>(models.bakeLayer(ModelLayers.PLAYER_SLIM),true);
+        var model=look.slim()?slim:wide;
+        model.young=false;
         var pose=gui.pose();
         gui.flush();
         pose.pushPose();

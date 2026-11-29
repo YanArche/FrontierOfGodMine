@@ -52,7 +52,7 @@ final class Library {
             JLabel title=Look.label("Frontier of God",54,Look.PAPER,false);title.setFont(new Font("Georgia",Font.BOLD,54));intro.add(title);
             intro.add(Look.label("За перевалом начинается неизведанное.",16,Look.PAPER,false));
             JButton play=Look.button("Играть",true);play.setPreferredSize(new Dimension(150,42));play.setIcon(new Icon(){public int getIconWidth(){return 18;}public int getIconHeight(){return 14;}public void paintIcon(Component c,Graphics g,int x,int y){g.setColor(Look.INK);g.fillPolygon(new int[]{x,x,x+10},new int[]{y,y+14,y+7},3);}});
-            JPanel caption=Look.clear(new BorderLayout(0,12));caption.add(intro);JPanel row=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));row.add(play);caption.add(row,BorderLayout.SOUTH);caption.setBorder(Look.pad(8,12));JPanel plate=Wardrobe.glass(new BorderLayout(),195);plate.add(caption);JPanel dock=Look.clear(new BorderLayout());dock.add(plate,BorderLayout.WEST);scene.add(dock,BorderLayout.SOUTH);
+            JPanel caption=Look.clear(new BorderLayout(0,12));caption.add(intro);JPanel row=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));row.add(play);JButton join=Look.button("На сервер",false);row.add(Box.createHorizontalStrut(8));row.add(join);caption.add(row,BorderLayout.SOUTH);caption.setBorder(Look.pad(8,12));JPanel plate=Wardrobe.glass(new BorderLayout(),195);plate.add(caption);JPanel dock=Look.clear(new BorderLayout());dock.add(plate,BorderLayout.WEST);scene.add(dock,BorderLayout.SOUTH);
             JPanel footer=Look.clear(new BorderLayout(0,8));right.add(footer,BorderLayout.SOUTH);
             JPanel spec=Wardrobe.glass(new GridLayout(1,3,12,0),210);
             JLabel info=Look.label("—",15,Look.PAPER,true);
@@ -81,8 +81,8 @@ final class Library {
             progressBox.add(phase);progressBox.add(progress);progressBox.add(detail);loading.add(progressBox,BorderLayout.SOUTH);
             java.util.function.Consumer<String> launch=address->{
                 if(playing[0])return;
-                playing[0]=true;settings.setEnabled(false);account.setEnabled(false);cards.show(pages,"loading");progress.setIndeterminate(true);detail.setText(" ");
-                phase.setText("Локальный профиль");frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+                playing[0]=true;join.setEnabled(false);settings.setEnabled(false);account.setEnabled(false);cards.show(pages,"loading");progress.setIndeterminate(true);detail.setText(" ");
+                phase.setText("Подготовка запуска");frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
                 new Thread(()->{
                     String result;
                     try{
@@ -94,15 +94,18 @@ final class Library {
                                     progress.setIndeterminate(false);progress.setMaximum(Integer.parseInt(counts[1]));progress.setValue(Integer.parseInt(counts[0]));
                                     phase.setText("Проверка ресурсов Minecraft");detail.setText(counts[0]+" из "+counts[1]);
                                 }else if(msg.startsWith("Обновление: ")){phase.setText("Обновление сборки");detail.setText(msg.substring("Обновление: ".length()));}
-                                else{phase.setText(msg);detail.setText(" ");progress.setIndeterminate(!msg.equals("Интерфейс Minecraft загружен"));}
+                                else{phase.setText(msg);detail.setText(" ");boolean readyToPlay=msg.equals("Интерфейс Minecraft загружен")||msg.startsWith("Вход подтверждён");
+                                    progress.setIndeterminate(!readyToPlay);
+                                    if(readyToPlay)progress.setValue(progress.getMaximum());}
                             }));
                             result="Игра закрыта.";
 
                     }catch(Exception ex){result=ex.getMessage()==null?"Не удалось завершить запуск":ex.getMessage();}
-                    String message=result;SwingUtilities.invokeLater(()->{playing[0]=false;settings.setEnabled(true);account.setEnabled(true);cards.show(pages,"library");refresh.run();status.setText(message);frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);});
+                    String message=result;SwingUtilities.invokeLater(()->{playing[0]=false;join.setEnabled(true);settings.setEnabled(true);account.setEnabled(true);cards.show(pages,"library");refresh.run();status.setText(message);frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);});
                 }).start();
             };
             play.addActionListener(e->launch.accept(""));
+            join.addActionListener(e->launch.accept(null));
             manager.addActionListener(e->{if(!playing[0])LauncherManager.open(frame,settings,imp,launch);});
             friends.addActionListener(e->{if(!playing[0])new FriendsPanel(frame,launch);});
             new Timer(3500,e->{try{Path f=LauncherUpdates.home().resolve("update-status.txt");if(Files.exists(f))updates.setToolTipText(Files.readString(f));}catch(IOException ignored){}}).start();

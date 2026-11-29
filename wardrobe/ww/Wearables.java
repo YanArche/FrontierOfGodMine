@@ -5,6 +5,11 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import java.util.Map;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -17,7 +22,9 @@ import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.Items;
 
 final class Wearables extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
-    private static final Map<String,Float> HAT_HEIGHTS=Map.of("hood",.30f,"mushroom",.37f,"top_hat",.49f);
+    private static final ResourceLocation WHITE=ResourceLocation.withDefaultNamespace("textures/misc/white.png");
+    private static final Map<String,ModelPart> HATS=Map.of(
+        "hood",hatModel("hood"),"mushroom",hatModel("mushroom"),"top_hat",hatModel("top_hat"));
     private static final Map<String,ResourceLocation> CAPES=Map.of(
         "cape_1",texture("cape_1"),"cape_2",texture("cape_2"),"cape_3",texture("cape_3"),"cape_4",texture("cape_4"));
 
@@ -36,17 +43,17 @@ final class Wearables extends RenderLayer<AbstractClientPlayer,PlayerModel<Abstr
 
     static void renderOutfit(PlayerModel<AbstractClientPlayer> model,PoseStack pose,MultiBufferSource buffers,
         int light,Client.Look look,boolean showHat,boolean showCape,boolean chestArmor,float limb,float movement){
-        Float hatHeight=HAT_HEIGHTS.get(look.hat());
-        if(hatHeight!=null&&showHat){
+        ModelPart hat=HATS.get(look.hat());
+        if(hat!=null&&showHat){
             pose.pushPose();
             try{
                 model.head.translateAndRotate(pose);
-                pose.translate(0,-.37,-.265);
-                VertexConsumer vertices=buffers.getBuffer(RenderType.entityCutoutNoCull(texture(look.hat())));
-                quad(pose.last(),vertices,light,.34f,-hatHeight,.08f);
-                pose.translate(0,0,.53);
-                pose.mulPose(Axis.YP.rotationDegrees(180));
-                quad(pose.last(),vertices,light,.34f,-hatHeight,.08f);
+                var vertices=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
+                int i=0;
+                for(var shape:HatShape.forItem(look.hat())){
+                    hat.getChild("part"+i++).render(pose,vertices,light,OverlayTexture.NO_OVERLAY,
+                        0xff000000|shape.color());
+                }
             }finally{pose.popPose();}
         }
         ResourceLocation cape=CAPES.get(look.cape());
@@ -61,6 +68,18 @@ final class Wearables extends RenderLayer<AbstractClientPlayer,PlayerModel<Abstr
                 quad(pose.last(),vertices,light,.32f,0,1.01f);
             }finally{pose.popPose();}
         }
+    }
+
+    private static ModelPart hatModel(String id){
+        var mesh=new MeshDefinition();
+        int i=0;
+        for(var shape:HatShape.forItem(id)){
+            var box=CubeListBuilder.create().texOffs(0,0).addBox(
+                -shape.width()/2f,(float)shape.bottom()-shape.height()-8,-shape.depth()/2f,
+                shape.width(),shape.height(),shape.depth());
+            mesh.getRoot().addOrReplaceChild("part"+i++,box,PartPose.ZERO);
+        }
+        return LayerDefinition.create(mesh,64,32).bakeRoot();
     }
 
     private static ResourceLocation texture(String item){

@@ -148,9 +148,19 @@ final class DirectGame {
             jvm.add("-Dminecraft.api.session.host="+endpoint);
             jvm.add("-Dminecraft.api.services.host="+endpoint);
         }
+        String communityAddress="";
         if(!verifyOnly){
-            try{jvm.add("-Dwoidwatch.community="+Community.refresh());}
-            catch(Exception unavailable){log.accept("Адрес сервера сообщества пока недоступен");}
+            try{
+                communityAddress=Community.refresh();
+                jvm.add("-Dwoidwatch.community="+communityAddress);
+            }catch(Exception unavailable){
+                if(address==null)throw new IOException("Не удалось получить адрес сервера Frontier.",unavailable);
+                log.accept("Адрес сервера сообщества пока недоступен");
+            }
+        }
+        if(address==null){
+            if(communityAddress.isBlank())throw new IOException("Адрес сервера Frontier пока не задан.");
+            address=communityAddress;
         }
         if(!address.isEmpty()){
             if(gameTicket==null)throw new IOException("Для входа на сервер нужен игровой билет WoidWatch.");
@@ -190,6 +200,7 @@ final class DirectGame {
                     if(ticket!=null){builder.environment().put("WW_COSMETICS",ticket.get("ticket").getAsString());builder.environment().put("WW_COSMETICS_MODE",test?"test":"production");}
                 }catch(Exception unavailable){log.accept("Сервис гардероба недоступен");}
             }
+            long started=System.nanoTime(), connecting=0;
             var p=builder.start();
             try(var lines=p.inputReader()){
                 String line;
@@ -198,6 +209,16 @@ final class DirectGame {
                     else if(line.contains("Reloading ResourceManager"))log.accept("Minecraft загружает ресурспаки");
                     else if(line.contains("Sound engine started"))log.accept("Звук игры готов");
                     else if(line.contains("minecraft:textures/atlas/gui.png-atlas"))log.accept("Интерфейс Minecraft загружен");
+                    else if(line.contains("ConnectScreen/")&&line.contains("Connecting to ")){
+                        connecting=System.nanoTime();
+                        log.accept("Подключение к серверу Frontier · запуск "+java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(connecting-started)+" с");
+                    }else if(connecting!=0&&line.contains("WoidWatch: remote world ready")){
+                        log.accept("Вход подтверждён · "+java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(System.nanoTime()-connecting)+" с");
+                        connecting=0;
+                    }else if(connecting!=0&&line.contains("Client disconnected with reason:")){
+                        log.accept("Сервер отклонил вход: "+line.substring(line.indexOf("Client disconnected with reason:")+"Client disconnected with reason:".length()).strip());
+                        connecting=0;
+                    }
                 }
             }
             if(p.waitFor()!=0)throw new IOException("Minecraft завершился с ошибкой. Проверьте logs/latest.log в папке сборки.");

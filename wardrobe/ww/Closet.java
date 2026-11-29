@@ -1,52 +1,150 @@
 package ww;
-import com.google.gson.*;
+
+import com.google.gson.JsonObject;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.network.chat.Component;
 
 final class Closet extends Hub {
-    float yaw=-20;
-    boolean shop,busy;int page;JsonObject state;String message="";
-    Closet(Screen parent){super(parent,"Гардероб");}
-    protected void init(){if(state==null&&!busy)send(new JsonObject());else drawButtons();}
-    void send(JsonObject body){
-        if(busy)return;busy=true;message="Синхронизация…";drawButtons();
-        Client.api("/desktop/wardrobe",body).whenComplete((result,error)->net.minecraft.client.Minecraft.getInstance().execute(()->{
-            busy=false;if(error==null){state=result;message="";Client.next.remove(minecraft.getUser().getName());}
-            else message="Гардероб недоступен. Повторите вход в WoidWatch.";if(minecraft.screen==this)drawButtons();
-        }));
+    private static final List<String> FILTERS=List.of("Все","Шапки","Плащи","Броши","Титулы");
+    private static final List<String> SLOTS=List.of("","hat","cape","accessory","title");
+    private float yaw=-20, targetYaw=-20;
+    private boolean shop,busy,dragging;
+    private int page,filter,previewLeft,listLeft,listWidth;
+    private JsonObject state;
+    private Choice selected;
+    private String message="";
+
+    Closet(Screen parent){super(parent,"Гардероб WoidWatch");}
+
+    @Override protected void init(){
+        if(state==null&&!busy)send(new JsonObject());
+        else drawButtons();
     }
-    Button control(String label,int x,int y,int w,Runnable action){return addRenderableWidget(Hub.button(label,x,y,w,action));}
-    void drawButtons(){
-        clearWidgets();int x=width/2-118;
-        control("Инвентарь",x,26,116,()->{shop=false;page=0;drawButtons();});control("Магазин",x+120,26,116,()->{shop=true;page=0;drawButtons();});
+
+    private void send(JsonObject body){
+        if(busy)return;
+        busy=true;
+        message="Синхронизация…";
+        drawButtons();
+        Client.api("/desktop/wardrobe",body).whenComplete((result,error)->
+            net.minecraft.client.Minecraft.getInstance().execute(()->{
+                busy=false;
+                if(error==null){
+                    state=result;
+                    message="";
+                    selected=null;
+                    Client.next.remove(minecraft.getUser().getName());
+                }else message="Гардероб недоступен. Проверьте вход в WoidWatch.";
+                if(minecraft.screen==this)drawButtons();
+            }));
+    }
+
+    private Button control(String label,int x,int y,int w,boolean selected,Runnable action){
+        return addRenderableWidget(Hub.button(label,x,y,w,selected,action));
+    }
+
+    private void drawButtons(){
+        clearWidgets();
+        int panelWidth=Math.min(510,width-16);
+        previewLeft=(width-panelWidth)/2;
+        int previewWidth=Math.max(78,panelWidth/3);
+        listLeft=previewLeft+previewWidth+10;
+        listWidth=panelWidth-previewWidth-10;
+        int half=(listWidth-4)/2;
+        control("Инвентарь",listLeft,26,half,!shop,()->switchMode(false));
+        control("Магазин",listLeft+half+4,26,listWidth-half-4,shop,()->switchMode(true));
+        int filterWidth=(listWidth-8)/FILTERS.size();
+        for(int i=0;i<FILTERS.size();i++){
+            int index=i;
+            control(FILTERS.get(i),listLeft+i*(filterWidth+2),48,filterWidth,filter==i,()->{
+                filter=index;page=0;selected=null;drawButtons();
+            });
+        }
         if(state!=null){
-            var choices=Choice.rows(state,shop);
-            int perPage=2*Math.max(1,(height-95)/21);
+            var choices=Choice.rows(state,shop).stream().filter(row->filter==0||slot(row).equals(SLOTS.get(filter))).toList();
+            int perPage=Math.max(1,(height-126)/21);
             int pages=Math.max(1,(choices.size()+perPage-1)/perPage);
             page=Math.min(page,pages-1);
             for(int i=0;i<perPage&&page*perPage+i<choices.size();i++){
                 var choice=choices.get(page*perPage+i);
-                control(choice.label(),width/2-152+i%2*153,48+21*(i/2),151,()->send(choice.request()))
-                    .active=!busy&&!choice.op().isEmpty();
+                control(choice.label(),listLeft,70+21*i,listWidth,choice.equals(selected),()->{
+                    selected=choice;drawButtons();
+                });
             }
             if(pages>1){
-                control("‹",width/2-96,height-22,46,()->{page--;drawButtons();}).active=page>0;
-                control("›",width/2+50,height-22,46,()->{page++;drawButtons();}).active=page+1<pages;
+                control("‹",listLeft,height-47,26,false,()->{page--;drawButtons();}).active=page>0;
+                control("›",listLeft+28,height-47,26,false,()->{page++;drawButtons();}).active=page+1<pages;
+            }
+            if(selected!=null&&!selected.op().isEmpty()){
+                String action=switch(selected.op()){
+                    case "claim"->"Получить";
+                    case "equip"->"Надеть";
+                    case "remove"->"Снять";
+                    case "save"->"Сохранить";
+                    default->"Применить";
+                };
+                control(action,listLeft+listWidth-86,height-47,86,true,()->send(selected.request())).active=!busy;
             }
         }
-        control("Назад",width/2-45,height-22,90,this::onClose);
+        control("Назад",previewLeft,height-24,84,false,this::onClose);
+    }
+
+    private void switchMode(boolean store){
+        shop=store;page=0;selected=null;drawButtons();
+    }
+
+    private String slot(Choice row){
+        if(row.op().equals("remove"))return row.item();
+        var catalog=state.getAsJsonObject("catalog");
+        return catalog.has(row.item())?catalog.getAsJsonArray(row.item()).get(0).getAsString():"";
+    }
+
+    private Client.Look preview(){
+        var current=Client.lookup(minecraft.getUser().getName());
+        if(current==null)current=new Client.Look(Client.steve,"","","","",false);
+        if(state==null)return current;
+        String hat=state.get("hat").getAsString(),cape=state.get("cape").getAsString(),pin=state.get("accessory").getAsString();
+        if(selected!=null){
+            String item=selected.op().equals("remove")?"":selected.item();
+            switch(slot(selected)){
+                case "hat"->hat=item;
+                case "cape"->cape=item;
+                case "accessory"->pin=item;
+            }
+        }
+        return new Client.Look(current.skin(),current.title(),pin,hat,cape,current.slim());
+    }
+
+    @Override public boolean mouseClicked(double x,double y,int button){
+        if(button==0&&x>=previewLeft&&x<listLeft-7&&y>=26&&y<height-50){dragging=true;return true;}
+        return super.mouseClicked(x,y,button);
     }
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
-        if(button==0&&width>=405&&x<width/2-152){yaw=(float)((yaw+dx*2.5)%360);return true;}
+        if(button==0&&dragging){targetYaw+=(float)(dx*2.2);return true;}
         return super.mouseDragged(x,y,button,dx,dy);
     }
-    public void render(GuiGraphics g,int mx,int my,float tick){renderPanel(g,mx,my,tick);
-        var look=Client.lookup(minecraft.getUser().getName());
-        if(look!=null&&width>=405){
-            MenuAvatar.draw(g,look,(width/2-152)/2,height/2-53,25,yaw,8);
-            g.drawCenteredString(font,"Перетащи, чтобы повернуть",(width/2-152)/2,height/2+48,0xffb4d1c9);
+    @Override public boolean mouseReleased(double x,double y,int button){
+        if(button==0&&dragging){dragging=false;return true;}
+        return super.mouseReleased(x,y,button);
+    }
+
+    @Override public void render(GuiGraphics g,int mx,int my,float tick){
+        renderPanel(g,mx,my,tick);
+        int split=listLeft-8;
+        g.fillGradient(previewLeft,26,split,height-49,0xff183841,0xff0c1d25);
+        int cx=(previewLeft+split)/2;
+        g.drawCenteredString(font,"Персонаж",cx,34,0xff86e2c9);
+        g.drawCenteredString(font,"Поворот мышью",cx,height-63,0xffb4d1c9);
+        yaw+=(targetYaw-yaw)*.27f;
+        int scale=Math.clamp((height-114)/5,8,42);
+        g.enableScissor(previewLeft,45,split,height-68);
+        try{
+            MenuAvatar.draw(g,preview(),cx,(height-23)/2-2*scale,scale,yaw,8);
+        }finally{
+            g.disableScissor();
         }
-        g.drawCenteredString(font,message,width/2,height-34,0xffffff);}
+        if(!message.isBlank())g.drawCenteredString(font,message,(listLeft+listLeft+listWidth)/2,height-17,0xffb4d1c9);
+    }
 }

@@ -42,13 +42,49 @@ final class Wardrobe extends JDialog {
         var stage=glass(new BorderLayout(4,8),195);stage.add(Look.label("ВИД ПЕРСОНАЖА",12,Look.MINT,true),BorderLayout.NORTH);
         avatar.studio=true;avatar.follow=false;stage.add(avatar);
         var sliders=Look.clear(new GridLayout(0,1,0,2));
-        sliders.add(slider("Поворот",-180,180,0,n->{avatar.turn=Math.toRadians(n);avatar.repaint();}));
-        sliders.add(slider("Масштаб",70,125,100,n->{avatar.zoom=n/100.;avatar.repaint();}));
+        var rotation=new JSlider(-180,180,22);
+        avatar.turn=Math.toRadians(rotation.getValue());
+        avatar.setTurn(avatar.turn);
+        var scale=new JSlider(70,125,100);
+        sliders.add(slider("Поворот",rotation,n->avatar.setTurn(avatar.turn+Math.IEEEremainder(Math.toRadians(n)-avatar.turn,2*Math.PI))));
+        sliders.add(slider("Масштаб",scale,n->avatar.setZoom(n/100.)));
+        var turnDrag=new java.awt.event.MouseAdapter(){
+            private int lastX;
+            private double angle;
+            private boolean dragging;
+            @Override public void mousePressed(java.awt.event.MouseEvent event){
+                if(!SwingUtilities.isLeftMouseButton(event))return;
+                dragging=true;
+                lastX=event.getX();
+                angle=Math.toDegrees(avatar.turn);
+                avatar.setCursor(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR));
+            }
+            @Override public void mouseDragged(java.awt.event.MouseEvent event){
+                if(!dragging)return;
+                angle+=(event.getX()-lastX)*.75;
+                lastX=event.getX();
+                rotation.setValue((int)Math.round(Math.IEEEremainder(angle,360)));
+                avatar.setTurn(Math.toRadians(angle));
+            }
+            @Override public void mouseReleased(java.awt.event.MouseEvent event){
+                dragging=false;
+                avatar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            }
+        };
+        avatar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        avatar.setToolTipText("Перетащите модель для поворота. Колёсико меняет масштаб.");
+        avatar.addMouseListener(turnDrag);
+        avatar.addMouseMotionListener(turnDrag);
+        avatar.addMouseWheelListener(e->{
+            scale.setValue(scale.getValue()-(int)Math.round(e.getPreciseWheelRotation()*5));
+            e.consume();
+        });
         stage.add(sliders,BorderLayout.SOUTH);body.add(stage);
         var catalog=glass(new BorderLayout(4,8),226);body.add(catalog);catalog.add(tabs,BorderLayout.NORTH);
         var list=Look.clear(new BorderLayout());list.add(rows,BorderLayout.NORTH);
         var scroll=new JScrollPane(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
         scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        smoothScroll(scroll);
         catalog.add(scroll);
         var footer=glass(new BorderLayout(7,8),236);scene.add(footer,BorderLayout.SOUTH);footer.add(note,BorderLayout.NORTH);
         var actions=Look.clear(new FlowLayout(FlowLayout.RIGHT,6,0));footer.add(actions,BorderLayout.EAST);
@@ -70,10 +106,33 @@ final class Wardrobe extends JDialog {
         };panel.setOpaque(false);panel.setBorder(Look.pad(13,14));return panel;
     }
 
-    JPanel slider(String label,int min,int max,int value,java.util.function.IntConsumer change){
+    static void smoothScroll(JScrollPane pane){
+        pane.setWheelScrollingEnabled(false);
+        var bar=pane.getVerticalScrollBar();
+        double[] target={0};
+        var timer=new javax.swing.Timer(16,null);
+        timer.addActionListener(e->{
+            if(!pane.isShowing()){timer.stop();return;}
+            int current=bar.getValue();
+            int end=(int)Math.round(Math.clamp(target[0],bar.getMinimum(),bar.getMaximum()-bar.getVisibleAmount()));
+            int step=(int)Math.round((end-current)*.24);
+            if(step==0){bar.setValue(end);timer.stop();}else bar.setValue(current+step);
+        });
+        pane.addMouseWheelListener(e->{
+            if(!timer.isRunning())target[0]=bar.getValue();
+            target[0]=Math.clamp(target[0]+e.getPreciseWheelRotation()*52,
+                bar.getMinimum(),bar.getMaximum()-bar.getVisibleAmount());
+            timer.start();e.consume();
+        });
+        bar.addMouseListener(new java.awt.event.MouseAdapter(){
+            @Override public void mousePressed(java.awt.event.MouseEvent event){timer.stop();}
+        });
+    }
+
+    JPanel slider(String label,JSlider input,java.util.function.IntConsumer change){
         var row=Look.clear(new BorderLayout(8,0));row.add(Look.label(label,12,Look.MUTED,true),BorderLayout.WEST);
-        var input=new JSlider(min,max,value);input.setOpaque(false);input.getAccessibleContext().setAccessibleName(label);
-        var reading=Look.label(Integer.toString(value),12,Look.PAPER,false);reading.setPreferredSize(new Dimension(30,20));
+        input.setOpaque(false);input.getAccessibleContext().setAccessibleName(label);
+        var reading=Look.label(Integer.toString(input.getValue()),12,Look.PAPER,false);reading.setPreferredSize(new Dimension(30,20));
         input.setUI(new BasicSliderUI(input){
             public void paintTrack(Graphics gr){var g=(Graphics2D)gr.create();int y=trackRect.y+trackRect.height/2-2;
                 g.setColor(Look.EDGE);g.fillRoundRect(trackRect.x,y,trackRect.width,4,4,4);g.setColor(Look.MINT);

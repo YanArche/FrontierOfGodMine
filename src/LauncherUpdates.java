@@ -9,8 +9,8 @@ import java.util.concurrent.TimeUnit;
 import javax.swing.JOptionPane;
 
 final class LauncherUpdates {
-    static final int BUILD = 23;
-    static final String VERSION = "1.11.11";
+    static final int BUILD = 24;
+    static final String VERSION = "1.11.12";
     static final String CHANNEL = "https://raw.githubusercontent.com/"+Pack.PROJECT+"/main/launcher/stable.json";
     static Path home(){return Frontier.game().getParent().resolve("woidwatch");}
     record Release(int build,String version,String hash,long bytes) {}

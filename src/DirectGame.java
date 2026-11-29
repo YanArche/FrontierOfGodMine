@@ -120,6 +120,23 @@ final class DirectGame {
         return installation(managed,false,log);
     }
 
+    static void configureEarlyWindow(Path game,boolean enabled)throws IOException{
+        Path config=game.resolve("config/fml.toml");
+        Files.createDirectories(config.getParent());
+        String old=Files.exists(config)?Files.readString(config):"";
+        String updated=topLevelSetting(old,"earlyWindowProvider","\"fmlearlywindow\"");
+        updated=topLevelSetting(updated,"earlyWindowControl",Boolean.toString(enabled));
+        if(!old.equals(updated))Pack.write(config,updated);
+    }
+
+    private static String topLevelSetting(String toml,String key,String value){
+        var setting=java.util.regex.Pattern.compile("(?m)^([ \t]*"+key+"[ \t]*=[ \t]*)[^\r\n#]*");
+        var match=setting.matcher(toml);
+        return match.find()
+            ? match.replaceFirst(java.util.regex.Matcher.quoteReplacement(match.group(1)+value))
+            : key+" = "+value+System.lineSeparator()+toml;
+    }
+
     static void run(Path game,MinecraftAccount.Identity identity,boolean local,Consumer<String> log,boolean verifyOnly,String address)throws Exception{
         log.accept("Проверка файлов Minecraft и NeoForge…");
         var installation=prepare(local,log);
@@ -200,28 +217,47 @@ final class DirectGame {
                     if(ticket!=null){builder.environment().put("WW_COSMETICS",ticket.get("ticket").getAsString());builder.environment().put("WW_COSMETICS_MODE",test?"test":"production");}
                 }catch(Exception unavailable){log.accept("Сервис гардероба недоступен");}
             }
-            long started=System.nanoTime(), connecting=0;
-            var p=builder.start();
-            try(var lines=p.inputReader()){
-                String line;
-                while((line=lines.readLine())!=null){
-                    if(line.contains("NeoForge mod loading"))log.accept("NeoForge загружает моды");
-                    else if(line.contains("Reloading ResourceManager"))log.accept("Minecraft загружает ресурспаки");
-                    else if(line.contains("Sound engine started"))log.accept("Звук игры готов");
-                    else if(line.contains("minecraft:textures/atlas/gui.png-atlas"))log.accept("Интерфейс Minecraft загружен");
-                    else if(line.contains("ConnectScreen/")&&line.contains("Connecting to ")){
-                        connecting=System.nanoTime();
-                        log.accept("Подключение к серверу Frontier · запуск "+java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(connecting-started)+" с");
-                    }else if(connecting!=0&&line.contains("WoidWatch: remote world ready")){
-                        log.accept("Вход подтверждён · "+java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(System.nanoTime()-connecting)+" с");
-                        connecting=0;
-                    }else if(connecting!=0&&line.contains("Client disconnected with reason:")){
-                        log.accept("Сервер отклонил вход: "+line.substring(line.indexOf("Client disconnected with reason:")+"Client disconnected with reason:".length()).strip());
-                        connecting=0;
+            boolean earlyWindow=!Frontier.MAC;
+            if(!verifyOnly)configureEarlyWindow(game,earlyWindow);
+            for(int attempt=0;;attempt++){
+                long started=System.nanoTime(), connecting=0;
+                boolean graphicsStartup=false,modLoading=false;
+                var p=builder.start();
+                try(var lines=p.inputReader()){
+                    String line;
+                    while((line=lines.readLine())!=null){
+                        if(line.contains("ImmediateWindowHandler")||line.contains("Sodium-GraphicsAdapterProbe"))
+                            graphicsStartup=true;
+                        if(line.contains("NeoForge mod loading")||line.contains("Reloading ResourceManager"))
+                            modLoading=true;
+                        if(line.contains("NeoForge mod loading"))log.accept("NeoForge загружает моды");
+                        else if(line.contains("Reloading ResourceManager"))log.accept("Minecraft загружает ресурспаки");
+                        else if(line.contains("Sound engine started"))log.accept("Звук игры готов");
+                        else if(line.contains("minecraft:textures/atlas/gui.png-atlas"))log.accept("Интерфейс Minecraft загружен");
+                        else if(line.contains("ConnectScreen/")&&line.contains("Connecting to ")){
+                            connecting=System.nanoTime();
+                            log.accept("Подключение к серверу Frontier · запуск "+java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(connecting-started)+" с");
+                        }else if(connecting!=0&&line.contains("WoidWatch: remote world ready")){
+                            log.accept("Вход подтверждён · "+java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(System.nanoTime()-connecting)+" с");
+                            connecting=0;
+                        }else if(connecting!=0&&line.contains("Client disconnected with reason:")){
+                            log.accept("Сервер отклонил вход: "+line.substring(line.indexOf("Client disconnected with reason:")+"Client disconnected with reason:".length()).strip());
+                            connecting=0;
+                        }
                     }
                 }
+                int code=p.waitFor();
+                if(code==0)break;
+                if(attempt==0&&!verifyOnly&&earlyWindow&&graphicsStartup&&!modLoading){
+                    Path latest=game.resolve("logs/latest.log");
+                    if(Files.isRegularFile(latest))
+                        Files.copy(latest,latest.resolveSibling("early-window-first-attempt.log"),StandardCopyOption.REPLACE_EXISTING);
+                    configureEarlyWindow(game,false);
+                    log.accept("Повторный запуск без раннего окна NeoForge…");
+                    continue;
+                }
+                throw new IOException("Minecraft завершился с кодом "+code+". Проверьте logs/latest.log и crash-reports в папке сборки.");
             }
-            if(p.waitFor()!=0)throw new IOException("Minecraft завершился с ошибкой. Проверьте logs/latest.log в папке сборки.");
         }finally{Files.deleteIfExists(argfile);}
     }
 }

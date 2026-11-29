@@ -11,6 +11,7 @@ import java.util.function.Consumer;
 import java.util.zip.*;
 
 final class Pack {
+    private static final String RETIRED_GRAND_TELEPORT = "mods/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar";
     static final String PROJECT = "YanArche/FrontierOfGodMine";
     static final Gson JSON = new GsonBuilder().setPrettyPrinting().create();
     static final HttpClient HTTP = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(15)).build();
@@ -93,6 +94,11 @@ final class Pack {
         if(index.get("format").getAsInt()!=1 || !index.get("neoforge").getAsString().equals("21.1.267"))throw new IOException("Требуется новая версия приложения.");
         JsonObject files=index.getAsJsonObject("files"),old=Files.exists(current)?read(current).getAsJsonObject("files"):new JsonObject();
         JsonObject seeds=read(seed).getAsJsonObject("files"),changes=new JsonObject();
+        // Old desktop archives may still seed this incompatible JAR, even without a cached index.
+        files.remove(RETIRED_GRAND_TELEPORT);
+        write(next,JSON.toJson(index));
+        if(Files.isRegularFile(safe(RETIRED_GRAND_TELEPORT)))
+            changes.addProperty(RETIRED_GRAND_TELEPORT,true);
         Path override=tx.resolve("overrides.zip"); ZipFile extras=null;
         try(var bundle=new ZipFile(resources.resolve("payload.zip").toFile())){
             for(var pair:files.entrySet()){

@@ -82,7 +82,7 @@ public class Frontier {
                 identity=AccountPanel.identity(target);
                 log.accept("Проверка файлов Фронтира");
             }
-            new Pack(target,resources,server,log).update(direct || offline);
+            new Pack(target,resources,server,log).update(offline);
             if(server)loader(target,true,log);
             if(server){
                 Path eula=target.resolve("eula.txt");

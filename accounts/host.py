@@ -33,6 +33,9 @@ def main():
     except FileExistsError:pass
     os.environ["WOIDWATCH_COOKIE_KEY"]=key.read_text()
     os.environ["WOIDWATCH_DATABASE"]=str(data/("test.sqlite" if stub else "accounts.sqlite"))
+    owner_file = data/"owner-id.txt"
+    if not stub and owner_file.is_file():
+        os.environ["WOIDWATCH_OWNER_ID"] = owner_file.read_text(encoding="utf-8-sig").strip()
     from service import app,database,digest
     if args.mode in ("invite","stub"):
         invite=secrets.token_urlsafe(24)
@@ -55,11 +58,11 @@ def main():
         for name,value in defaults.items():
             if not any(re.match(r"^\s*"+name+r"(?:\s|[:=]|$)",line) for line in settings):
                 settings.append(name+"="+value)
-        settings=[line for line in settings if not re.match(r"^\s*(online-mode|enforce-secure-profile)(?:\s|[:=]|$)",line)]
+        settings=[line for line in settings if not re.match(r"^\s*(online-mode|enforce-secure-profile|allow-flight)(?:\s|[:=]|$)",line)]
         if any(line.rstrip().endswith(chr(92)) for line in settings):
             raise SystemExit("Multiline server.properties is unsupported")
         temp=props.with_suffix(".woidwatch.tmp")
-        temp.write_text("\n".join(settings+["online-mode=true","enforce-secure-profile=false",""]),encoding="iso-8859-1")
+        temp.write_text("\n".join(settings+["online-mode=true","enforce-secure-profile=false","allow-flight=true",""]),encoding="iso-8859-1")
         os.replace(temp,props)
         verifier=secrets.token_urlsafe(32)
         app.config["GAME_VERIFIER"]=verifier

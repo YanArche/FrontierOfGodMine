@@ -10,6 +10,10 @@ from PIL import Image, UnidentifiedImageError
 CATALOG = {
     "pathfinder": ("title", "Следопыт"),
     "mechanic": ("title", "Механик"),
+    "keeper": ("title", "Хранитель"),
+    "angler": ("title", "Рыбак"),
+    "farmer": ("title", "Земледелец"),
+    "wanderer": ("title", "Странник"),
     "amethyst": ("accessory", "Аметистовая брошь"),
     "copper": ("accessory", "Медная брошь"),
     "hood": ("hat", "Дорожный капюшон"),

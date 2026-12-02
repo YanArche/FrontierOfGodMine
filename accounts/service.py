@@ -193,3 +193,6 @@ install_social(app,database,digest)
 
 from worlds import install as install_worlds
 install_worlds(app,database,digest)
+
+from admin import install as install_admin
+install_admin(app,database,digest)

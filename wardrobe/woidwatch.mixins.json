@@ -1,1 +1,1 @@
-{"required":true,"minVersion":"0.8","package":"ww.mixin","compatibilityLevel":"JAVA_21","client":["SkinMixin","GameLoginMixin","MultiplayerMixin","RelayBindMixin","RelayLoginMixin","SmallShipsConfigMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"minVersion":"0.8","package":"ww.mixin","compatibilityLevel":"JAVA_21","client":["SkinMixin","GameLoginMixin","MultiplayerMixin","RelayBindMixin","RelayLoginMixin","SmallShipsConfigMixin","PauseReturnMixin","DisconnectReturnMixin","TabAppearanceMixin"],"injectors":{"defaultRequire":1}}

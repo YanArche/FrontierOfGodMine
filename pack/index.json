@@ -1869,6 +1869,11 @@
       "server": true,
       "url": "https://edge.forgecdn.net/files/6835/168/FallingTree-1.21.1-1.21.1.11.jar"
     },
+    "mods/FarmersDelight-1.21.1-1.3.4.jar": {
+      "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
+      "server": true,
+      "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar"
+    },
     "mods/GatewaysToEternity-1.21.1-5.1.0.jar": {
       "sha256": "5e4f87781e045e67492c0589b1062504df76ca33215ab0358fc8e4a1be5efac5",
       "server": true,
@@ -2084,6 +2089,11 @@
       "server": true,
       "url": "https://edge.forgecdn.net/files/7642/730/ars_technica-1.21.1-2.7.6.jar"
     },
+    "mods/autoplant-1.21.1-1.0.3.jar": {
+      "sha256": "aab9d74562b968ec2858811a62e0151911979e9c3debeeb7c6ac66cdcd63c23a",
+      "server": true,
+      "url": "https://edge.forgecdn.net/files/8428/366/autoplant-1.21.1-1.0.3.jar"
+    },
     "mods/autotrash-neoforge-1.21.1-1.2.1.jar": {
       "sha256": "7805fb05e13bb133941079b73bc65dae50846cce37e6051d05efff995e1b658e",
       "server": true,
@@ -2269,6 +2279,11 @@
       "server": false,
       "url": "https://edge.forgecdn.net/files/9537/151/fancymenu_neoforge_3.10.0_MC_1.21.1.jar"
     },
+    "mods/farmersrespite-1.21.1-3.0.1.jar": {
+      "sha256": "ccf779c2fce248e430301450eb06ea9767b0f442da216da99667cff2d4935fd3",
+      "server": true,
+      "url": "https://cdn.modrinth.com/data/AioQLjKj/versions/aChm7DAW/farmersrespite-1.21.1-3.0.1.jar"
+    },
     "mods/fast-ip-ping-v1.0.12-mc1.21.1-neoforge.jar": {
       "sha256": "f849ddf7a3eb39b58d5ad8abc96673130685017f0990620522f4f2a07cf40c55",
       "server": false,
@@ -2278,6 +2293,11 @@
       "sha256": "3469b987bd21dc7e08f8eef40603229569fc4d76552d1fa94bded21fca44c6d2",
       "server": true,
       "url": "https://edge.forgecdn.net/files/9334/643/fletchery_expanded-neoforge-1.21.1-2.0.1.jar"
+    },
+    "mods/flib-1.21.1-0.2.8.jar": {
+      "sha256": "d3802d9b51b8b360775788641024d2e8d1948366de0333503638307e082687ca",
+      "server": true,
+      "url": "https://edge.forgecdn.net/files/8462/848/flib-1.21.1-0.2.8.jar"
     },
     "mods/forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar": {
       "sha256": "bcbb5d8479032690d53debfcf61c0477080ff6d1d4dae9a9a85122b47377646a",
@@ -2401,7 +2421,7 @@
     },
     "mods/jei-1.21.1-neoforge-19.64.0.455.jar": {
       "sha256": "f7a9de3d7ee07eed8d293a1a1a0f6afaac556eb43c103523457bd07ebb551e7b",
-      "server": false,
+      "server": true,
       "url": "https://edge.forgecdn.net/files/9205/121/jei-1.21.1-neoforge-19.64.0.455.jar"
     },
     "mods/justenoughbreeding-neoforge-1.21.1-3.3.1.jar": {
@@ -2603,6 +2623,11 @@
       "sha256": "61cbcd1cf57cdb38eba89393c8f18ce9839d17d6e1cf5f7aa2616a82a2268e98",
       "server": true,
       "url": "https://edge.forgecdn.net/files/9028/199/villagesandpillages-neoforge-2.0.0%2bmc1.21.1.jar"
+    },
+    "mods/voicechat-neoforge-1.21.1-2.6.22.jar": {
+      "sha256": "63116a4d21bd57221482d971dd85822f7c723c210b60411670cdb0aa26873cac",
+      "server": true,
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/2s7zUspF/voicechat-neoforge-1.21.1-2.6.22.jar"
     },
     "mods/watut-neoforge-1.21.0-1.2.7.jar": {
       "sha256": "b1aac4b9832e16439ee86f27814f7b6a42f2f6bea0ea6949dfffffcd0599d88c",

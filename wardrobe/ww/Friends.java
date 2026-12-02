@@ -62,11 +62,30 @@ final class Friends extends Hub {
         if((page+1)*visible<names.size())control("›",left+27,height-24,24,()->{page++;layout();});
         control("Обновить",width/2-72,height-24,69,()->request("view",""));
         control("Назад",width/2+2,height-24,69,this::onClose);
+        if(minecraft.player!=null&&tab==0&&!names.isEmpty()){
+            control("Телепорт",left+available-132,height-46,65,()->friendCommand("tpa"));
+            control("Сообщение",left+available-65,height-46,65,()->friendCommand("msg"));
+        }
+    }
+    private void friendCommand(String command){
+        String name=draft.strip();
+        if(state==null||!name.matches("[A-Za-z0-9_]{3,16}")||
+            !state.getAsJsonArray("friends").contains(new JsonPrimitive(name))){
+            note="Выбери друга в списке.";return;
+        }
+        var connection=minecraft.getConnection();
+        if(connection==null){note="Подключись к серверу.";return;}
+        if(command.equals("msg")){
+            minecraft.setScreen(new net.minecraft.client.gui.screens.ChatScreen("/msg "+name+" "));
+        }else{
+            connection.sendCommand("tpa "+name);
+            note="Запрос отправлен серверу.";
+        }
     }
     @Override public void render(GuiGraphics g,int mx,int my,float tick){
         renderPanel(g,mx,my,tick);
         String message=Client.ticket==null?"Войдите через WoidWatch.":note;
         if(message.isEmpty()&&state!=null&&state.getAsJsonArray(SECTIONS.get(tab).id).isEmpty())message="Здесь пока пусто.";
-        g.drawCenteredString(font,message,width/2,height-41,0xffb7d5d0);
+        g.drawCenteredString(font,message,width/2,height-58,0xffb7d5d0);
     }
 }

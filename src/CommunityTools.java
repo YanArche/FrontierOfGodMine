@@ -17,16 +17,18 @@ final class CommunityTools {
     private final JDialog dialog;
     private final JLabel notice=new JLabel(" ");
 
-    static void open(JFrame owner){
-        new CommunityTools(owner).dialog.setVisible(true);
+    static void open(JFrame owner,boolean wallet){
+        new CommunityTools(owner,wallet).dialog.setVisible(true);
     }
 
-    private CommunityTools(JFrame owner){
-        dialog=new JDialog(owner,"Багрепорты и монеты · WoidWatch",true);
+    private CommunityTools(JFrame owner,boolean wallet){
+        dialog=new JDialog(owner,wallet?"Кошелёк · WoidWatch":"Багрепорты · WoidWatch",true);
         var tabs=new JTabbedPane();
-        tabs.addTab("Сообщить о баге",createReport());
-        tabs.addTab("Мои багрепорты",reports(false));
-        tabs.addTab("Монеты",coins());
+        if(wallet)tabs.addTab("Баланс и операции",coins());
+        else{
+            tabs.addTab("Сообщить о баге",createReport());
+            tabs.addTab("Мои багрепорты",reports(false));
+        }
         tabs.addChangeListener(event->{
             if(tabs.getSelectedComponent() instanceof JPanel selected
                 &&selected.getClientProperty("initialLoad") instanceof Runnable load){
@@ -37,10 +39,23 @@ final class CommunityTools {
         var root=new JPanel(new BorderLayout(8,8));root.setBorder(Look.pad(12,12));
         root.add(tabs);root.add(notice,BorderLayout.SOUTH);
         dialog.setContentPane(root);dialog.setSize(770,610);dialog.setLocationRelativeTo(owner);
-        run(null,()->call("/desktop/feedback/list",new JsonObject()),result->{
+        if(wallet){
+            new SwingWorker<JsonObject,Void>(){
+                protected JsonObject doInBackground()throws Exception{
+                    return call("/desktop/admin/players",new JsonObject());
+                }
+                protected void done(){
+                    try{
+                        String role=get().get("role").getAsString();
+                        if(role.equals("owner")||role.equals("admin"))tabs.addTab("Управление монетами",staffCoins());
+                    }catch(java.util.concurrent.ExecutionException ignored){
+                        // This endpoint is unavailable to regular players. Their wallet remains usable.
+                    }catch(InterruptedException e){Thread.currentThread().interrupt();}
+                }
+            }.execute();
+        }else run(null,()->call("/desktop/feedback/list",new JsonObject()),result->{
             String role=result.get("role").getAsString();
             if(!role.equals("player"))tabs.addTab("Обработка багрепортов",reports(true));
-            if(role.equals("owner")||role.equals("admin"))tabs.addTab("Управление монетами",staffCoins());
         });
     }
 
@@ -75,14 +90,20 @@ final class CommunityTools {
         var panel=column();
         var title=new JTextField();var category=new JComboBox<>(CATEGORY_NAMES);
         var description=new JTextArea(9,42);description.setLineWrap(true);description.setWrapStyleWord(true);
-        var attachments=new JLabel("Скриншоты не выбраны");var select=new JButton("Выбрать до трёх PNG или JPG");
-        var send=new JButton("Отправить багрепорт");var clear=new JButton("Убрать вложения");
+        var attachments=new JLabel("Скриншоты не выбраны");var select=Look.button("Выбрать до трёх PNG или JPG",false);
+        var send=Look.button("Отправить багрепорт",false);var clear=Look.button("Убрать вложения",false);
         var chooser=new JFileChooser();chooser.setMultiSelectionEnabled(true);
         chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Изображения PNG и JPG","png","jpg","jpeg"));
         var files=new java.util.ArrayList<File>();
         var draft=new String[]{null,null};
-        panel.add(Look.field("Название",title));panel.add(category);panel.add(new JLabel("Что случилось и как повторить"));
-        panel.add(new JScrollPane(description));panel.add(select);panel.add(clear);panel.add(attachments);panel.add(send);
+        var titleRow=Look.field("Название",title);
+        titleRow.setMaximumSize(new Dimension(Integer.MAX_VALUE,titleRow.getPreferredSize().height));
+        category.setMaximumSize(new Dimension(Integer.MAX_VALUE,34));
+        var attachmentActions=Look.clear(new FlowLayout(FlowLayout.LEFT,6,0));
+        attachmentActions.add(select);attachmentActions.add(clear);attachmentActions.add(attachments);
+        panel.add(titleRow);panel.add(Box.createVerticalStrut(8));panel.add(category);
+        panel.add(Box.createVerticalStrut(12));panel.add(Look.label("Что случилось и как повторить",13,Look.MUTED,true));
+        panel.add(Look.scroll(description));panel.add(attachmentActions);panel.add(send);
         select.addActionListener(e->{
             if(chooser.showOpenDialog(dialog)!=JFileChooser.APPROVE_OPTION)return;
             File[] chosen=chooser.getSelectedFiles();
@@ -130,15 +151,15 @@ final class CommunityTools {
         var panel=new JPanel(new BorderLayout(8,8));panel.setBorder(Look.pad(10,10));
         var filters=new JPanel(new FlowLayout(FlowLayout.LEFT));panel.add(filters,BorderLayout.NORTH);
         var statusFilter=filter(STATUS_NAMES);var categoryFilter=filter(CATEGORY_NAMES);
-        var refresh=new JButton("Обновить");var older=new JButton("Более ранние");
+        var refresh=Look.button("Обновить",false);var older=Look.button("Более ранние",false);
         filters.add(statusFilter);filters.add(categoryFilter);filters.add(refresh);filters.add(older);
         var rows=new java.util.ArrayList<JsonObject>();
         var model=new DefaultListModel<String>();var list=new JList<>(model);
         var details=new JTextArea();details.setEditable(false);details.setLineWrap(true);details.setWrapStyleWord(true);
-        var split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,new JScrollPane(list),new JScrollPane(details));
+        var split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,Look.scroll(list),Look.scroll(details));
         split.setDividerLocation(315);panel.add(split);
         var buttons=new JPanel(new FlowLayout(FlowLayout.LEFT));panel.add(buttons,BorderLayout.SOUTH);
-        var picture=new JButton("Скриншоты");var review=new JButton("Обработать");
+        var picture=Look.button("Скриншоты",false);var review=Look.button("Обработать",false);
         buttons.add(picture);if(manage)buttons.add(review);
         long[] cursor={0};
         Consumer<Boolean> load=previous->{
@@ -166,7 +187,7 @@ final class CommunityTools {
             var r=rows.get(i);
             details.setText(r.get("nickname").getAsString()+" · "+date(r,"created")+"\n"+r.get("version").getAsString()+"\n"
                 +label(r,"category",CATEGORIES,CATEGORY_NAMES)+" · "+label(r,"status",STATUSES,STATUS_NAMES)+"\n\n"
-                +r.get("description").getAsString()+"\n\n"+r.get("note").getAsString()+"\nМонеты: "+r.get("reward").getAsInt());
+                +r.get("description").getAsString()+"\n\n"+r.get("note").getAsString());
             details.setCaretPosition(0);
         });
         picture.addActionListener(e->{
@@ -188,13 +209,12 @@ final class CommunityTools {
             int i=list.getSelectedIndex();if(i<0)return;
             var r=rows.get(i);var fields=column();var status=new JComboBox<>(STATUS_NAMES);
             status.setSelectedIndex(java.util.Arrays.asList(STATUSES).indexOf(r.get("status").getAsString()));
-            var reward=new JSpinner(new SpinnerNumberModel(0,0,10000,1));
             var note=new JTextField(r.get("note").getAsString(),30);
-            fields.add(status);fields.add(new JLabel("Награда монетами (владелец или администратор)"));fields.add(reward);
+            fields.add(status);
             fields.add(Look.field("Комментарий игроку",note));
             if(JOptionPane.showConfirmDialog(dialog,fields,"Обработка",JOptionPane.OK_CANCEL_OPTION)!=JOptionPane.OK_OPTION)return;
             var json=new JsonObject();json.add("id",r.get("id"));json.add("expected",r.get("status"));
-            json.addProperty("status",STATUSES[status.getSelectedIndex()]);json.addProperty("reward",(Integer)reward.getValue());
+            json.addProperty("status",STATUSES[status.getSelectedIndex()]);
             json.addProperty("note",note.getText());
             run(review,()->call("/desktop/feedback/moderate",json),result->load.accept(false));
         });
@@ -204,9 +224,9 @@ final class CommunityTools {
     private JPanel coins(){
         var panel=column();var balance=new JLabel(" ");
         var history=new JTextArea(14,48);history.setEditable(false);
-        var promo=new JTextField();var redeem=new JButton("Активировать");var refresh=new JButton("Обновить");
-        var older=new JButton("Более ранние");
-        panel.add(balance);panel.add(new JScrollPane(history));panel.add(refresh);panel.add(older);panel.add(Look.field("Промокод",promo));panel.add(redeem);
+        var promo=new JTextField();var redeem=Look.button("Активировать",false);var refresh=Look.button("Обновить",false);
+        var older=Look.button("Более ранние",false);
+        panel.add(balance);panel.add(Look.scroll(history));panel.add(refresh);panel.add(older);panel.add(Look.field("Промокод",promo));panel.add(redeem);
         long[] cursor={0};
         Consumer<Boolean> load=previous->{
             var query=new JsonObject();
@@ -243,13 +263,13 @@ final class CommunityTools {
     private JPanel staffCoins(){
         var panel=column();var user=new JTextField();var note=new JTextField();
         var value=new JSpinner(new SpinnerNumberModel(1,1,10000,1));
-        var grant=new JButton("Начислить монеты");
+        var grant=Look.button("Начислить монеты",false);
         panel.add(Look.field("Ник получателя",user));panel.add(Look.field("Причина начисления",note));
         panel.add(new JLabel("Сумма"));panel.add(value);panel.add(grant);
         var promoAmount=new JSpinner(new SpinnerNumberModel(1,1,10000,1));
         var hours=new JSpinner(new SpinnerNumberModel(24,1,8760,1));
         var uses=new JSpinner(new SpinnerNumberModel(1,1,10000,1));
-        var create=new JButton("Создать промокод");var output=new JTextField();output.setEditable(false);
+        var create=Look.button("Создать промокод",false);var output=new JTextField();output.setEditable(false);
         panel.add(Box.createVerticalStrut(18));panel.add(new JLabel("Награда за промокод"));panel.add(promoAmount);
         panel.add(new JLabel("Срок в часах"));panel.add(hours);panel.add(new JLabel("Число активаций"));panel.add(uses);
         panel.add(create);panel.add(output);

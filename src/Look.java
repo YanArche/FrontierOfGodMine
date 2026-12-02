@@ -85,10 +85,44 @@ final class Look {
             cover(g,ART,w,h);g.setPaint(new GradientPaint(0,h*.32f,new Color(8,19,23,0),0,h,new Color(6,18,22,248)));g.fillRect(0,0,w,h);
             g.setPaint(new GradientPaint(0,0,new Color(8,18,23,105),w*.8f,0,new Color(8,18,23,0)));g.fillRect(0,0,w,h);g.dispose();}
     }
+    static JScrollPane scroll(Component content){
+        var scroll=new JScrollPane(content);
+        scroll.setBorder(BorderFactory.createLineBorder(EDGE));
+        scroll.getViewport().setBackground(INK);
+        var bar=scroll.getVerticalScrollBar();
+        bar.setUnitIncrement(18);
+        for(var scrollbar:new JScrollBar[]{bar,scroll.getHorizontalScrollBar()}){
+            scrollbar.setPreferredSize(new Dimension(10,10));
+            scrollbar.setUI(new javax.swing.plaf.basic.BasicScrollBarUI(){
+                protected JButton createDecreaseButton(int direction){return hidden();}
+                protected JButton createIncreaseButton(int direction){return hidden();}
+                private JButton hidden(){
+                    var button=new JButton();button.setPreferredSize(new Dimension(0,0));return button;
+                }
+                protected void paintTrack(Graphics g,JComponent c,Rectangle bounds){
+                    g.setColor(INK);g.fillRect(bounds.x,bounds.y,bounds.width,bounds.height);
+                }
+                protected void paintThumb(Graphics g,JComponent c,Rectangle bounds){
+                    g.setColor(isThumbRollover()?MINT:EDGE);
+                    g.fillRoundRect(bounds.x+1,bounds.y+1,bounds.width-2,bounds.height-2,8,8);
+                }
+            });
+        }
+        return scroll;
+    }
     static void defaults(){
         for(String k:new String[]{"Panel.background","OptionPane.background","FileChooser.background"})UIManager.put(k,INK);
         for(String k:new String[]{"Label.foreground","CheckBox.foreground","OptionPane.messageForeground","TextField.foreground","PasswordField.foreground","ComboBox.foreground","List.foreground","Spinner.foreground","Button.foreground"})UIManager.put(k,PAPER);
         for(String k:new String[]{"TextField.background","PasswordField.background","ComboBox.background","List.background","Button.background","CheckBox.background"})UIManager.put(k,PANEL);
+        for(String key:new String[]{"TextArea","EditorPane","Table","TableHeader","Viewport","TabbedPane","PopupMenu","Spinner","FormattedTextField"}){
+            UIManager.put(key+".background",INK);UIManager.put(key+".foreground",PAPER);
+        }
+        UIManager.put("TabbedPane.selected",PANEL);
+        UIManager.put("Table.gridColor",EDGE);
+        UIManager.put("Table.selectionBackground",EDGE);
+        UIManager.put("Table.selectionForeground",PAPER);
+        UIManager.put("TextArea.caretForeground",MINT);
+        UIManager.put("TextArea.selectionBackground",EDGE);
         UIManager.put("TextField.caretForeground",MINT);UIManager.put("PasswordField.caretForeground",MINT);
     }
 }

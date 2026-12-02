@@ -4,8 +4,6 @@ import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
-import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.network.chat.Component;
 
 class Hub extends Screen {
@@ -31,10 +29,8 @@ class Hub extends Screen {
     @Override public void onClose(){minecraft.setScreen(parent);}
     @Override protected void init(){
         int x=width/2-98;
-        addRenderableWidget(button("Сетевая игра",x,44,196,()->minecraft.setScreen(new JoinMultiplayerScreen(this)))).active=minecraft.allowsMultiplayer();
-        addRenderableWidget(button("Настройки игры",x,67,196,()->minecraft.setScreen(new OptionsScreen(this,minecraft.options))));
         addRenderableWidget(button("Открыть папку сборки",x,90,196,()->Util.getPlatform().openFile(minecraft.gameDirectory)));
-        addRenderableWidget(button("Совместные миры",x,113,196,()->minecraft.setScreen(new WorldsScreen(this))));
+        addRenderableWidget(button("Кошелёк",x,46,196,()->minecraft.setScreen(new Wallet(this))));
         addRenderableWidget(button("Назад",width/2-45,height-22,90,this::onClose));
     }
     void renderPanel(GuiGraphics graphics,int mx,int my,float tick){

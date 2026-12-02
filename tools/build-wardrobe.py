@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 libs=Path(sys.argv[1])
 neo=libs/"net/neoforged/neoforge/21.1.267"
-cp=[neo/"neoforge-21.1.267-client.jar",neo/"neoforge-21.1.267-universal.jar",*libs.glob("net/minecraft/client/**/*-srg.jar"),*libs.rglob("*.jar")]
+cp=[root/"lib/gson.jar",neo/"neoforge-21.1.267-client.jar",neo/"neoforge-21.1.267-universal.jar",*libs.glob("net/minecraft/client/**/*-srg.jar"),*libs.rglob("*.jar")]
 with tempfile.TemporaryDirectory() as tmp:
     out=Path(tmp)
     args=out/"args"

@@ -82,7 +82,7 @@ final class Wardrobe extends JDialog {
         stage.add(sliders,BorderLayout.SOUTH);body.add(stage);
         var catalog=glass(new BorderLayout(4,8),226);body.add(catalog);catalog.add(tabs,BorderLayout.NORTH);
         var list=Look.clear(new BorderLayout());list.add(rows,BorderLayout.NORTH);
-        var scroll=new JScrollPane(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
+        var scroll=Look.scroll(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
         scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         smoothScroll(scroll);
         catalog.add(scroll);
@@ -182,6 +182,7 @@ final class Wardrobe extends JDialog {
             var tab=Look.button(label,category.equals(id));tab.setFont(Look.font(11,true));tab.setBorder(Look.pad(6,7));tabs.add(tab);
             tab.addActionListener(e->{category=id;draw();});
         });
+        rows.setLayout(new GridLayout(0,java.util.Set.of("skin","sets").contains(category)?1:2,8,8));
         if(state!=null){
             preview();
             switch(category){
@@ -201,17 +202,17 @@ final class Wardrobe extends JDialog {
     }
 
     void tile(String id,boolean sample){
-        var row=glass(new BorderLayout(8,0),160);rows.add(row);
-        var item=Look.toggle(name(id),selected(category).equals(id));item.setOpaque(false);item.setForeground(Look.PAPER);item.setFont(Look.font(13,true));row.add(item);
+        var row=glass(new BorderLayout(0,6),180);rows.add(row);
+        var item=Look.toggle(name(id),selected(category).equals(id));item.setOpaque(false);item.setForeground(Look.PAPER);item.setFont(Look.font(13,true));row.add(item,BorderLayout.CENTER);
         item.addActionListener(e->select(item.isSelected()?id:""));
         var icon=artwork.get(id);
         if(icon!=null){
             int scale=Math.max(icon.getWidth(),icon.getHeight());
-            row.add(new JLabel(new ImageIcon(icon.getScaledInstance(Math.max(1,40*icon.getWidth()/scale),Math.max(1,40*icon.getHeight()/scale),Image.SCALE_FAST))),BorderLayout.WEST);
+            row.add(new JLabel(new ImageIcon(icon.getScaledInstance(Math.max(1,60*icon.getWidth()/scale),Math.max(1,60*icon.getHeight()/scale),Image.SCALE_FAST))),BorderLayout.NORTH);
         }
         if(store&&!sample&&!owned(id)){
-            var get=Look.button("Получить",false);row.add(get,BorderLayout.EAST);get.addActionListener(e->send(request("claim",id),false));
-        }else row.add(Look.label(sample?"Образец":owned(id)?"В наличии":"В магазине",11,Look.MUTED,false),BorderLayout.EAST);
+            var get=Look.button("Получить",false);row.add(get,BorderLayout.SOUTH);get.addActionListener(e->send(request("claim",id),false));
+        }else row.add(Look.label(sample?"Образец":owned(id)?"В наличии":"В магазине",11,Look.MUTED,false),BorderLayout.SOUTH);
     }
     void select(String id){if(busy)return;fitting.put(category,id);draw();
         if(!id.isEmpty()&&!owned(id))note.setText("Примерка · "+name(id)+" пока недоступен для сохранения.");

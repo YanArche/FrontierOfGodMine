@@ -3,7 +3,7 @@
   "packVersion": "1.0.0",
   "minecraft": "1.21.1",
   "neoforge": "21.1.267",
-  "overrides": "2bf24374f33c192f437902b2f00e6851ae9a57c6f6534d7404f7b71155bf72bc",
+  "overrides": "016dba7ded34db5586e52d4205ea2061d285b779506ebdc06d0723994a1eeab0",
   "files": {
     "CustomSkinLoader/CustomSkinLoader.json": {
       "sha256": "0ef19e13211b3557ec052186f57bd210822507a5e0e6a679ffd62b266c9f9e98",
@@ -1788,22 +1788,6 @@
       "sha256": "bd60f14054777a8ff406e6033adf965f861c3faa347826f0022532eeabb23c09",
       "server": false
     },
-    "essential/Essential (neoforge_1.21.1).jar": {
-      "sha256": "62fc153195559d1962a33c8d5f1b9936dea7eb4d1a8d208791c19ad89287c573",
-      "server": false
-    },
-    "essential/Essential (neoforge_1.21.1).jar.meta": {
-      "sha256": "3fbde5fbe0c91f225b706adc6335f311490b28f0f63842ed94b3490880361292",
-      "server": false
-    },
-    "essential/config.toml": {
-      "sha256": "653833320caa59e5e3f40a25db3a623fcbae8fee6cc7186f4e759602d86adb1b",
-      "server": false
-    },
-    "essential/essential-loader.properties": {
-      "sha256": "9ed4e250cb326ad078a54e70739050c3a61714914df4e1b191ec972de0d5bffe",
-      "server": false
-    },
     "mods/ApothicAttributes-1.21.1-2.11.0.jar": {
       "sha256": "17c42bb6dd5c0d820fe090e1bb5959578cd5ab7b70caf98a2a59b319fcc7e1ba",
       "server": true,
@@ -1858,11 +1842,6 @@
       "sha256": "085c3376dde5a84c0885db3ab7eee09105d0d7dd0a176808d05ecf73ecaecf79",
       "server": true,
       "url": "https://edge.forgecdn.net/files/9464/192/Enhanced-Celestials-2-Default-Lunar-Events-NeoForge-1.21.1-2.0.1.4.jar"
-    },
-    "mods/Essential_1-5-2_neoforge_1-21-1.jar": {
-      "sha256": "726bc47dcb521ce950880a998c202f3061966e6787071945e942327e5b0cbc52",
-      "server": false,
-      "url": "https://edge.forgecdn.net/files/9408/333/Essential_1-5-2_neoforge_1-21-1.jar"
     },
     "mods/FallingTree-1.21.1-1.21.1.11.jar": {
       "sha256": "70ee147602d2239e7a093e166fdf0c0abcef959d5d457c0f8f3669ef9b483dc4",
@@ -2675,7 +2654,7 @@
       "url": "https://edge.forgecdn.net/files/5731/744/zombieawareness-neoforge-1.21.0-1.13.2.jar"
     },
     "options.txt": {
-      "sha256": "e38d3b62d0149ca2270becf5b9fe6745b5cd44c2bace48226d8fe343cf44d3c6",
+      "sha256": "5723862636a6b57da75593135a822651f56e750c01c40d0436ba70f4e07fc3bf",
       "server": false
     },
     "resourcepacks/Frontier Interface/assets/frontier/textures/questbook/button.png": {

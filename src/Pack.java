@@ -11,6 +11,11 @@ import java.util.function.Consumer;
 import java.util.zip.*;
 
 final class Pack {
+    private static boolean retired(String key){
+        return key.equals(RETIRED_GRAND_TELEPORT)
+            ||key.matches("mods/(?i:essential[_-]).*\\.jar")
+            ||key.matches("essential/Essential .*\\.jar(?:\\.meta)?");
+    }
     private static final String RETIRED_GRAND_TELEPORT = "mods/GrandTeleport-NeoForge-1.21.1-neoforge-1.0.1.jar";
     static final String PROJECT = "YanArche/FrontierOfGodMine";
     static final Gson JSON = new GsonBuilder().setPrettyPrinting().create();
@@ -107,10 +112,18 @@ final class Pack {
         JsonObject files=index.getAsJsonObject("files"),old=Files.exists(current)?read(current).getAsJsonObject("files"):new JsonObject();
         JsonObject seeds=read(seed).getAsJsonObject("files"),changes=new JsonObject();
         // Old desktop archives may still seed this incompatible JAR, even without a cached index.
-        files.remove(RETIRED_GRAND_TELEPORT);
+        var retiredKeys=new java.util.HashSet<String>();
+        retiredKeys.add(RETIRED_GRAND_TELEPORT);
+        for(String directory:new String[]{"mods","essential"}){
+            Path folder=game.resolve(directory);
+            if(Files.isDirectory(folder,LinkOption.NOFOLLOW_LINKS))try(var contents=Files.list(folder)){
+                contents.filter(Files::isRegularFile).map(path->directory+"/"+path.getFileName())
+                    .filter(Pack::retired).forEach(retiredKeys::add);
+            }
+        }
+        files.keySet().removeIf(Pack::retired);
         write(next,JSON.toJson(index));
-        if(Files.isRegularFile(safe(RETIRED_GRAND_TELEPORT)))
-            changes.addProperty(RETIRED_GRAND_TELEPORT,true);
+        for(String retired:retiredKeys)if(Files.isRegularFile(safe(retired)))changes.addProperty(retired,true);
         Path override=tx.resolve("overrides.zip"); ZipFile extras=null;
         try(var bundle=new ZipFile(resources.resolve("payload.zip").toFile())){
             for(var pair:files.entrySet()){
@@ -139,6 +152,16 @@ final class Pack {
         for(String key:old.keySet()){
             boolean removed=!files.has(key)||(server&&!files.getAsJsonObject(key).get("server").getAsBoolean());
             if(removed&&key.startsWith("mods/")&&Files.exists(safe(key)))changes.addProperty(key,true);
+        }
+        Path options=safe("options.txt");
+        if(!server&&Files.isRegularFile(options)){
+            String existing=Files.readString(options);
+            String key="key_key.push_to_talk:";
+            if(existing.lines().noneMatch(line->line.startsWith(key))){
+                Files.createDirectories(tx.resolve("new"));
+                Files.writeString(tx.resolve("new/options.txt"),existing+(existing.endsWith("\n")?"":"\n")+key+"key.keyboard.left.alt\n");
+                changes.addProperty("options.txt",true);
+            }
         }
         write(tx.resolve("journal.json"),JSON.toJson(changes));
         try{

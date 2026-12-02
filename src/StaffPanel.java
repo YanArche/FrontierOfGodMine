@@ -13,9 +13,9 @@ final class StaffPanel {
         var model=new DefaultTableModel(new String[]{"Игрок","Роль"},0){
             @Override public boolean isCellEditable(int r,int c){return false;}
         };
-        var players=new JTable(model);
+        var players=new JTable(model);players.setRowHeight(30);players.setFillsViewportHeight(true);players.setShowGrid(false);
         players.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        var scroll=new JScrollPane(players);
+        var scroll=Look.scroll(players);
         scroll.setPreferredSize(new java.awt.Dimension(430,240));
         var roles=new JComboBox<>(LABELS);
         var apply=Look.button("Изменить роль",false);

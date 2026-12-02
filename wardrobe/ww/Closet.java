@@ -5,8 +5,16 @@ import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import java.util.ArrayList;
+import java.util.Set;
 
 final class Closet extends Hub {
+    private static final Set<String> PREVIEWS=Set.of("hood","mushroom","top_hat","cape_1","cape_2","cape_3","cape_4");
+    private record Tile(Choice choice,int x,int y,int width){}
+    private final List<Tile> tiles=new ArrayList<>();
     private static final List<String> FILTERS=List.of("Все","Шапки","Плащи","Броши","Титулы");
     private static final List<String> SLOTS=List.of("","hat","cape","accessory","title");
     private float yaw=-20, targetYaw=-20;
@@ -47,6 +55,7 @@ final class Closet extends Hub {
 
     private void drawButtons(){
         clearWidgets();
+        tiles.clear();
         int panelWidth=Math.min(510,width-16);
         previewLeft=(width-panelWidth)/2;
         int previewWidth=Math.max(78,panelWidth/3);
@@ -64,14 +73,20 @@ final class Closet extends Hub {
         }
         if(state!=null){
             var choices=Choice.rows(state,shop).stream().filter(row->filter==0||slot(row).equals(SLOTS.get(filter))).toList();
-            int perPage=Math.max(1,(height-126)/21);
+            int columns=listWidth>=224?3:2;
+            int tileWidth=(listWidth-(columns-1)*4)/columns;
+            int perPage=columns*Math.max(1,(height-118)/44);
             int pages=Math.max(1,(choices.size()+perPage-1)/perPage);
             page=Math.min(page,pages-1);
             for(int i=0;i<perPage&&page*perPage+i<choices.size();i++){
                 var choice=choices.get(page*perPage+i);
-                control(choice.label(),listLeft,70+21*i,listWidth,choice.equals(selected),()->{
+                int x=listLeft+(i%columns)*(tileWidth+4),y=70+44*(i/columns);
+                var tile=control(choice.label(),x,y,tileWidth,choice.equals(selected),()->{
                     selected=choice;drawButtons();
                 });
+                tile.setHeight(40);
+                tile.setTooltip(Tooltip.create(Component.literal(choice.label())));
+                tiles.add(new Tile(choice,x,y,tileWidth));
             }
             if(pages>1){
                 control("‹",listLeft,height-47,26,false,()->{page--;drawButtons();}).active=page>0;
@@ -132,6 +147,22 @@ final class Closet extends Hub {
 
     @Override public void render(GuiGraphics g,int mx,int my,float tick){
         renderPanel(g,mx,my,tick);
+        for(var tile:tiles){
+            boolean active=tile.choice().equals(selected);
+            int x=tile.x(),y=tile.y(),w=tile.width();
+            g.fill(x+2,y+2,x+w-2,y+38,active?0xff28564f:0xff162d34);
+            String icon=tile.choice().icon();
+            if(PREVIEWS.contains(icon)){
+                var image=ResourceLocation.fromNamespaceAndPath("woidwatch_wardrobe","textures/wearables/"+icon+".png");
+                g.blit(image,x+(w-20)/2,y+4,0f,0f,20,20,20,20);
+            }else{
+                var item=slot(tile.choice()).equals("accessory")?net.minecraft.world.item.Items.AMETHYST_SHARD
+                    :net.minecraft.world.item.Items.NAME_TAG;
+                g.renderItem(new net.minecraft.world.item.ItemStack(item),x+(w-16)/2,y+5);
+            }
+            String label=tile.choice().label().split(" · ",2)[0];
+            g.drawCenteredString(font,font.plainSubstrByWidth(label,w-6),x+w/2,y+27,0xffe5f2ef);
+        }
         int split=listLeft-8;
         g.fillGradient(previewLeft,26,split,height-49,0xff183841,0xff0c1d25);
         int cx=(previewLeft+split)/2;

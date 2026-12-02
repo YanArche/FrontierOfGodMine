@@ -1174,8 +1174,9 @@
       "server": true
     },
     "config/ftbquests/quests/chapters/frontier_field_ars_nouveau.snbt": {
-      "sha256": "447262ee004659cdb1b40b383e43197f4e09d37b5097459b28d5de17fa57770b",
-      "server": true
+      "sha256": "f34608e8f090f3037b81a420be8d191dffc4c8f405c1b08ed93c82da49c44168",
+      "server": true,
+      "repo": "pack/quests/chapters/frontier_field_ars_nouveau.snbt"
     },
     "config/ftbquests/quests/chapters/frontier_field_create.snbt": {
       "sha256": "bfae2c88012d22b4168e6ab73ca8e053cf870fa85b50694b10de9c55f9130ef7",
@@ -1202,12 +1203,14 @@
       "server": true
     },
     "config/ftbquests/quests/lang/en_us.snbt": {
-      "sha256": "6102c2f64c3964d6c95e69714e0073e10cdd35b08799e5c6850a5df9ab8802e6",
-      "server": true
+      "sha256": "563fb34a1dcddec305f86791741f288bcfb1b036ad084bf0faa1fd5fb85fa1d3",
+      "server": true,
+      "repo": "pack/quests/lang/en_us.snbt"
     },
     "config/ftbquests/quests/lang/ru_ru.snbt": {
-      "sha256": "3a371eecc6724e11373585c660cb6067003a12b019a9c6f4ba82b70aedb64ab7",
-      "server": true
+      "sha256": "7b41304e7bbf23c646c552caa834d9953c8f0754ab6bc3f551d0092aa269c018",
+      "server": true,
+      "repo": "pack/quests/lang/ru_ru.snbt"
     },
     "config/ftbteams-server.snbt": {
       "sha256": "61b37c30c24d841f4d993e933df0d60f198fbcf06671a87a73b9a23f8434858d",

@@ -1,0 +1,241 @@
+{
+  "id": "1528F042FEA04ADA",
+  "filename": "frontier_field_ars_nouveau",
+  "group": "",
+  "order_index": 11,
+  "quest_links": [],
+  "images": [],
+  "quests": [
+    {
+      "id": "27CDC2EDF135A323",
+      "icon": {
+        "id": "ars_nouveau:imbuement_chamber",
+        "count": 1
+      },
+      "dependencies": [
+        "6405F02706827041"
+      ],
+      "x": 0,
+      "y": 0,
+      "tasks": [
+        {
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:imbuement_chamber",
+            "count": 1
+          },
+          "id": "69B7BCD847F411C1"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "434CF72DD9D85334",
+          "type": "xp",
+          "xp": 75
+        }
+      ]
+    },
+    {
+      "id": "55A0423BA05E27EB",
+      "icon": {
+        "id": "ars_nouveau:source_jar",
+        "count": 1
+      },
+      "dependencies": [
+        "27CDC2EDF135A323"
+      ],
+      "x": 2.5,
+      "y": -2,
+      "tasks": [
+        {
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:source_jar",
+            "count": 1
+          },
+          "id": "1A91BD5E93F8FDD4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "269FB988DEB65755",
+          "type": "xp",
+          "xp": 80
+        }
+      ]
+    },
+    {
+      "id": "7990750D360C6F40",
+      "icon": {
+        "id": "ars_nouveau:scribes_table",
+        "count": 1
+      },
+      "dependencies": [
+        "27CDC2EDF135A323"
+      ],
+      "x": 2.5,
+      "y": 0,
+      "tasks": [
+        {
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:scribes_table",
+            "count": 1
+          },
+          "id": "7A409D830E72A689"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "02B26D63FC8572B0",
+          "type": "xp",
+          "xp": 85
+        }
+      ]
+    },
+    {
+      "id": "63A3CDD0424C7824",
+      "icon": {
+        "id": "ars_nouveau:enchanting_apparatus",
+        "count": 1
+      },
+      "dependencies": [
+        "27CDC2EDF135A323"
+      ],
+      "x": 2.5,
+      "y": 2,
+      "tasks": [
+        {
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:enchanting_apparatus",
+            "count": 1
+          },
+          "id": "1B3135FDDDA639D1"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0181C367A7B70DF2",
+          "type": "xp",
+          "xp": 90
+        }
+      ]
+    },
+    {
+      "id": "27EF0199AA2EA778",
+      "icon": {
+        "id": "ars_nouveau:relay",
+        "count": 1
+      },
+      "dependencies": [
+        "55A0423BA05E27EB"
+      ],
+      "x": 5.0,
+      "y": -2,
+      "tasks": [
+        {
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:relay",
+            "count": 1
+          },
+          "id": "62C9DBDCD61478FF"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0172DBB5B61C1BFC",
+          "type": "xp",
+          "xp": 95
+        }
+      ]
+    },
+    {
+      "id": "7B3B57CB9850A584",
+      "icon": {
+        "id": "ars_nouveau:relay_splitter",
+        "count": 1
+      },
+      "dependencies": [
+        "7990750D360C6F40"
+      ],
+      "x": 5.0,
+      "y": 0,
+      "tasks": [
+        {
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:relay_splitter",
+            "count": 1
+          },
+          "id": "7D1622A55BA612F0"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "64C2CC7040F4323C",
+          "type": "xp",
+          "xp": 100
+        }
+      ]
+    },
+    {
+      "id": "0BD7C3E9131B39A8",
+      "icon": {
+        "id": "ars_nouveau:alteration_table",
+        "count": 1
+      },
+      "dependencies": [
+        "63A3CDD0424C7824"
+      ],
+      "x": 5.0,
+      "y": 2,
+      "tasks": [
+        {
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:alteration_table",
+            "count": 1
+          },
+          "id": "375AF59717E0AC9F"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "1A8A65A5E29555FD",
+          "type": "xp",
+          "xp": 105
+        }
+      ]
+    },
+    {
+      "id": "5390943F30C4C237",
+      "x": 12,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:amethyst_shard",
+        "count": 1
+      },
+      "dependencies": [
+        "55A0423BA05E27EB",
+        "66A7477A6EB489BB"
+      ],
+      "tasks": [
+        {
+          "id": "5682DD823F277563",
+          "type": "advancement",
+          "advancement": "frontier:workshop_ars_nouveau",
+          "criterion": ""
+        }
+      ],
+      "rewards": [
+        {
+          "id": "29A86E578B6D4F45",
+          "type": "xp",
+          "xp": 160
+        }
+      ]
+    }
+  ]
+}

@@ -1203,12 +1203,12 @@
       "server": true
     },
     "config/ftbquests/quests/lang/en_us.snbt": {
-      "sha256": "563fb34a1dcddec305f86791741f288bcfb1b036ad084bf0faa1fd5fb85fa1d3",
+      "sha256": "5c7dd6c80c97d0156953bc64dd7fb170611594704e200a744c8c599233ed56a4",
       "server": true,
       "repo": "pack/quests/lang/en_us.snbt"
     },
     "config/ftbquests/quests/lang/ru_ru.snbt": {
-      "sha256": "7b41304e7bbf23c646c552caa834d9953c8f0754ab6bc3f551d0092aa269c018",
+      "sha256": "b8e372d036e284fc2843cc4a64bc48356a4c228057f7f338c8d45288442e4f90",
       "server": true,
       "repo": "pack/quests/lang/ru_ru.snbt"
     },

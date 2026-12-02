@@ -65,13 +65,14 @@ def main():
         temp.write_text("\n".join(settings+["online-mode=true","enforce-secure-profile=false","allow-flight=true",""]),encoding="iso-8859-1")
         os.replace(temp,props)
         verifier=secrets.token_urlsafe(32)
-        app.config["GAME_VERIFIER"]=verifier
+        economy_token=secrets.token_urlsafe(32)
+        app.config.update(GAME_VERIFIER=verifier, ECONOMY_TOKEN=economy_token)
         control=args.game/".frontier"/"stop-request"
         control.unlink(missing_ok=True)
         game=subprocess.Popen([str(args.java),"@user_jvm_args.txt",
                                "-Dminecraft.api.session.host=http://127.0.0.1:8787/verify/"+verifier,
                                "-Dminecraft.api.services.host=http://127.0.0.1:8787","@libraries/net/neoforged/neoforge/21.1.267/win_args.txt","nogui"],
-                              cwd=args.game,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
+                              cwd=args.game,env=os.environ | {"WW_ECONOMY_TOKEN": economy_token, "WW_ECONOMY_URL": "http://127.0.0.1:8787/internal/economy"},stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
         threading.Thread(target=server.run,daemon=True).start()
         def monitor_stop():
             while game.poll() is None:
@@ -87,7 +88,7 @@ def main():
                 time.sleep(1)
         threading.Thread(target=monitor_stop,daemon=True).start()
         for line in game.stdout:
-            sys.stdout.buffer.write(line.replace(verifier.encode(),b"[redacted]"));sys.stdout.buffer.flush()
+            sys.stdout.buffer.write(line.replace(verifier.encode(),b"[redacted]").replace(economy_token.encode(),b"[redacted]"));sys.stdout.buffer.flush()
             if re.search(rb"\[Server thread/INFO\].*:\s*Done \([0-9.,]+s\)! ",line):ready.set()
             elif b"Stopping server" in line:ready.clear()
         return game.wait()

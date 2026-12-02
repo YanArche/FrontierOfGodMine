@@ -44,6 +44,9 @@ final class Library {
             nav.add(Look.label("МОИ СБОРКИ",11,Look.MUTED,true),BorderLayout.NORTH);JPanel items=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));nav.add(items);
             JButton pack=Look.button("Frontier of God",false);pack.setIcon(new ImageIcon(Look.ART.getScaledInstance(38,29,Image.SCALE_SMOOTH)));pack.setPreferredSize(new Dimension(186,50));pack.setFont(Look.font(13,true));pack.setBorder(Look.pad(7,6));pack.setForeground(Look.GOLD);items.add(pack);
             JButton settings=Look.button("Настройки лаунчера",false);var footerActions=Look.clear(new GridLayout(0,1,0,5));var closet=Look.button("Гардероб",false);footerActions.add(closet);var friends=Look.button("Друзья",false);footerActions.add(friends);var manager=Look.button("Менеджер",false);footerActions.add(manager);side.add(footerActions,BorderLayout.SOUTH);
+            var communityTools=Look.button("Багрепорты и монеты",false);
+            footerActions.add(communityTools);
+            communityTools.addActionListener(e->CommunityTools.open(frame));
             var discord=Look.button("Discord ↗",false);
             discord.setToolTipText("Открыть Discord сообщества");
             footerActions.add(discord);

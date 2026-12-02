@@ -49,7 +49,13 @@ def digest(value):
 
 @app.before_request
 def protect():
+    if request.path == "/internal/economy":
+        if request.headers.get("Origin") or not request.is_json:
+            abort(403)
+        return
     if request.path not in ("/health","/","/account.js") and not app.config.get("GAME_READY",lambda:False)():abort(503)
+    if request.path == "/desktop/feedback/create":
+        request.max_content_length = 4_300_000
     if request.path == "/session/minecraft/join":
         if request.headers.get("Origin") or not request.is_json:
             abort(403)
@@ -195,4 +201,8 @@ from worlds import install as install_worlds
 install_worlds(app,database,digest)
 
 from admin import install as install_admin
-install_admin(app,database,digest)
+staff_identity = install_admin(app,database,digest)
+from economy import install as install_economy
+credit = install_economy(app,database,digest,staff_identity)
+from feedback import install as install_feedback
+install_feedback(app,database,staff_identity,credit)

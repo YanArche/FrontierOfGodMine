@@ -14,7 +14,7 @@ def install(app, database, digest):
             );
         ''')
 
-    def actor(db):
+    def identity(db):
         auth = request.headers.get("Authorization", "")
         if not auth.startswith("Bearer "):
             abort(401)
@@ -27,9 +27,13 @@ def install(app, database, digest):
             abort(401)
         if row[0] == owner_id:
             return row[0], "owner"
-        if row[1] not in ("admin", "moderator"):
+        return row[0], row[1] or "player"
+
+    def actor(db):
+        result = identity(db)
+        if result[1] == "player":
             abort(403)
-        return row
+        return result
 
     @app.post("/desktop/admin/players")
     def players():
@@ -65,3 +69,5 @@ def install(app, database, digest):
                            (user_id, role))
             db.execute("INSERT INTO staff_role_audit VALUES (?,?,?,?)", (who,user_id,role,int(time.time())))
         return jsonify(ok=True)
+
+    return identity

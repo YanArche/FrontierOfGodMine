@@ -1,0 +1,2 @@
+pack/quests/**/*.snbt text eol=lf
+pack/interface/**/*.json text eol=lf

@@ -44,6 +44,13 @@ final class Library {
             nav.add(Look.label("МОИ СБОРКИ",11,Look.MUTED,true),BorderLayout.NORTH);JPanel items=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));nav.add(items);
             JButton pack=Look.button("Frontier of God",false);pack.setIcon(new ImageIcon(Look.ART.getScaledInstance(38,29,Image.SCALE_SMOOTH)));pack.setPreferredSize(new Dimension(186,50));pack.setFont(Look.font(13,true));pack.setBorder(Look.pad(7,6));pack.setForeground(Look.GOLD);items.add(pack);
             JButton settings=Look.button("Настройки лаунчера",false);var footerActions=Look.clear(new GridLayout(0,1,0,5));var closet=Look.button("Гардероб",false);footerActions.add(closet);var friends=Look.button("Друзья",false);footerActions.add(friends);var manager=Look.button("Менеджер",false);footerActions.add(manager);side.add(footerActions,BorderLayout.SOUTH);
+            var discord=Look.button("Discord ↗",false);
+            discord.setToolTipText("Открыть Discord сообщества");
+            footerActions.add(discord);
+            discord.addActionListener(e->{
+                try{Desktop.getDesktop().browse(java.net.URI.create("https://discord.gg/zsQffdzPwP"));}
+                catch(Exception failure){JOptionPane.showMessageDialog(frame,"Не удалось открыть Discord в браузере.");}
+            });
             JPanel right=new JPanel(new BorderLayout(0,12));right.setBackground(new Color(19,29,35));right.setBorder(Look.pad(17,19));root.add(right);
             JPanel bar=Look.clear(new BorderLayout());bar.add(Look.label("Библиотека",19,Look.PAPER,true),BorderLayout.WEST);JLabel updates=Look.label("WoidWatch   /   "+LauncherUpdates.VERSION,12,Look.MUTED,false);bar.add(updates,BorderLayout.EAST);right.add(bar,BorderLayout.NORTH);
             CardLayout cards=new CardLayout();JPanel pages=new JPanel(cards);pages.setOpaque(false);right.add(pages);
@@ -107,7 +114,7 @@ final class Library {
             play.addActionListener(e->launch.accept(""));
             join.addActionListener(e->launch.accept(null));
             manager.addActionListener(e->{if(!playing[0])LauncherManager.open(frame,settings,imp,launch);});
-            friends.addActionListener(e->{if(!playing[0])new FriendsPanel(frame,launch);});
+            friends.addActionListener(e->{if(!playing[0])new FriendsPanel(frame);});
             new Timer(3500,e->{try{Path f=LauncherUpdates.home().resolve("update-status.txt");if(Files.exists(f))updates.setToolTipText(Files.readString(f));}catch(IOException ignored){}}).start();
             frame.setContentPane(root);frame.setMinimumSize(new Dimension(810,530));frame.setSize(1110,680);frame.setLocationRelativeTo(null);frame.setVisible(true);if(ready!=null)Files.createFile(ready);
         }catch(Exception ex){ex.printStackTrace();System.exit(1);}

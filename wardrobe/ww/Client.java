@@ -155,7 +155,11 @@ public class Client {
         var screen=event.getScreen();
         if(!(screen instanceof PauseScreen||screen instanceof net.minecraft.client.gui.screens.TitleScreen))return;
         var mc=Minecraft.getInstance();
-        if(screen instanceof net.minecraft.client.gui.screens.TitleScreen)syncCommunity(mc);
+        if(screen instanceof net.minecraft.client.gui.screens.TitleScreen){
+            syncCommunity(mc);
+            event.addListener(Hub.button("Discord",screen.width-70,8,62,
+                ()->net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(screen,"https://discord.gg/zsQffdzPwP")));
+        }
         int y=screen.height-46;
         event.addListener(Hub.button("Гардероб",8,y,78,()->mc.setScreen(new Closet(screen))));
         event.addListener(Hub.button("Друзья",90,y,62,()->mc.setScreen(new Friends(screen))));

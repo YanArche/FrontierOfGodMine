@@ -1,0 +1,131 @@
+package ww.economy;
+
+import com.google.gson.JsonObject;
+import net.minecraft.Util;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import java.net.URI;
+import java.net.http.*;
+import java.nio.file.*;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+
+@Mod("frontier_economy")
+public final class EconomyBridge {
+    private static final Set<String> ADVANCEMENTS=Set.of("minecraft:nether/all_effects",
+        "minecraft:adventure/adventuring_time","minecraft:husbandry/balanced_diet");
+    private final String token=System.getenv("WW_ECONOMY_TOKEN");
+    private final Path outbox=Path.of(".frontier/economy-outbox");
+    private final HttpClient http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
+    private final ScheduledExecutorService worker=Executors.newSingleThreadScheduledExecutor(r->{
+        var thread=new Thread(r,"Frontier economy");thread.setDaemon(true);return thread;
+    });
+    private final Map<UUID,Integer> seconds=new HashMap<>();
+    private final Map<UUID,ActivitySample> activity=new HashMap<>();
+    private long nextSample;
+    private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
+
+    public EconomyBridge(){
+        if(token==null||token.isBlank())return;
+        NeoForge.EVENT_BUS.register(this);
+        worker.scheduleWithFixedDelay(this::deliver,2,2,TimeUnit.SECONDS);
+    }
+
+    @SubscribeEvent
+    public void tick(ServerTickEvent.Post event){
+        long now=Util.getMillis();
+        if(now<nextSample)return;
+        nextSample=now+1000;
+        for(var player:event.getServer().getPlayerList().getPlayers()){
+            UUID account=player.getUUID();
+            if(player.isSpectator()||!player.isAlive()){activity.remove(account);continue;}
+            var next=new ActivitySample(player.getX(),player.getZ(),player.getYRot(),player.getXRot(),
+                player.getLastActionTime(),Long.MIN_VALUE);
+            var previous=activity.get(account);
+            if(previous!=null)next=previous.observe(next,now,player.isPassenger());
+            activity.put(account,next);
+            if(!next.active(now))continue;
+            int accrued=seconds.merge(account,1,Integer::sum);
+            if(accrued>=20)flush(account);
+        }
+    }
+
+    @SubscribeEvent
+    public void leave(PlayerEvent.PlayerLoggedOutEvent event){
+        UUID account=event.getEntity().getUUID();
+        activity.remove(account);
+        flush(account);
+    }
+
+    @SubscribeEvent
+    public void advancement(AdvancementEvent.AdvancementEarnEvent event){
+        if(!(event.getEntity() instanceof ServerPlayer player))return;
+        String key=event.getAdvancement().id().toString();
+        if(!ADVANCEMENTS.contains(key))return;
+        var data=new JsonObject();data.addProperty("kind","advancement");
+        data.addProperty("account",player.getUUID().toString());data.addProperty("key",key);
+        enqueue(data);
+    }
+
+    private void flush(UUID account){
+        Integer duration=seconds.remove(account);
+        if(duration==null)return;
+        var data=new JsonObject();data.addProperty("kind","activity");
+        data.addProperty("account",account.toString());data.addProperty("seconds",duration);
+        enqueue(data);
+    }
+
+    private void enqueue(JsonObject data){
+        String id=UUID.randomUUID().toString();
+        data.addProperty("op",id);
+        worker.execute(()->{
+            try{
+                Files.createDirectories(outbox);
+                Path temp=outbox.resolve(id+".tmp");
+                Files.writeString(temp,data.toString(),StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+                Path queued=outbox.resolve(id+".json");
+                try{Files.move(temp,queued,StandardCopyOption.ATOMIC_MOVE);}
+                catch(AtomicMoveNotSupportedException unsupported){Files.move(temp,queued);}
+            }catch(Exception e){LOG.error("Could not save an economy event",e);}
+        });
+    }
+
+    private void deliver(){
+        if(!Files.isDirectory(outbox))return;
+        try(var pending=Files.list(outbox)){
+            var url=URI.create(System.getenv().getOrDefault("WW_ECONOMY_URL","http://127.0.0.1:8787/internal/economy"));
+            for(Path file:pending.filter(p->p.getFileName().toString().matches("[0-9a-f-]{36}\\.json")).limit(40).toList()){
+                var request=HttpRequest.newBuilder(url).timeout(Duration.ofSeconds(2))
+                    .header("Content-Type","application/json").header("Authorization","Bearer "+token)
+                    .POST(HttpRequest.BodyPublishers.ofFile(file)).build();
+                int response=http.send(request,HttpResponse.BodyHandlers.discarding()).statusCode();
+                if(response==200)Files.delete(file);
+                else if(response==400||response==404){
+                    Files.move(file,file.resolveSibling(file.getFileName()+".rejected"));
+                    LOG.warn("Economy event rejected ({}) in {}",response,file.getFileName());
+                }else break;
+            }
+        }catch(Exception failure){
+            if(failure instanceof InterruptedException)Thread.currentThread().interrupt();
+            else LOG.debug("Economy delivery will retry",failure);
+        }
+    }
+
+    @SubscribeEvent
+    public void stop(ServerStoppingEvent event){
+        for(UUID account:List.copyOf(seconds.keySet()))flush(account);
+        worker.shutdown();
+        try{
+            if(!worker.awaitTermination(8,TimeUnit.SECONDS))
+                LOG.warn("Economy queue still draining at server shutdown");
+        }catch(InterruptedException e){Thread.currentThread().interrupt();}
+    }
+}

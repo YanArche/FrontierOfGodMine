@@ -12,6 +12,8 @@ final class LauncherManager {
         var folder=Look.button("Открыть папку сборки",false);
         var attach=Look.button("Подключить другую папку сборки…",false);
         var server=Look.button("Настроить адрес сервера",false);
+        var staff=Look.button("Управление аккаунтами",false);
+        panel.add(staff);staff.addActionListener(e->StaffPanel.open(dialog));
         panel.add(game);panel.add(configure);panel.add(folder);panel.add(attach);panel.add(server);panel.add(status);
         configure.addActionListener(e->{dialog.dispose();settings.doClick();});
         folder.addActionListener(e->{try{Desktop.getDesktop().open(Library.location().toFile());}catch(Exception failure){status.setText("Не удалось открыть папку сборки.");}});

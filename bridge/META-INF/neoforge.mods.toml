@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="frontier_economy"
+version="1.0.0"
+displayName="Frontier Economy Bridge"
+description="Server-authoritative play time and advancement rewards for WoidWatch"

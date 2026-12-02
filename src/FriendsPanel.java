@@ -6,22 +6,19 @@ import javax.swing.*;
 final class FriendsPanel extends JDialog {
     final JPanel entries=Look.clear(new GridLayout(0,1,0,5));
     final JLabel status=Look.label("Синхронизация…",13,Look.MUTED,false);
-    final java.util.function.Consumer<String> join;
     boolean busy;
     JsonObject snapshot;
     int selected;
-    final JPanel tabs=Look.clear(new GridLayout(2,3,5,4));
+    final JPanel tabs=Look.clear(new GridLayout(2,2,5,4));
     record Section(String label,String key,String primary,String operation,String secondary,String alternate){}
     static final java.util.List<Section> SECTIONS=java.util.List.of(
-        new Section("Друзья","friends","Пригласить","invite","Удалить","remove"),
+        new Section("Друзья","friends","Переписка","messages","Удалить","remove"),
         new Section("Входящие","incoming","Принять","accept","Отклонить","decline"),
         new Section("Исходящие","outgoing","Отменить","cancel",null,null),
-        new Section("Приглашения","invites","Подключиться","address","Скрыть","dismiss"),
-        new Section("Отправленные","sent","Отозвать","revoke",null,null),
         new Section("Блокировки","blocked","Разблокировать","unblock",null,null));
 
-    FriendsPanel(JFrame owner,java.util.function.Consumer<String> join){
-        super(owner,"Друзья WoidWatch",true);this.join=join;
+    FriendsPanel(JFrame owner){
+        super(owner,"Друзья WoidWatch",true);
         var scene=new Look.Scene();scene.setBorder(Look.pad(19,20));setContentPane(scene);
         var panel=Wardrobe.glass(new BorderLayout(0,12),235);scene.add(panel);
         var header=Look.clear(new BorderLayout(0,8));panel.add(header,BorderLayout.NORTH);
@@ -58,7 +55,7 @@ final class FriendsPanel extends JDialog {
             }
             protected void done(){
                 busy=false;
-                try{snapshot=get();draw();status.setText(op.equals("invite")?"Приглашение отправлено на 24 часа.":"Список обновлён.");}
+                try{snapshot=get();draw();status.setText("Список обновлён.");}
                 catch(Exception e){status.setText(e.getCause()==null?e.getMessage():e.getCause().getMessage());}
             }
         }.execute();
@@ -86,24 +83,10 @@ final class FriendsPanel extends JDialog {
             var row=Wardrobe.glass(new BorderLayout(6,0),140);entries.add(row);
             row.add(Look.label(name,14,Look.PAPER,true),BorderLayout.WEST);
             var actions=Look.clear(new FlowLayout(FlowLayout.RIGHT,6,0));row.add(actions,BorderLayout.EAST);
-            button(actions,primary,false,()->{if(first.equals("address"))joinServer();else send(first,name);});
+            button(actions,primary,false,()->{if(first.equals("messages"))Conversation.open(this,name);else send(first,name);});
             if(secondary!=null)button(actions,secondary,false,()->send(second,name));
+            if(key.equals("friends"))button(actions,"Блокировать",false,()->send("block",name));
         }
     }
 
-    void joinServer(){
-        if(busy)return;
-        busy=true;status.setText("Проверка адреса сообщества…");
-        new SwingWorker<String,Void>(){
-            protected String doInBackground()throws Exception{return Community.refresh();}
-            protected void done(){
-                busy=false;
-                try{
-                    String address=get();
-                    if(address.isEmpty()){status.setText("Адрес сервера сообщества ещё не задан.");return;}
-                    dispose();join.accept(address);
-                }catch(Exception e){status.setText("Не удалось получить адрес сервера сообщества.");}
-            }
-        }.execute();
-    }
 }

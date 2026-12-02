@@ -1,0 +1,44 @@
+import os
+import secrets
+import sys
+import tempfile
+import time
+import uuid
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as folder:
+    owner, teammate, player = (str(uuid.uuid4()) for _ in range(3))
+    os.environ.update(WOIDWATCH_DATABASE=str(Path(folder)/"test.sqlite"),
+                      WOIDWATCH_COOKIE_KEY=secrets.token_urlsafe(48), WOIDWATCH_OWNER_ID=owner)
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"accounts"))
+    from service import app, database, digest
+
+    tokens = {name: secrets.token_urlsafe(24) for name in ("Owner","Teammate","Player")}
+    with database() as db:
+        for name, account in zip(tokens,(owner,teammate,player)):
+            db.execute("INSERT INTO password_users VALUES(?,?,?,?)",(account,name,"unused",1))
+            db.execute("INSERT INTO sessions VALUES(?,?,?)",(digest(tokens[name]),name,time.time()+300))
+
+    app.config["GAME_READY"] = lambda: True
+    client = app.test_client()
+    def headers(name):
+        return {"Authorization": "Bearer "+tokens[name]}
+    def roles(name):
+        return client.post("/desktop/admin/players",headers=headers(name),json={})
+    def assign(name,target,role):
+        return client.post("/desktop/admin/role",headers=headers(name),json={"id":target,"role":role})
+
+    assert roles("Player").status_code == 403
+    assert roles("Owner").json["role"] == "owner"
+    assert assign("Owner",owner,"player").status_code == 403
+    assert assign("Owner",teammate,"moderator").status_code == 200
+    assert roles("Teammate").json["role"] == "moderator"
+    assert assign("Teammate",player,"admin").status_code == 403
+    assert assign("Owner",teammate,"admin").status_code == 200
+    assert roles("Teammate").json["role"] == "admin"
+    assert assign("Teammate",player,"admin").status_code == 403
+    assert assign("Owner",teammate,"player").status_code == 200
+    assert roles("Teammate").status_code == 403
+    with database() as db:
+        assert db.execute("SELECT COUNT(*) FROM staff_role_audit").fetchone()[0] == 3
+    print("PASS: owner, moderation, assignment, revocation and role audit")

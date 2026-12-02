@@ -12,6 +12,11 @@ def install(app, database, digest):
                 PRIMARY KEY(sender,recipient));
             CREATE TABLE IF NOT EXISTS friends(first TEXT, second TEXT, PRIMARY KEY(first,second));
             CREATE TABLE IF NOT EXISTS blocks(owner TEXT, target TEXT, PRIMARY KEY(owner,target));
+            CREATE TABLE IF NOT EXISTS friend_messages (
+                id INTEGER PRIMARY KEY, first TEXT NOT NULL, second TEXT NOT NULL,
+                sender TEXT NOT NULL, body TEXT NOT NULL, sent INTEGER NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS friend_messages_thread ON friend_messages(first,second,id);
             CREATE TABLE IF NOT EXISTS server_invites(sender TEXT, recipient TEXT, expires INT,
                 PRIMARY KEY(sender,recipient));
         """)
@@ -59,6 +64,21 @@ def install(app, database, digest):
             pair=(name,target,target,name)
             blocked=db.execute("SELECT 1 FROM blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?)",pair).fetchone()
             friend=db.execute("SELECT 1 FROM friends WHERE first=? AND second=?",(name,target)).fetchone()
+            if action in ("messages","message"):
+                if not friend or blocked:
+                    abort(403)
+                first,second=sorted((name,target))
+                if action=="message":
+                    body=data.get("body")
+                    if not isinstance(body,str) or not 1<=len(body.strip())<=500 or any(ord(c)<32 for c in body):
+                        abort(400)
+                    db.execute("INSERT INTO friend_messages(first,second,sender,body,sent) VALUES(?,?,?,?,?)",
+                               (first,second,name,body.strip(),int(time.time())))
+                rows=db.execute(
+                    "SELECT sender,body,sent FROM friend_messages WHERE first=? AND second=? ORDER BY id DESC LIMIT 100",
+                    (first,second),
+                ).fetchall()
+                return jsonify(messages=[dict(sender=a,body=b,sent=c) for a,b,c in reversed(rows)])
             if action in ("request","accept","invite") and blocked:
                 abort(403)
             if action=="request":

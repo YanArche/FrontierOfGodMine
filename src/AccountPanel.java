@@ -23,6 +23,16 @@ final class AccountPanel {
         try{r=WoidAccount.HTTP.send(b.build(),HttpResponse.BodyHandlers.ofString());}
         catch(IOException ex){throw new IOException(test?"Запустите Test-accounts.cmd на этом ПК.":"Сервер аккаунтов недоступен.",ex);}
         if(r.statusCode()==401)return null;
+        if((path.startsWith("/desktop/feedback/")||path.startsWith("/desktop/coins/"))&&r.statusCode()!=200)
+            throw new IOException(switch(r.statusCode()){
+                case 400 -> "Проверьте поля и размер вложений.";
+                case 403 -> "Недостаточно прав.";
+                case 404 -> "Запись не найдена или срок истёк.";
+                case 409 -> "Операция уже выполнена или запись изменилась. Обновите список.";
+                case 413 -> "Слишком большой объём вложений.";
+                case 429 -> "До трёх багрепортов в час.";
+                default -> "Сервис недоступен (HTTP "+r.statusCode()+").";
+            });
         if(path.equals("/desktop/social")&&r.statusCode()!=200)throw new IOException(switch(r.statusCode()){
             case 400,404 -> "Проверьте ник. Нужен другой зарегистрированный игрок.";
             case 403 -> "Действие недоступно для этого игрока.";

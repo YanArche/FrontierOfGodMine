@@ -40,7 +40,7 @@ public class Client {
     public static Look lookup(AbstractClientPlayer player){
         return lookup(player.getGameProfile().getName());
     }
-    static Look lookup(String name){
+    public static Look lookup(String name){
         var mc=Minecraft.getInstance();
         if(ticket==null||!mc.isSameThread())return null;
         if(name==null||!name.matches("[a-zA-Z0-9_]{1,16}"))return null;
@@ -66,8 +66,28 @@ public class Client {
             }));
         }return looks.get(name);
     }
+    public static Component decorate(Component name,String player,boolean prefix) {
+        var look=lookup(player);
+        if(look==null||look.title().isEmpty())return name;
+        var color=switch(look.title()){
+            case "Следопыт" -> net.minecraft.ChatFormatting.GREEN;
+            case "Механик" -> net.minecraft.ChatFormatting.AQUA;
+            case "Хранитель" -> net.minecraft.ChatFormatting.LIGHT_PURPLE;
+            case "Рыбак" -> net.minecraft.ChatFormatting.BLUE;
+            case "Земледелец" -> net.minecraft.ChatFormatting.DARK_GREEN;
+            default -> net.minecraft.ChatFormatting.GOLD;
+        };
+        return prefix?Component.literal("["+look.title()+"] ").withStyle(color).append(name.copy().withStyle(net.minecraft.ChatFormatting.RESET))
+            :name.copy().append(Component.literal(" · "+look.title()).withStyle(color));
+    }
+    @SubscribeEvent public static void chat(ClientChatReceivedEvent.Player event) {
+        var connection=Minecraft.getInstance().getConnection();
+        if(connection==null)return;
+        var player=connection.getPlayerInfo(event.getSender());
+        if(player!=null)event.setMessage(decorate(event.getMessage(),player.getProfile().getName(),true));
+    }
     @SubscribeEvent public static void names(RenderNameTagEvent event){
-        if(event.getEntity() instanceof AbstractClientPlayer p){var look=lookup(p);if(look!=null&&!look.title().isEmpty()&&p==Minecraft.getInstance().player&&!p.isInvisible()&&!p.isCrouching()&&!Minecraft.getInstance().options.getCameraType().isFirstPerson())event.setCanRender(net.neoforged.neoforge.common.util.TriState.TRUE);if(look!=null&&!look.title().isEmpty())event.setContent(event.getContent().copy().append(Component.literal(" · "+look.title()).withStyle(net.minecraft.ChatFormatting.GOLD)));}
+        if(event.getEntity() instanceof AbstractClientPlayer p){var look=lookup(p);if(look!=null&&!look.title().isEmpty()&&p==Minecraft.getInstance().player&&!p.isInvisible()&&!p.isCrouching()&&!Minecraft.getInstance().options.getCameraType().isFirstPerson())event.setCanRender(net.neoforged.neoforge.common.util.TriState.TRUE);if(look!=null&&!look.title().isEmpty())event.setContent(decorate(event.getContent(),p.getGameProfile().getName(),false));}
     }
     @SubscribeEvent public static void worldReady(ClientPlayerNetworkEvent.LoggingIn event){
         if(!Minecraft.getInstance().hasSingleplayerServer())
@@ -135,7 +155,11 @@ public class Client {
         var screen=event.getScreen();
         if(!(screen instanceof PauseScreen||screen instanceof net.minecraft.client.gui.screens.TitleScreen))return;
         var mc=Minecraft.getInstance();
-        if(screen instanceof net.minecraft.client.gui.screens.TitleScreen)syncCommunity(mc);
+        if(screen instanceof net.minecraft.client.gui.screens.TitleScreen){
+            syncCommunity(mc);
+            event.addListener(Hub.button("Discord",screen.width-70,8,62,
+                ()->net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(screen,"https://discord.gg/zsQffdzPwP")));
+        }
         int y=screen.height-46;
         event.addListener(Hub.button("Гардероб",8,y,78,()->mc.setScreen(new Closet(screen))));
         event.addListener(Hub.button("Друзья",90,y,62,()->mc.setScreen(new Friends(screen))));

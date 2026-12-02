@@ -2666,6 +2666,11 @@
       "sha256": "baa31f6954e05131a9b92e057b05fcbf047577230d65ab9e109c3e9ce1dd82b4",
       "server": false
     },
+    "resourcepacks/Frontier Interface/assets/ftblibrary/sidebar_buttons/frontier/home.json": {
+      "sha256": "d32e064db381c46218aea04378dafd9c59b647e2fb5e4170772862d28d8988f3",
+      "server": false,
+      "repo": "pack/interface/ftblibrary/sidebar_buttons/frontier/home.json"
+    },
     "resourcepacks/Frontier Interface/assets/ftbquests/ftb_quests_theme.txt": {
       "sha256": "993553370f3f61aaafc03904e0c1e7f82d6c30aa198e76bb30c200cc86dcc2aa",
       "server": false

@@ -1,0 +1,17 @@
+{
+  "icon": [
+    "minecraft:item/oak_door"
+  ],
+  "sort_index": 450,
+  "click": [
+    "command:/home"
+  ],
+  "required_mods": [
+    "ftblibrary"
+  ],
+  "tooltip": [
+    {
+      "text": "Домой"
+    }
+  ]
+}

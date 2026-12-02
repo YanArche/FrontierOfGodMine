@@ -82,12 +82,24 @@ final class Pack {
         Path next=tx.resolve("index.json");
         String raw=null;
         if(!offline){
+            String pinned=System.getenv("FRONTIER_PACK_REVISION");
+            if(pinned!=null&&!pinned.matches("[0-9a-f]{40}"))
+                throw new IOException("FRONTIER_PACK_REVISION должен содержать полный SHA коммита Git.");
             try{
-                Path ref=tx.resolve("ref");get("https://api.github.com/repos/"+PROJECT+"/commits/main",ref);
-                String commit=read(ref).get("sha").getAsString();if(!commit.matches("[0-9a-f]{40}"))throw new IOException("Git revision");
+                String commit=pinned;
+                if(commit==null){
+                    Path ref=tx.resolve("ref");
+                    get("https://api.github.com/repos/"+PROJECT+"/commits/main",ref);
+                    commit=read(ref).get("sha").getAsString();
+                    if(!commit.matches("[0-9a-f]{40}"))throw new IOException("Git revision");
+                }
                 raw="https://raw.githubusercontent.com/"+PROJECT+"/"+commit+"/";
                 get(raw+"pack/index.json",next);
-            }catch(Exception e){log.accept("Канал обновления недоступен. "+e.getMessage());raw=null;}
+            }catch(Exception e){
+                if(pinned!=null)throw new IOException("Не удалось получить индекс выбранного коммита "+pinned,e);
+                log.accept("Канал обновления недоступен. "+e.getMessage());
+                raw=null;
+            }
         }
         if(raw==null)Files.copy(Files.exists(current)?current:seed,next,StandardCopyOption.REPLACE_EXISTING);
         JsonObject index=read(next);

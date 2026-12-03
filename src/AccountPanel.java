@@ -23,6 +23,8 @@ final class AccountPanel {
         try{r=WoidAccount.HTTP.send(b.build(),HttpResponse.BodyHandlers.ofString());}
         catch(IOException ex){throw new IOException(test?"Запустите Test-accounts.cmd на этом ПК.":"Сервер аккаунтов недоступен.",ex);}
         if(r.statusCode()==401)return null;
+        if(path.equals("/desktop/wardrobe")&&r.statusCode()==422)throw new IOException("Недостаточно монет.");
+        if(path.equals("/desktop/wardrobe")&&r.statusCode()==409)throw new IOException("Условия покупки изменились. Откройте магазин заново.");
         if((path.startsWith("/desktop/feedback/")||path.startsWith("/desktop/coins/"))&&r.statusCode()!=200)
             throw new IOException(switch(r.statusCode()){
                 case 400 -> "Проверьте поля и размер вложений.";

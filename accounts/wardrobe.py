@@ -24,6 +24,7 @@ CATALOG = {
     "cape_3": ("cape", "Плащ ночного неба"),
     "cape_4": ("cape", "Алый плащ"),
 }
+PRICES = {"cape_2": 1, "top_hat": 3, "cape_4": 5}
 SLOTS = ("title", "accessory", "hat", "cape")
 
 def skin_png(value):
@@ -41,7 +42,7 @@ def skin_png(value):
     except (ValueError, OSError, binascii.Error, Image.DecompressionBombError):
         abort(400)
 
-def install(app, database, digest):
+def install(app, database, digest, identity, credit):
     with database() as db:
         db.executescript("""
             CREATE TABLE IF NOT EXISTS wardrobes(name TEXT COLLATE NOCASE PRIMARY KEY, data TEXT NOT NULL);
@@ -99,11 +100,21 @@ def install(app, database, digest):
             name, _ = owner(db)
             state = read(db, name)
             item = data.get("item","")
-            if op in ("claim","equip"):
+            if op in ("claim","buy","equip"):
                 if not isinstance(item,str) or item not in CATALOG:
                     abort(400)
-                if op == "claim":
+                if op in ("claim","buy"):
                     if item not in state["owned"]:
+                        price = PRICES.get(item, 0)
+                        if price:
+                            if op != "buy" or type(data.get("price")) is not int or data["price"] != price:
+                                abort(409)
+                            account, _ = identity(db, wardrobe=True)
+                            balance = db.execute("SELECT COALESCE(SUM(amount),0) FROM coin_ledger WHERE account=?",
+                                                 (account,)).fetchone()[0]
+                            if balance < price:
+                                abort(422)
+                            credit(db,account,-price,"cosmetic",f"cosmetic:{account}:{item}",CATALOG[item][1])
                         state["owned"].append(item)
                 else:
                     if item not in state["owned"]:
@@ -134,4 +145,4 @@ def install(app, database, digest):
                 abort(400)
             if op != "view":
                 db.execute("INSERT OR REPLACE INTO wardrobes VALUES(?,?)", (name,json.dumps(state)))
-            return jsonify(**{k:v for k,v in state.items() if k!="sets"}, sets=list(state["sets"]), catalog=CATALOG)
+            return jsonify(**{k:v for k,v in state.items() if k!="sets"}, sets=list(state["sets"]), catalog=CATALOG, prices=PRICES)

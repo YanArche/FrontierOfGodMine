@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="frontier_recipe_compat"
+version="1.0.0"
+displayName="Frontier Recipe Compatibility"

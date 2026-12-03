@@ -149,7 +149,7 @@ def install(app,database,identity,credit):
             target,reward,current,old_note=row
             if (current,old_note)==(status,note) and (not coins or reward==coins):
                 return jsonify(ok=True)
-            if current!=expected or coins and (reward or actor==target):
+            if current!=expected or coins and (reward or actor==target or current not in ("accepted","working","fixed")):
                 abort(409)
             if coins:
                 credit(db,target,coins,"bug_report",f"bug:{key}",f"#{key}",actor)

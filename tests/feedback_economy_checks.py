@@ -46,6 +46,9 @@ with tempfile.TemporaryDirectory() as folder:
     assert call("feedback/list",player).json["reports"][0]["nickname"]=="Player"
     update=dict(id=ident,expected="new",status="accepted",reward=7,note="Confirmed")
     assert call("feedback/moderate",peer,**update).status_code==403
+    assert call("feedback/moderate",admin,**update).status_code==409
+    assert call("feedback/moderate",admin,**(update|dict(reward=0))).status_code==200
+    update["expected"]="accepted"
     assert call("feedback/moderate",admin,**update).status_code==200
     assert call("feedback/moderate",admin,**update).status_code==200
     assert call("feedback/moderate",admin,**(update|dict(reward=8))).status_code==409
@@ -100,4 +103,15 @@ with tempfile.TemporaryDirectory() as folder:
     assert bridge(before_restart).status_code==200 and bridge(before_restart).status_code==200
     after=call("coins/history",player).json
     assert after["balance"]==20 and after["active_seconds"]==3 and len(after["operations"])==5
+    fresh=call("wardrobe/ticket",player).json["ticket"]
+    assert scoped("wardrobe",fresh,op="claim",item="cape_2").status_code==409
+    assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=0).status_code==409
+    assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=1).status_code==200
+    assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=1).status_code==200
+    assert scoped("coins/history",fresh).json["balance"]==19
+    assert scoped("wardrobe",fresh,op="equip",item="cape_2").json["cape"]=="cape_2"
+    rejoin=call("wardrobe/ticket",player).json["ticket"]
+    assert scoped("wardrobe",rejoin).json["cape"]=="cape_2"
+    assert call("wardrobe",peer,op="buy",item="cape_2",price=1).status_code==422
+    assert not call("wardrobe",peer).json["owned"]
     print("PASS: reports, screenshots, privacy, rate limit, roles, awards, promo limits and expiry, trusted time and replay")

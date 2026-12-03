@@ -18,6 +18,7 @@ final class Wardrobe extends JDialog {
     final Map<String,String> fitting=new HashMap<>();
     final JPanel rows=Look.clear(new GridLayout(0,1,0,6)),tabs=Look.clear(new GridLayout(2,3,5,4));
     final JLabel note=Look.label("Загрузка гардероба…",13,Look.PAPER,false);
+    final JButton promo=Look.button("Промокод",false);
     final JLabel balance=Look.label("Монеты: …",14,Look.GOLD,true);
     final Avatar avatar=new Avatar();
     final Runnable refresh;
@@ -35,7 +36,6 @@ final class Wardrobe extends JDialog {
         header.add(Look.label("Гардероб",27,Look.PAPER,true),BorderLayout.WEST);
         var mode=Look.clear(new FlowLayout(FlowLayout.RIGHT,6,0));header.add(mode,BorderLayout.EAST);
         var inventory=Look.button("Примерочная",false);inventory.setForeground(Look.MINT);var shop=Look.button("Магазин",false);
-        var promo=Look.button("Промокод",false);
         promo.addActionListener(e->{
             String value=JOptionPane.showInputDialog(this,"Введите промокод","Активация промокода",JOptionPane.PLAIN_MESSAGE);
             if(value==null)return;
@@ -194,6 +194,7 @@ final class Wardrobe extends JDialog {
             }
             protected void done(){busy=false;try{
                 state=get();if(replaceDraft)restore();draw();
+                if(body.has("op")&&body.get("op").getAsString().equals("buy"))coins(promo,null);
                 note.setText(body.size()==0?"Выберите вещь, чтобы примерить её.":replaceDraft?"Образ синхронизирован.":"Предмет добавлен в инвентарь.");
                 if(replaceDraft&&body.size()>0)refresh.run();
             }catch(Exception ex){note.setText(ex.getCause()==null?ex.getMessage():ex.getCause().getMessage());draw();}}
@@ -250,7 +251,14 @@ final class Wardrobe extends JDialog {
             row.add(new JLabel(new ImageIcon(icon.getScaledInstance(Math.max(1,60*icon.getWidth()/scale),Math.max(1,60*icon.getHeight()/scale),Image.SCALE_FAST))),BorderLayout.NORTH);
         }
         if(store&&!sample&&!owned(id)){
-            var get=Look.button("Получить",false);row.add(get,BorderLayout.SOUTH);get.addActionListener(e->send(request("claim",id),false));
+            int price=ww.Choice.price(state,id);
+            var get=Look.button(price==0?"Получить":"Купить · "+price+" мон.",false);
+            row.add(get,BorderLayout.SOUTH);
+            get.addActionListener(e->{
+                var body=request(price==0?"claim":"buy",id);
+                if(price>0)body.addProperty("price",price);
+                send(body,false);
+            });
         }else row.add(Look.label(sample?"Образец":owned(id)?"В наличии":"В магазине",11,Look.MUTED,false),BorderLayout.SOUTH);
     }
     void select(String id){if(busy)return;fitting.put(category,id);draw();

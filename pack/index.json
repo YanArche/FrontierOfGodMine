@@ -2303,6 +2303,11 @@
       "server": true,
       "repo": "pack/vendor/frontier-days.jar"
     },
+    "mods/frontier-recipe-compat-1.0.0.jar": {
+      "sha256": "d523d7a41f94b411da6d5c699821662555c86fd3f4df5c59e4c74fda080ab730",
+      "server": true,
+      "repo": "pack/vendor/frontier-recipe-compat-1.0.0.jar"
+    },
     "mods/frontier-research-bridge-1.0.jar": {
       "sha256": "c0d84675edb4f75dcfbe502ad77b5d66643e02841b25cf27afd0360e4159fcda",
       "server": true,

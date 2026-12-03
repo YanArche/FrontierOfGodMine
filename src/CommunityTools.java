@@ -15,6 +15,7 @@ final class CommunityTools {
     private static final String[] STATUSES={"new","review","accepted","working","fixed","rejected","duplicate"};
     private static final String[] STATUS_NAMES={"Новый","На рассмотрении","Принят","В работе","Исправлен","Отклонён","Дубликат"};
     private final JDialog dialog;
+    private boolean canAward;
     private final JLabel notice=new JLabel(" ");
 
     static void open(JFrame owner,boolean wallet){
@@ -55,6 +56,7 @@ final class CommunityTools {
             }.execute();
         }else run(null,()->call("/desktop/feedback/list",new JsonObject()),result->{
             String role=result.get("role").getAsString();
+            canAward=role.equals("admin")||role.equals("owner");
             if(!role.equals("player"))tabs.addTab("Обработка багрепортов",reports(true));
         });
     }
@@ -160,7 +162,10 @@ final class CommunityTools {
         split.setDividerLocation(315);panel.add(split);
         var buttons=new JPanel(new FlowLayout(FlowLayout.LEFT));panel.add(buttons,BorderLayout.SOUTH);
         var picture=Look.button("Скриншоты",false);var review=Look.button("Обработать",false);
+        var award=Look.button("Выдать награду",false);
         buttons.add(picture);if(manage)buttons.add(review);
+        if(manage&&canAward)buttons.add(award);
+        award.setEnabled(false);
         long[] cursor={0};
         Consumer<Boolean> load=previous->{
             var json=new JsonObject();json.addProperty("manage",manage);
@@ -183,8 +188,10 @@ final class CommunityTools {
         older.addActionListener(e->load.accept(true));refresh.addActionListener(e->load.accept(false));
         list.addListSelectionListener(e->{
             int i=list.getSelectedIndex();
+            award.setEnabled(false);
             if(i<0||i>=rows.size())return;
             var r=rows.get(i);
+            award.setEnabled(r.get("reward").getAsInt()==0&&java.util.Set.of("accepted","working","fixed").contains(r.get("status").getAsString()));
             details.setText(r.get("nickname").getAsString()+" · "+date(r,"created")+"\n"+r.get("version").getAsString()+"\n"
                 +label(r,"category",CATEGORIES,CATEGORY_NAMES)+" · "+label(r,"status",STATUSES,STATUS_NAMES)+"\n\n"
                 +r.get("description").getAsString()+"\n\n"+r.get("note").getAsString());
@@ -204,6 +211,20 @@ final class CommunityTools {
                 var image=icon.getImage().getScaledInstance((int)(icon.getIconWidth()*factor),(int)(icon.getIconHeight()*factor),Image.SCALE_SMOOTH);
                 JOptionPane.showMessageDialog(dialog,new JLabel(new ImageIcon(image)),"Скриншот",JOptionPane.PLAIN_MESSAGE);
             });
+        });
+        award.addActionListener(e->{
+            int i=list.getSelectedIndex();if(i<0)return;
+            var r=rows.get(i);
+            var input=new JTextField(8);
+            if(JOptionPane.showConfirmDialog(dialog,Look.field("Количество монет",input),
+                "Награда за подтверждённый багрепорт",JOptionPane.OK_CANCEL_OPTION)!=JOptionPane.OK_OPTION)return;
+            String value=input.getText().strip();
+            if(!value.matches("[0-9]{1,5}")||Integer.parseInt(value)<1||Integer.parseInt(value)>10000){
+                notice.setText("Укажите от 1 до 10 000 монет.");return;
+            }
+            var json=new JsonObject();json.add("id",r.get("id"));json.add("expected",r.get("status"));
+            json.add("status",r.get("status"));json.add("note",r.get("note"));json.addProperty("reward",Integer.parseInt(value));
+            run(award,()->call("/desktop/feedback/moderate",json),result->load.accept(false));
         });
         review.addActionListener(e->{
             int i=list.getSelectedIndex();if(i<0)return;
@@ -239,10 +260,10 @@ final class CommunityTools {
                     var row=entry.getAsJsonObject();
                     String source=switch(row.get("source").getAsString()){
                         case "activity"->"Игровое время";case "advancement"->"Достижение";
-                        case "bug_report"->"Багрепорт";case "staff"->"Награда администрации";case "promo"->"Промокод";
+                        case "cosmetic"->"Покупка косметики";case "bug_report"->"Багрепорт";case "staff"->"Награда администрации";case "promo"->"Промокод";
                         default->row.get("source").getAsString();
                     };
-                    text.append(date(row,"created")).append("   +").append(row.get("amount").getAsInt())
+                    text.append(date(row,"created")).append("   ").append(String.format("%+d",row.get("amount").getAsInt()))
                         .append("   ").append(source).append("  ").append(row.get("note").getAsString()).append('\n');
                     cursor[0]=row.get("id").getAsLong();
                 }

@@ -188,8 +188,6 @@ def health():
 
 from passwords import install
 install(app,database,digest)
-from wardrobe import install as install_wardrobe
-install_wardrobe(app,database,digest)
 
 from game_login import install as install_game_login
 install_game_login(app,database,digest)
@@ -204,5 +202,7 @@ from admin import install as install_admin
 staff_identity = install_admin(app,database,digest)
 from economy import install as install_economy
 credit = install_economy(app,database,digest,staff_identity)
+from wardrobe import install as install_wardrobe
+install_wardrobe(app,database,digest,staff_identity,credit)
 from feedback import install as install_feedback
 install_feedback(app,database,staff_identity,credit)

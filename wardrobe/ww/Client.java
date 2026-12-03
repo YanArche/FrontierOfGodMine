@@ -162,11 +162,10 @@ public class Client {
                 ()->net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(screen,"https://discord.gg/zsQffdzPwP")));
         }
         int width=66, gap=4;
-        int x=title?screen.width-width-8:(screen.width-3*width-2*gap)/2;
+        int x=title?screen.width-width-8:(screen.width-2*width-gap)/2;
         int y=title?42:screen.height-22;
         int dx=title?0:width+gap,dy=title?22:0;
         event.addListener(Hub.button("Гардероб",x,y,width,()->mc.setScreen(new Closet(screen))));
         event.addListener(Hub.button("Друзья",x+dx,y+dy,width,()->mc.setScreen(new Friends(screen))));
-        event.addListener(Hub.button("Менеджер",x+2*dx,y+2*dy,width,()->mc.setScreen(new Hub(screen))));
     }
 }

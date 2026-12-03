@@ -1,6 +1,5 @@
 package ww;
 
-import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -31,9 +30,6 @@ class Hub extends Screen {
     private static final Button.CreateNarration DEFAULT_NARRATION=java.util.function.Supplier::get;
     @Override public void onClose(){minecraft.setScreen(parent);}
     @Override protected void init(){
-        int x=width/2-98;
-        addRenderableWidget(button("Открыть папку сборки",x,90,196,()->Util.getPlatform().openFile(minecraft.gameDirectory)));
-
         addRenderableWidget(button("Назад",width/2-45,height-22,90,this::onClose));
     }
     void renderPanel(GuiGraphics graphics,int mx,int my,float tick){

@@ -2629,7 +2629,7 @@
       "repo": "pack/vendor/witchery-0.5.39+mc1.21.1.jar"
     },
     "mods/woidwatch-wardrobe.jar": {
-      "sha256": "54e734bdc2bfb94c4dbd1bdc6cce7971527d28201712cfaed892543eaecf6aeb",
+      "sha256": "8a83165272070edaae4db366ccd3071160ec18abf84368fef7e7962e655ec8d7",
       "server": false,
       "repo": "launcher/woidwatch-wardrobe.jar"
     },

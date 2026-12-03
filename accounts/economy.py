@@ -5,6 +5,7 @@ import time
 from flask import abort, jsonify, request
 
 ACHIEVEMENTS = {
+    "frontier:first_steps_reward": 1,
     "minecraft:nether/all_effects": 5,
     "minecraft:adventure/adventuring_time": 3,
     "minecraft:husbandry/balanced_diet": 3,

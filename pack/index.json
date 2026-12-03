@@ -3,7 +3,7 @@
   "packVersion": "1.0.0",
   "minecraft": "1.21.1",
   "neoforge": "21.1.267",
-  "overrides": "016dba7ded34db5586e52d4205ea2061d285b779506ebdc06d0723994a1eeab0",
+  "overrides": "cb99624daac67ccf4db79689cec6f8df8335b023276fa021155b9d07f2651921",
   "files": {
     "CustomSkinLoader/CustomSkinLoader.json": {
       "sha256": "0ef19e13211b3557ec052186f57bd210822507a5e0e6a679ffd62b266c9f9e98",
@@ -1158,7 +1158,7 @@
       "server": true
     },
     "config/ftbquests/quests/chapters/frontier22_p.snbt": {
-      "sha256": "9329d7875bdd80d2861dd6a505c6310500fe9b843df99830d00b59fcfaafcfff",
+      "sha256": "e5444aa21bfe9b94e84cb91d0ff35b1c461b7ca27cfbff47b97a0ba7da50c15c",
       "server": true
     },
     "config/ftbquests/quests/chapters/frontier22_t.snbt": {
@@ -2304,7 +2304,7 @@
       "repo": "pack/vendor/frontier-days.jar"
     },
     "mods/frontier-recipe-compat-1.0.0.jar": {
-      "sha256": "d523d7a41f94b411da6d5c699821662555c86fd3f4df5c59e4c74fda080ab730",
+      "sha256": "6533fa068a5ed0b953e5a14e39fa1f7eb26b4a94a9283326148af78c6c4d9264",
       "server": true,
       "repo": "pack/vendor/frontier-recipe-compat-1.0.0.jar"
     },

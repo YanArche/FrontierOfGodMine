@@ -21,7 +21,7 @@ import java.util.concurrent.*;
 @Mod("frontier_economy")
 public final class EconomyBridge {
     private static final Set<String> ADVANCEMENTS=Set.of("minecraft:nether/all_effects",
-        "minecraft:adventure/adventuring_time","minecraft:husbandry/balanced_diet");
+        "minecraft:adventure/adventuring_time","minecraft:husbandry/balanced_diet","frontier:first_steps_reward");
     private final String token=System.getenv("WW_ECONOMY_TOKEN");
     private final Path outbox=Path.of(".frontier/economy-outbox");
     private final HttpClient http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();

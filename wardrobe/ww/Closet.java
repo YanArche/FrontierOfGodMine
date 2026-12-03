@@ -97,8 +97,6 @@ final class Closet extends Hub {
         listLeft=previewLeft+previewWidth+10;
         listWidth=panelWidth-previewWidth-10;
         int half=(listWidth-4)/2;
-        int promoWidth=Math.min(84,half);
-        control("Промокод",listLeft+listWidth-promoWidth,70,promoWidth,false,()->minecraft.setScreen(new Wallet(this)));
         control("Инвентарь",listLeft,26,half,!shop,()->switchMode(false));
         control("Магазин",listLeft+half+4,26,listWidth-half-4,shop,()->switchMode(true));
         int filterWidth=(listWidth-8)/FILTERS.size();

@@ -1,6 +1,8 @@
 package ww.economy;
 
 import com.google.gson.JsonObject;
+import dev.architectury.event.EventResult;
+import dev.ftb.mods.ftbquests.events.ObjectCompletedEvent;
 import net.minecraft.Util;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.api.distmarker.Dist;
@@ -21,8 +23,10 @@ import java.util.concurrent.*;
 
 @Mod(value="frontier_economy", dist=Dist.DEDICATED_SERVER)
 public final class EconomyBridge {
+    private static final long FIRST_STEPS_QUEST=0x5C042951B334AFADL;
+    private static final String FIRST_STEPS_REWARD="frontier:first_steps_reward";
     private static final Set<String> ADVANCEMENTS=Set.of("minecraft:nether/all_effects",
-        "minecraft:adventure/adventuring_time","minecraft:husbandry/balanced_diet","frontier:first_steps_reward");
+        "minecraft:adventure/adventuring_time","minecraft:husbandry/balanced_diet");
     private final String token=System.getenv("WW_ECONOMY_TOKEN");
     private final URI endpoint=localEndpoint(System.getenv("WW_ECONOMY_URL"));
     private final Path outbox=Path.of(".frontier/economy-outbox");
@@ -38,6 +42,7 @@ public final class EconomyBridge {
     public EconomyBridge(){
         if(token==null||token.isBlank()||endpoint==null)return;
         NeoForge.EVENT_BUS.register(this);
+        ObjectCompletedEvent.QUEST.register(this::questCompleted);
         worker.scheduleWithFixedDelay(this::deliver,2,2,TimeUnit.SECONDS);
     }
 
@@ -86,7 +91,17 @@ public final class EconomyBridge {
             ||!event.getAdvancementProgress().isDone())return;
         if(!(event.getEntity() instanceof ServerPlayer player))return;
         String key=event.getAdvancement().id().toString();
-        if(!ADVANCEMENTS.contains(key))return;
+        if(ADVANCEMENTS.contains(key))reward(player,key);
+    }
+
+    private EventResult questCompleted(ObjectCompletedEvent.QuestEvent event){
+        if(event.getQuest().getId()==FIRST_STEPS_QUEST){
+            for(var player:event.getOnlineMembers())reward(player,FIRST_STEPS_REWARD);
+        }
+        return EventResult.pass();
+    }
+
+    private void reward(ServerPlayer player,String key){
         var data=new JsonObject();data.addProperty("kind","advancement");
         data.addProperty("account",player.getUUID().toString());data.addProperty("key",key);
         enqueue(data);

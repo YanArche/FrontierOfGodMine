@@ -6,3 +6,10 @@ modId="frontier_economy"
 version="1.0.0"
 displayName="Frontier Economy Bridge"
 description="Server-authoritative play time and advancement rewards for WoidWatch"
+
+[[dependencies.frontier_economy]]
+modId="ftbquests"
+type="required"
+versionRange="[2101.1.39,2101.1.40)"
+ordering="AFTER"
+side="SERVER"

@@ -9,8 +9,9 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 libs=Path(sys.argv[1])
 neo=libs/"net/neoforged/neoforge/21.1.267"
+mods=Path(sys.argv[2])
 bridge=root/"bridge"
-cp=[root/"lib/gson.jar",neo/"neoforge-21.1.267-client.jar",neo/"neoforge-21.1.267-universal.jar",*libs.glob("net/minecraft/client/**/*-srg.jar"),*libs.rglob("*.jar")]
+cp=[mods/"ftb-quests-neoforge-2101.1.39.jar",mods/"architectury-13.0.12-neoforge.jar",root/"lib/gson.jar",neo/"neoforge-21.1.267-client.jar",neo/"neoforge-21.1.267-universal.jar",*libs.glob("net/minecraft/client/**/*-srg.jar"),*libs.rglob("*.jar")]
 with tempfile.TemporaryDirectory() as temporary:
     out=Path(temporary)
     sources=" ".join('"'+file.as_posix()+'"' for file in sorted(bridge.rglob("*.java")))

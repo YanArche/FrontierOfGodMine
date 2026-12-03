@@ -56,9 +56,13 @@ final class StaffPanel {
                                 time(item,"active_seconds",1),time(item,"play_ticks",20),
                                 item.has("player_kills")?item.get("player_kills").getAsInt():"—"});
                         }
-                        boolean canEdit=data.get("role").getAsString().equals("owner");
+                        String currentRole=data.get("role").getAsString();
+                        boolean canEdit=currentRole.equals("owner");
                         roles.setVisible(canEdit);apply.setVisible(canEdit);apply.setEnabled(canEdit);
-                        status.setText(change==null?"":"Роль обновлена.");
+                        boolean statsSupported=rows.stream().anyMatch(row->row.has("active_seconds"));
+                        status.setText(change!=null?"Роль обновлена.":!statsSupported
+                            ?"Сервер подтвердил доступ, но пока не отдаёт статистику."
+                            :canEdit?"Доступ: владелец.":"");
                     }catch(Exception failure){
                         status.setText("Доступ к управлению аккаунтами закрыт или сервис недоступен.");
                     }

@@ -106,12 +106,13 @@ with tempfile.TemporaryDirectory() as folder:
     fresh=call("wardrobe/ticket",player).json["ticket"]
     assert scoped("wardrobe",fresh,op="claim",item="cape_2").status_code==409
     assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=0).status_code==409
-    assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=1).status_code==200
-    assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=1).status_code==200
+    assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=1).json["balance"]==19
+    assert scoped("wardrobe",fresh,op="buy",item="cape_2",price=1).json["balance"]==19
     assert scoped("coins/history",fresh).json["balance"]==19
     assert scoped("wardrobe",fresh,op="equip",item="cape_2").json["cape"]=="cape_2"
     rejoin=call("wardrobe/ticket",player).json["ticket"]
-    assert scoped("wardrobe",rejoin).json["cape"]=="cape_2"
+    snapshot=scoped("wardrobe",rejoin).json
+    assert snapshot["cape"]=="cape_2" and snapshot["balance"]==19
     assert call("wardrobe",peer,op="buy",item="cape_2",price=1).status_code==422
     assert not call("wardrobe",peer).json["owned"]
     print("PASS: reports, screenshots, privacy, rate limit, roles, awards, promo limits and expiry, trusted time and replay")

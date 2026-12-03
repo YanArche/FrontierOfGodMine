@@ -9,10 +9,14 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import java.util.ArrayList;
-import java.util.Set;
+import java.util.Map;
 
 final class Closet extends Hub {
-    private static final Set<String> PREVIEWS=Set.of("hood","mushroom","top_hat","cape_1","cape_2","cape_3","cape_4");
+    private record Preview(int width,int height){}
+    private static final Preview CAPE=new Preview(10,16);
+    private static final Map<String,Preview> PREVIEWS=Map.of(
+        "hood",new Preview(92,64),"mushroom",new Preview(92,68),"top_hat",new Preview(86,92),
+        "cape_1",CAPE,"cape_2",CAPE,"cape_3",CAPE,"cape_4",CAPE);
     private record Tile(Choice choice,int x,int y,int width){}
     private final List<Tile> tiles=new ArrayList<>();
     private static final List<String> FILTERS=List.of("Все","Шапки","Плащи","Броши","Титулы");
@@ -24,13 +28,26 @@ final class Closet extends Hub {
     private Choice selected;
     private String message="",balance="Монеты: …";
     private boolean readingBalance,balanceStale;
+    private long balanceRevision;
+
+    private boolean showBalance(JsonObject result){
+        if(result==null||!result.has("balance")||!result.get("balance").isJsonPrimitive()
+            ||!result.getAsJsonPrimitive("balance").isNumber())return false;
+        try{
+            balance="Монеты: "+result.get("balance").getAsBigDecimal().longValueExact();
+            balanceRevision++;
+            return true;
+        }catch(ArithmeticException invalid){return false;}
+    }
 
     void refreshBalance(){
         if(readingBalance){balanceStale=true;return;}
         readingBalance=true;
+        long revision=balanceRevision;
         Client.api("/desktop/coins/history",new JsonObject()).whenComplete((result,error)->minecraft.execute(()->{
             readingBalance=false;
-            balance=error==null?"Монеты: "+result.get("balance").getAsLong():"Баланс недоступен";
+            if(revision==balanceRevision&&(error!=null||!showBalance(result)))
+                balance="Баланс недоступен";
             if(balanceStale){balanceStale=false;refreshBalance();}
         }));
     }
@@ -38,9 +55,8 @@ final class Closet extends Hub {
     Closet(Screen parent){super(parent,"Гардероб WoidWatch");}
 
     @Override protected void init(){
-        refreshBalance();
         if(state==null&&!busy)send(new JsonObject());
-        else drawButtons();
+        else {drawButtons();refreshBalance();}
     }
 
     private void send(JsonObject body){
@@ -55,10 +71,11 @@ final class Closet extends Hub {
                 if(error==null){
                     state=result;
                     message=operation.equals("buy")?"Куплено. Можно надеть.":"";
-                    if(operation.equals("buy"))refreshBalance();
+                    if(!showBalance(result))refreshBalance();
                     selected=null;
                     Client.next.remove(minecraft.getUser().getName());
                 }else{
+                    if(state==null)refreshBalance();
                     var cause=error.getCause()==null?error:error.getCause();
                     message=cause.getMessage()!=null&&cause.getMessage().contains("HTTP 422")
                         ?"Недостаточно монет.":"Действие не выполнено.";
@@ -177,9 +194,14 @@ final class Closet extends Hub {
             int x=tile.x(),y=tile.y(),w=tile.width();
             g.fill(x+2,y+2,x+w-2,y+45,active?0xff28564f:0xff162d34);
             String icon=tile.choice().icon();
-            if(PREVIEWS.contains(icon)){
+            var preview=PREVIEWS.get(icon);
+            if(preview!=null){
                 var image=ResourceLocation.fromNamespaceAndPath("woidwatch_wardrobe","textures/wearables/"+icon+".png");
-                g.blit(image,x+(w-20)/2,y+4,0f,0f,20,20,20,20);
+                float scale=20f/Math.max(preview.width(),preview.height());
+                int dw=Math.max(1,Math.round(preview.width()*scale));
+                int dh=Math.max(1,Math.round(preview.height()*scale));
+                g.blit(image,x+(w-dw)/2,y+4+(20-dh)/2,dw,dh,
+                    0f,0f,preview.width(),preview.height(),preview.width(),preview.height());
             }else{
                 var item=slot(tile.choice()).equals("accessory")?net.minecraft.world.item.Items.AMETHYST_SHARD
                     :net.minecraft.world.item.Items.NAME_TAG;

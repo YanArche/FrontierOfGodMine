@@ -16,7 +16,6 @@ public record Choice(String label,String op,String item,String icon,int price) {
             else if(owned) result.add(new Choice(name+(worn?" · Снять":" · Надеть"),worn?"remove":"equip",worn?slot:id,id,0));
         }
         if(!shop) for(String i:List.of("1","2")){
-            result.add(new Choice("Записать №"+i,"save",i,"",0));
             if(state.getAsJsonArray("sets").contains(new JsonPrimitive(i)))result.add(new Choice("Надеть №"+i,"load",i,"",0));
         }
         return result;

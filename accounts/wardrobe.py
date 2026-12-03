@@ -145,4 +145,10 @@ def install(app, database, digest, identity, credit):
                 abort(400)
             if op != "view":
                 db.execute("INSERT OR REPLACE INTO wardrobes VALUES(?,?)", (name,json.dumps(state)))
-            return jsonify(**{k:v for k,v in state.items() if k!="sets"}, sets=list(state["sets"]), catalog=CATALOG, prices=PRICES)
+            account = db.execute("SELECT id FROM password_users WHERE name=?", (name,)).fetchone()
+            wallet = {}
+            if account:
+                wallet["balance"] = db.execute(
+                    "SELECT COALESCE(SUM(amount),0) FROM coin_ledger WHERE account=?", account).fetchone()[0]
+        return jsonify(**{k:v for k,v in state.items() if k!="sets"}, sets=list(state["sets"]),
+                       catalog=CATALOG, prices=PRICES, **wallet)

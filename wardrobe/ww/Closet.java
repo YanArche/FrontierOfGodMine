@@ -54,14 +54,14 @@ final class Closet extends Hub {
                 busy=false;
                 if(error==null){
                     state=result;
-                    message=operation.equals("buy")?"Куплено. Выберите предмет, чтобы надеть.":"";
+                    message=operation.equals("buy")?"Куплено. Можно надеть.":"";
                     if(operation.equals("buy"))refreshBalance();
                     selected=null;
                     Client.next.remove(minecraft.getUser().getName());
                 }else{
                     var cause=error.getCause()==null?error:error.getCause();
                     message=cause.getMessage()!=null&&cause.getMessage().contains("HTTP 422")
-                        ?"Недостаточно монет.":"Не удалось выполнить действие. Повторите попытку.";
+                        ?"Недостаточно монет.":"Действие не выполнено.";
                 }
                 if(minecraft.screen==this)drawButtons();
             }));
@@ -166,6 +166,10 @@ final class Closet extends Hub {
         return super.mouseReleased(x,y,button);
     }
 
+    private String fit(String label,int width){
+        return font.width(label)<=width?label:font.plainSubstrByWidth(label,Math.max(0,width-font.width("…")))+"…";
+    }
+
     @Override public void render(GuiGraphics g,int mx,int my,float tick){
         renderPanel(g,mx,my,tick);
         for(var tile:tiles){
@@ -182,7 +186,7 @@ final class Closet extends Hub {
                 g.renderItem(new net.minecraft.world.item.ItemStack(item),x+(w-16)/2,y+5);
             }
             String label=tile.choice().label().split(" · ",2)[0];
-            g.drawCenteredString(font,font.plainSubstrByWidth(label,w-8),x+w/2,y+26,0xffe5f2ef);
+            g.drawCenteredString(font,fit(label,w-8),x+w/2,y+26,0xffe5f2ef);
             if(shop){
                 String detail=tile.choice().op().equals("equip")?"В наличии":
                     tile.choice().price()==0?"Бесплатно":tile.choice().price()+" мон.";

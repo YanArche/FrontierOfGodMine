@@ -3,6 +3,7 @@ package ww.economy;
 import com.google.gson.JsonObject;
 import net.minecraft.Util;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -18,11 +19,12 @@ import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.*;
 
-@Mod("frontier_economy")
+@Mod(value="frontier_economy", dist=Dist.DEDICATED_SERVER)
 public final class EconomyBridge {
     private static final Set<String> ADVANCEMENTS=Set.of("minecraft:nether/all_effects",
         "minecraft:adventure/adventuring_time","minecraft:husbandry/balanced_diet","frontier:first_steps_reward");
     private final String token=System.getenv("WW_ECONOMY_TOKEN");
+    private final URI endpoint=localEndpoint(System.getenv("WW_ECONOMY_URL"));
     private final Path outbox=Path.of(".frontier/economy-outbox");
     private final HttpClient http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
     private final ScheduledExecutorService worker=Executors.newSingleThreadScheduledExecutor(r->{
@@ -34,9 +36,22 @@ public final class EconomyBridge {
     private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
 
     public EconomyBridge(){
-        if(token==null||token.isBlank())return;
+        if(token==null||token.isBlank()||endpoint==null)return;
         NeoForge.EVENT_BUS.register(this);
         worker.scheduleWithFixedDelay(this::deliver,2,2,TimeUnit.SECONDS);
+    }
+
+    private static URI localEndpoint(String value){
+        if(value==null)return null;
+        try{
+            URI uri=URI.create(value);
+            String host=uri.getHost();
+            if("http".equals(uri.getScheme())&&
+                ("127.0.0.1".equals(host)||"127.0.0.2".equals(host))&&uri.getPort()>0&&
+                "/internal/economy".equals(uri.getRawPath())&&uri.getRawUserInfo()==null&&
+                uri.getRawQuery()==null&&uri.getRawFragment()==null)return uri;
+        }catch(IllegalArgumentException ignored){}
+        return null;
     }
 
     @SubscribeEvent
@@ -103,9 +118,8 @@ public final class EconomyBridge {
     private void deliver(){
         if(!Files.isDirectory(outbox))return;
         try(var pending=Files.list(outbox)){
-            var url=URI.create(System.getenv().getOrDefault("WW_ECONOMY_URL","http://127.0.0.1:8787/internal/economy"));
             for(Path file:pending.filter(p->p.getFileName().toString().matches("[0-9a-f-]{36}\\.json")).limit(40).toList()){
-                var request=HttpRequest.newBuilder(url).timeout(Duration.ofSeconds(2))
+                var request=HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(2))
                     .header("Content-Type","application/json").header("Authorization","Bearer "+token)
                     .POST(HttpRequest.BodyPublishers.ofFile(file)).build();
                 int response=http.send(request,HttpResponse.BodyHandlers.discarding()).statusCode();

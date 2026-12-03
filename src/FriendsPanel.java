@@ -4,12 +4,14 @@ import java.io.IOException;
 import javax.swing.*;
 
 final class FriendsPanel extends JDialog {
+    final JPanel shell=Look.clear(new BorderLayout());
+    JPanel listPage;
     final JPanel entries=Look.clear(new GridLayout(0,1,0,5));
     final JLabel status=Look.label("Синхронизация…",13,Look.MUTED,false);
     boolean busy;
     JsonObject snapshot;
     int selected;
-    final JPanel tabs=Look.clear(new GridLayout(2,2,5,4));
+    final JPanel tabs=Look.clear(new GridLayout(1,4,4,0));
     record Section(String label,String key,String primary,String operation,String secondary,String alternate){}
     static final java.util.List<Section> SECTIONS=java.util.List.of(
         new Section("Друзья","friends","Переписка","messages","Удалить","remove"),
@@ -20,21 +22,30 @@ final class FriendsPanel extends JDialog {
     FriendsPanel(JFrame owner){
         super(owner,"Друзья WoidWatch",true);
         var scene=new Look.Scene();scene.setBorder(Look.pad(19,20));setContentPane(scene);
-        var panel=Wardrobe.glass(new BorderLayout(0,12),235);scene.add(panel);
+        var panel=Wardrobe.glass(new BorderLayout(0,12),235);listPage=panel;shell.add(panel);scene.add(shell);
         var header=Look.clear(new BorderLayout(0,8));panel.add(header,BorderLayout.NORTH);
         header.add(Look.label("Друзья",27,Look.PAPER,true),BorderLayout.NORTH);
-        var nick=new JTextField(16);header.add(Look.field("Ник WoidWatch",nick));
-        var actions=Look.clear(new FlowLayout(FlowLayout.LEFT,5,0));header.add(actions,BorderLayout.SOUTH);
+        var nick=new JTextField(16);var find=Look.clear(new BorderLayout(8,0));header.add(find);find.add(Look.field("Ник WoidWatch",nick));
+        var actions=Look.clear(new FlowLayout(FlowLayout.LEFT,5,0));find.add(actions,BorderLayout.EAST);
         button(actions,"Добавить",true,()->send("request",nick.getText().strip()));
-        button(actions,"Заблокировать",false,()->send("block",nick.getText().strip()));
         button(actions,"Обновить",false,()->send("view",""));
         var list=Look.clear(new BorderLayout());list.add(entries,BorderLayout.NORTH);
         var content=Look.clear(new BorderLayout(0,9));content.add(tabs,BorderLayout.NORTH);panel.add(content);
-        var scroll=new JScrollPane(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
+        var scroll=Look.scroll(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
         scroll.getVerticalScrollBar().setUnitIncrement(16);content.add(scroll);
         panel.add(status,BorderLayout.SOUTH);
         setSize(660,645);setMinimumSize(new Dimension(600,435));setLocationRelativeTo(owner);
         send("view","");setVisible(true);
+    }
+
+    void openConversation(String name){
+        var page=Wardrobe.glass(new BorderLayout(),235);
+        page.add(Conversation.page(name,()->display(listPage)));
+        display(page);
+    }
+
+    private void display(JPanel page){
+        shell.removeAll();shell.add(page);shell.revalidate();shell.repaint();
     }
 
     void button(JPanel row,String caption,boolean main,Runnable action){
@@ -77,15 +88,19 @@ final class FriendsPanel extends JDialog {
 
     void section(String label,String key,String primary,String first,String secondary,String second){
         var values=snapshot.getAsJsonArray(key);if(values.isEmpty())return;
-        entries.add(Look.label(label,13,Look.MINT,true));
         for(var entry:values){
             String name=entry.getAsString();
             var row=Wardrobe.glass(new BorderLayout(6,0),140);entries.add(row);
             row.add(Look.label(name,14,Look.PAPER,true),BorderLayout.WEST);
             var actions=Look.clear(new FlowLayout(FlowLayout.RIGHT,6,0));row.add(actions,BorderLayout.EAST);
-            button(actions,primary,false,()->{if(first.equals("messages"))Conversation.open(this,name);else send(first,name);});
-            if(secondary!=null)button(actions,secondary,false,()->send(second,name));
-            if(key.equals("friends"))button(actions,"Блокировать",false,()->send("block",name));
+            button(actions,primary,false,()->{if(first.equals("messages"))openConversation(name);else send(first,name);});
+            if(key.equals("friends")){
+                var more=Look.button("Ещё",false);actions.add(more);
+                var menu=new JPopupMenu();
+                var remove=new JMenuItem("Удалить из друзей");remove.addActionListener(e->send("remove",name));menu.add(remove);
+                var block=new JMenuItem("Заблокировать");block.addActionListener(e->send("block",name));menu.add(block);
+                more.addActionListener(e->menu.show(more,0,more.getHeight()));
+            }else if(secondary!=null)button(actions,secondary,false,()->send(second,name));
         }
     }
 

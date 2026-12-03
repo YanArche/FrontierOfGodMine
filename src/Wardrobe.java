@@ -82,7 +82,7 @@ final class Wardrobe extends JDialog {
         stage.add(sliders,BorderLayout.SOUTH);body.add(stage);
         var catalog=glass(new BorderLayout(4,8),226);body.add(catalog);catalog.add(tabs,BorderLayout.NORTH);
         var list=Look.clear(new BorderLayout());list.add(rows,BorderLayout.NORTH);
-        var scroll=new JScrollPane(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
+        var scroll=Look.scroll(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
         scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         smoothScroll(scroll);
         catalog.add(scroll);

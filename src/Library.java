@@ -43,11 +43,13 @@ final class Library {
             JPanel nav=Look.clear(new BorderLayout(0,9));side.add(nav,BorderLayout.CENTER);
             nav.add(Look.label("МОИ СБОРКИ",11,Look.MUTED,true),BorderLayout.NORTH);JPanel items=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));nav.add(items);
             JButton pack=Look.button("Frontier of God",false);pack.setIcon(new ImageIcon(Look.ART.getScaledInstance(38,29,Image.SCALE_SMOOTH)));pack.setPreferredSize(new Dimension(186,50));pack.setFont(Look.font(13,true));pack.setBorder(Look.pad(7,6));pack.setForeground(Look.GOLD);items.add(pack);
-            JButton settings=Look.button("Настройки лаунчера",false);var footerActions=Look.clear(new GridLayout(0,1,0,5));var closet=Look.button("Гардероб",false);footerActions.add(closet);var friends=Look.button("Друзья",false);footerActions.add(friends);var manager=Look.button("Менеджер",false);footerActions.add(manager);side.add(footerActions,BorderLayout.SOUTH);
-            var communityTools=Look.button("Багрепорты и монеты",false);
+            JButton settings=Look.button("Настройки лаунчера",false);var footerActions=Look.clear(new GridLayout(2,3,5,4));var closet=Look.button("Гардероб",false);footerActions.add(closet);var friends=Look.button("Друзья",false);footerActions.add(friends);var manager=Look.button("Менеджер",false);footerActions.add(manager);
+            var communityTools=Look.button("Багрепорты",false);
             footerActions.add(communityTools);
-            communityTools.addActionListener(e->CommunityTools.open(frame));
-            var discord=Look.button("Discord ↗",false);
+            communityTools.addActionListener(e->CommunityTools.open(frame,false));
+            var wallet=Look.button("Кошелёк",false);
+            footerActions.add(wallet);wallet.addActionListener(e->CommunityTools.open(frame,true));
+            var discord=Look.button("Discord",false);
             discord.setToolTipText("Открыть Discord сообщества");
             footerActions.add(discord);
             discord.addActionListener(e->{
@@ -55,14 +57,15 @@ final class Library {
                 catch(Exception failure){JOptionPane.showMessageDialog(frame,"Не удалось открыть Discord в браузере.");}
             });
             JPanel right=new JPanel(new BorderLayout(0,12));right.setBackground(new Color(19,29,35));right.setBorder(Look.pad(17,19));root.add(right);
-            JPanel bar=Look.clear(new BorderLayout());bar.add(Look.label("Библиотека",19,Look.PAPER,true),BorderLayout.WEST);JLabel updates=Look.label("WoidWatch   /   "+LauncherUpdates.VERSION,12,Look.MUTED,false);bar.add(updates,BorderLayout.EAST);right.add(bar,BorderLayout.NORTH);
+            JPanel bar=Look.clear(new BorderLayout());bar.add(Look.label("Библиотека",19,Look.PAPER,true),BorderLayout.WEST);JLabel updates=Look.label("WoidWatch   /   "+LauncherUpdates.VERSION,12,Look.MUTED,false);bar.add(footerActions,BorderLayout.EAST);bar.add(updates,BorderLayout.SOUTH);right.add(bar,BorderLayout.NORTH);
             CardLayout cards=new CardLayout();JPanel pages=new JPanel(cards);pages.setOpaque(false);right.add(pages);
             Look.Scene scene=new Look.Scene();pages.add(scene,"library");scene.setBorder(Look.pad(28,34));
             JPanel intro=Look.clear(new GridLayout(0,1,0,0));intro.add(Look.label("MINECRAFT JAVA EDITION",12,Look.GOLD,true));
             JLabel title=Look.label("Frontier of God",54,Look.PAPER,false);title.setFont(new Font("Georgia",Font.BOLD,54));intro.add(title);
-            intro.add(Look.label("За перевалом начинается неизведанное.",16,Look.PAPER,false));
+            intro.add(Look.label("Инженерия Create, исследование и магия",16,Look.PAPER,false));
+            intro.add(Look.label("Журнал FTB Quests в игре · Shift + ` по умолчанию",13,Look.MUTED,false));
             JButton play=Look.button("Играть",true);play.setPreferredSize(new Dimension(150,42));play.setIcon(new Icon(){public int getIconWidth(){return 18;}public int getIconHeight(){return 14;}public void paintIcon(Component c,Graphics g,int x,int y){g.setColor(Look.INK);g.fillPolygon(new int[]{x,x,x+10},new int[]{y,y+14,y+7},3);}});
-            JPanel caption=Look.clear(new BorderLayout(0,12));caption.add(intro);JPanel row=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));row.add(play);JButton join=Look.button("На сервер",false);row.add(Box.createHorizontalStrut(8));row.add(join);caption.add(row,BorderLayout.SOUTH);caption.setBorder(Look.pad(8,12));JPanel plate=Wardrobe.glass(new BorderLayout(),195);plate.add(caption);JPanel dock=Look.clear(new BorderLayout());dock.add(plate,BorderLayout.WEST);scene.add(dock,BorderLayout.SOUTH);
+            JPanel caption=Look.clear(new BorderLayout(0,12));caption.add(intro);JPanel row=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));row.add(play);JButton join=Look.button("Одиночная игра",false);row.add(Box.createHorizontalStrut(8));row.add(join);caption.add(row,BorderLayout.SOUTH);caption.setBorder(Look.pad(8,12));JPanel plate=Wardrobe.glass(new BorderLayout(),195);plate.add(caption);JPanel dock=Look.clear(new BorderLayout());dock.add(plate,BorderLayout.WEST);scene.add(dock,BorderLayout.SOUTH);
             JPanel footer=Look.clear(new BorderLayout(0,8));right.add(footer,BorderLayout.SOUTH);
             JPanel spec=Wardrobe.glass(new GridLayout(1,3,12,0),210);
             JLabel info=Look.label("—",15,Look.PAPER,true);
@@ -114,12 +117,12 @@ final class Library {
                     String message=result;SwingUtilities.invokeLater(()->{playing[0]=false;join.setEnabled(true);settings.setEnabled(true);account.setEnabled(true);cards.show(pages,"library");refresh.run();status.setText(message);frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);});
                 }).start();
             };
-            play.addActionListener(e->launch.accept(""));
-            join.addActionListener(e->launch.accept(null));
+            play.addActionListener(e->launch.accept(null));
+            join.addActionListener(e->launch.accept(""));
             manager.addActionListener(e->{if(!playing[0])LauncherManager.open(frame,settings,imp,launch);});
             friends.addActionListener(e->{if(!playing[0])new FriendsPanel(frame);});
             new Timer(3500,e->{try{Path f=LauncherUpdates.home().resolve("update-status.txt");if(Files.exists(f))updates.setToolTipText(Files.readString(f));}catch(IOException ignored){}}).start();
-            frame.setContentPane(root);frame.setMinimumSize(new Dimension(810,530));frame.setSize(1110,680);frame.setLocationRelativeTo(null);frame.setVisible(true);if(ready!=null)Files.createFile(ready);
+            frame.setContentPane(root);frame.setMinimumSize(new Dimension(1020,530));frame.setSize(1110,680);frame.setLocationRelativeTo(null);frame.setVisible(true);if(ready!=null)Files.createFile(ready);
         }catch(Exception ex){ex.printStackTrace();System.exit(1);}
     }
 }

@@ -15,7 +15,7 @@ final class StaffPanel {
         };
         var players=new JTable(model);
         players.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        var scroll=new JScrollPane(players);
+        var scroll=Look.scroll(players);
         scroll.setPreferredSize(new java.awt.Dimension(430,240));
         var roles=new JComboBox<>(LABELS);
         var apply=Look.button("Изменить роль",false);

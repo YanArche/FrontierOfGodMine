@@ -64,6 +64,9 @@ def main():
         temp=props.with_suffix(".woidwatch.tmp")
         temp.write_text("\n".join(settings+["online-mode=true","enforce-secure-profile=false","allow-flight=true",""]),encoding="iso-8859-1")
         os.replace(temp,props)
+        world = next((line.split("=", 1)[1].strip() for line in reversed(settings)
+                      if line.startswith("level-name=")), "world")
+        app.config["GAME_STATS_DIRECTORY"] = args.game / world / "stats"
         verifier=secrets.token_urlsafe(32)
         economy_token=secrets.token_urlsafe(32)
         app.config.update(GAME_VERIFIER=verifier, ECONOMY_TOKEN=economy_token)

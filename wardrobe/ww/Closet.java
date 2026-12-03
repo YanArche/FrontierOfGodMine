@@ -193,7 +193,10 @@ final class Closet extends Hub {
                 g.drawCenteredString(font,font.plainSubstrByWidth(detail,w-8),x+w/2,y+36,0xffe9c98e);
             }
         }
-        g.drawString(font,font.plainSubstrByWidth(balance,listWidth/2),listLeft+2,75,0xffe9c98e);
+        int chipWidth=Math.min(listWidth/2,listWidth-4);
+        g.fill(listLeft,70,listLeft+chipWidth,88,0xffbb9855);
+        g.fill(listLeft+1,71,listLeft+chipWidth-1,87,0xff312413);
+        g.drawString(font,fit(balance,chipWidth-10),listLeft+5,75,0xffffe39b);
         int split=listLeft-8;
         g.fillGradient(previewLeft,26,split,height-49,0xff183841,0xff0c1d25);
         int cx=(previewLeft+split)/2;

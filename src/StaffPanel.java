@@ -6,22 +6,29 @@ final class StaffPanel {
     private static final String[] ROLES={"player","moderator","admin"};
     private static final String[] LABELS={"Игрок","Модератор","Администратор"};
 
+    private static String time(JsonObject player,String key,int scale){
+        if(!player.has(key))return "—";
+        long minutes=player.get(key).getAsLong()/scale/60;
+        return "%d ч %02d мин".formatted(minutes/60,minutes%60);
+    }
+
     static void open(JDialog owner){
         var dialog=new JDialog(owner,"Управление аккаунтами WoidWatch",true);
-        var panel=Look.dialog(dialog,"Управление аккаунтами","Участники сообщества и права доступа");
+        var panel=Look.dialog(dialog,"Управление аккаунтами","Роли, баланс и сохранённая игровая статистика");
         var status=Look.label("Загрузка…",13,Look.GOLD,false);
-        var model=new DefaultTableModel(new String[]{"Игрок","Роль"},0){
+        var model=new DefaultTableModel(new String[]{"Игрок","Роль","Монеты","Активность","В игре","PvP"},0){
             @Override public boolean isCellEditable(int r,int c){return false;}
         };
         var players=new JTable(model);players.setRowHeight(30);players.setFillsViewportHeight(true);players.setShowGrid(false);
         players.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         var scroll=Look.scroll(players);
-        scroll.setPreferredSize(new java.awt.Dimension(430,240));
+        scroll.setPreferredSize(new java.awt.Dimension(675,260));
         var roles=new JComboBox<>(LABELS);
         var apply=Look.button("Изменить роль",false);
         apply.setEnabled(false);
         var rows=new java.util.ArrayList<JsonObject>();
-        panel.add(scroll);panel.add(roles);panel.add(apply);panel.add(status);
+        var refresh=Look.button("Обновить статистику",false);
+        panel.add(scroll);panel.add(refresh);panel.add(roles);panel.add(apply);panel.add(status);
         java.util.function.Consumer<JsonObject> load=change->{
             apply.setEnabled(false);
             new SwingWorker<JsonObject,Void>(){
@@ -44,7 +51,10 @@ final class StaffPanel {
                                 case "moderator"->LABELS[1];
                                 default->LABELS[0];
                             };
-                            model.addRow(new Object[]{item.get("name").getAsString(),label});
+                            model.addRow(new Object[]{item.get("name").getAsString(),label,
+                                item.has("balance")?item.get("balance").getAsLong():"—",
+                                time(item,"active_seconds",1),time(item,"play_ticks",20),
+                                item.has("player_kills")?item.get("player_kills").getAsInt():"—"});
                         }
                         boolean canEdit=data.get("role").getAsString().equals("owner");
                         roles.setVisible(canEdit);apply.setVisible(canEdit);apply.setEnabled(canEdit);
@@ -65,6 +75,7 @@ final class StaffPanel {
             body.addProperty("role",ROLES[roles.getSelectedIndex()]);
             load.accept(body);
         });
+        refresh.addActionListener(event->load.accept(null));
         load.accept(null);
         dialog.pack();dialog.setLocationRelativeTo(owner);dialog.setVisible(true);
     }

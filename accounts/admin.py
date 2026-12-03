@@ -1,4 +1,6 @@
+import json
 import os
+import uuid
 import time
 from flask import abort, jsonify, request
 
@@ -41,6 +43,18 @@ def install(app, database, digest):
             abort(403)
         return result
 
+    def saved_game_stats(account):
+        folder = app.config.get("GAME_STATS_DIRECTORY")
+        if folder is None:
+            return {}
+        try:
+            path = folder / (str(uuid.UUID(account)) + ".json")
+            counters = json.loads(path.read_text(encoding="utf-8"))["stats"]["minecraft:custom"]
+            return {key: max(0, int(counters.get(counter, 0))) for key, counter in (
+                ("play_ticks", "minecraft:play_time"), ("player_kills", "minecraft:player_kills"))}
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            return {}
+
     @app.post("/desktop/admin/players")
     def players():
         with database() as db:
@@ -49,8 +63,14 @@ def install(app, database, digest):
                 "SELECT p.id,p.name,p.created,r.role FROM password_users p "
                 "LEFT JOIN staff_roles r ON r.user_id=p.id ORDER BY p.name COLLATE NOCASE"
             ).fetchall()
+            earned = {pid: (balance, hours) for pid, balance, hours in db.execute(
+                "SELECT account,SUM(amount),SUM(CASE WHEN source='activity' THEN amount ELSE 0 END) "
+                "FROM coin_ledger GROUP BY account")}
+            remaining = dict(db.execute("SELECT account,seconds FROM active_clock"))
         return jsonify(role=role, players=[
-            dict(id=pid, name=name, created=created, role="owner" if pid == owner_id else assigned or "player")
+            dict(id=pid, name=name, created=created, role="owner" if pid == owner_id else assigned or "player",
+                 balance=earned.get(pid,(0,0))[0],
+                 active_seconds=earned.get(pid,(0,0))[1]*3600+remaining.get(pid,0), **saved_game_stats(pid))
             for pid, name, created, assigned in rows
         ])
 

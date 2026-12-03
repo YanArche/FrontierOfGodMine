@@ -162,7 +162,8 @@ final class CommunityTools {
         split.setDividerLocation(315);panel.add(split);
         var buttons=new JPanel(new FlowLayout(FlowLayout.LEFT));panel.add(buttons,BorderLayout.SOUTH);
         var picture=Look.button("Скриншоты",false);var review=Look.button("Обработать",false);
-        var award=Look.button("Выдать награду",false);
+        var award=Look.button("Выдать награду",true);
+        award.setToolTipText("Доступно для принятого, исправленного или взятого в работу отчёта. Награда выдаётся один раз.");
         buttons.add(picture);if(manage)buttons.add(review);
         if(manage&&canAward)buttons.add(award);
         award.setEnabled(false);
@@ -194,7 +195,8 @@ final class CommunityTools {
             award.setEnabled(r.get("reward").getAsInt()==0&&java.util.Set.of("accepted","working","fixed").contains(r.get("status").getAsString()));
             details.setText(r.get("nickname").getAsString()+" · "+date(r,"created")+"\n"+r.get("version").getAsString()+"\n"
                 +label(r,"category",CATEGORIES,CATEGORY_NAMES)+" · "+label(r,"status",STATUSES,STATUS_NAMES)+"\n\n"
-                +r.get("description").getAsString()+"\n\n"+r.get("note").getAsString());
+                +r.get("description").getAsString()+"\n\n"+r.get("note").getAsString()
+                +(manage&&r.get("reward").getAsInt()>0?"\nНаграда выдана: "+r.get("reward").getAsInt()+" мон.":""));
             details.setCaretPosition(0);
         });
         picture.addActionListener(e->{

@@ -44,6 +44,8 @@ final class Wardrobe extends JDialog {
             }
             coins(promo,value.strip());
         });
+        balance.setOpaque(true);balance.setBackground(new Color(53,42,22));
+        balance.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Look.GOLD),Look.pad(10,12)));
         mode.add(balance);mode.add(promo);mode.add(inventory);mode.add(shop);
         inventory.addActionListener(e->{store=false;category="skin";inventory.setForeground(Look.MINT);shop.setForeground(Look.PAPER);draw();});
         shop.addActionListener(e->{store=true;category="hat";inventory.setForeground(Look.PAPER);shop.setForeground(Look.MINT);draw();coins(promo,null);});

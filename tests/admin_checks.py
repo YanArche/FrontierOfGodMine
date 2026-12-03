@@ -19,6 +19,15 @@ with tempfile.TemporaryDirectory() as folder:
             db.execute("INSERT INTO password_users VALUES(?,?,?,?)",(account,name,"unused",1))
             db.execute("INSERT INTO sessions VALUES(?,?,?)",(digest(tokens[name]),name,time.time()+300))
 
+    stats = Path(folder) / "stats"
+    stats.mkdir()
+    (stats / f"{owner}.json").write_text(
+        '{"stats":{"minecraft:custom":{"minecraft:play_time":144000,"minecraft:player_kills":4}}}')
+    with database() as db:
+        db.execute("INSERT INTO active_clock VALUES(?,?)",(owner,123))
+        db.executemany("INSERT INTO coin_ledger(account,amount,source,op,note,created) VALUES(?,?,?,?,?,?)",
+                       [(owner,2,"activity","test:activity","",1),(owner,-1,"cosmetic","test:purchase","",1)])
+    app.config["GAME_STATS_DIRECTORY"] = stats
     app.config["GAME_READY"] = lambda: True
     client = app.test_client()
     def headers(name):
@@ -30,6 +39,10 @@ with tempfile.TemporaryDirectory() as folder:
 
     assert roles("Player").status_code == 403
     assert roles("Owner").json["role"] == "owner"
+    rows = {row["name"]: row for row in roles("Owner").json["players"]}
+    assert (rows["Owner"]["balance"],rows["Owner"]["active_seconds"]) == (1,7323)
+    assert (rows["Owner"]["play_ticks"],rows["Owner"]["player_kills"]) == (144000,4)
+    assert "play_ticks" not in rows["Player"]
     assert assign("Owner",owner,"player").status_code == 403
     assert assign("Owner",teammate,"moderator").status_code == 200
     assert roles("Teammate").json["role"] == "moderator"

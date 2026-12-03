@@ -66,7 +66,9 @@ public final class EconomyBridge {
     }
 
     @SubscribeEvent
-    public void advancement(AdvancementEvent.AdvancementEarnEvent event){
+    public void advancement(AdvancementEvent.AdvancementProgressEvent event){
+        if(event.getProgressType()!=AdvancementEvent.AdvancementProgressEvent.ProgressType.GRANT
+            ||!event.getAdvancementProgress().isDone())return;
         if(!(event.getEntity() instanceof ServerPlayer player))return;
         String key=event.getAdvancement().id().toString();
         if(!ADVANCEMENTS.contains(key))return;

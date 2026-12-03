@@ -62,7 +62,8 @@ final class Library {
             Look.Scene scene=new Look.Scene();pages.add(scene,"library");scene.setBorder(Look.pad(28,34));
             JPanel intro=Look.clear(new GridLayout(0,1,0,0));intro.add(Look.label("MINECRAFT JAVA EDITION",12,Look.GOLD,true));
             JLabel title=Look.label("Frontier of God",54,Look.PAPER,false);title.setFont(new Font("Georgia",Font.BOLD,54));intro.add(title);
-            intro.add(Look.label("За перевалом начинается неизведанное.",16,Look.PAPER,false));
+            intro.add(Look.label("Инженерия Create, исследование и магия",16,Look.PAPER,false));
+            intro.add(Look.label("Журнал FTB Quests в игре · Shift + ` по умолчанию",13,Look.MUTED,false));
             JButton play=Look.button("Играть",true);play.setPreferredSize(new Dimension(150,42));play.setIcon(new Icon(){public int getIconWidth(){return 18;}public int getIconHeight(){return 14;}public void paintIcon(Component c,Graphics g,int x,int y){g.setColor(Look.INK);g.fillPolygon(new int[]{x,x,x+10},new int[]{y,y+14,y+7},3);}});
             JPanel caption=Look.clear(new BorderLayout(0,12));caption.add(intro);JPanel row=Look.clear(new FlowLayout(FlowLayout.LEFT,0,0));row.add(play);JButton join=Look.button("Одиночная игра",false);row.add(Box.createHorizontalStrut(8));row.add(join);caption.add(row,BorderLayout.SOUTH);caption.setBorder(Look.pad(8,12));JPanel plate=Wardrobe.glass(new BorderLayout(),195);plate.add(caption);JPanel dock=Look.clear(new BorderLayout());dock.add(plate,BorderLayout.WEST);scene.add(dock,BorderLayout.SOUTH);
             JPanel footer=Look.clear(new BorderLayout(0,8));right.add(footer,BorderLayout.SOUTH);

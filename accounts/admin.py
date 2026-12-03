@@ -14,14 +14,20 @@ def install(app, database, digest):
             );
         ''')
 
-    def identity(db):
+    def identity(db, wardrobe=False):
         auth = request.headers.get("Authorization", "")
         if not auth.startswith("Bearer "):
             abort(401)
+        token = digest(auth[7:])
+        if wardrobe:
+            ticket = db.execute("SELECT session FROM wardrobe_tickets WHERE ticket=? AND expires>?",
+                                (token, time.time())).fetchone()
+            if ticket:
+                token = ticket[0]
         row = db.execute(
             "SELECT p.id, r.role FROM sessions s JOIN password_users p ON p.name=s.name "
             "LEFT JOIN staff_roles r ON r.user_id=p.id WHERE s.token=? AND s.expires>?",
-            (digest(auth[7:]), time.time()),
+            (token, time.time()),
         ).fetchone()
         if row is None:
             abort(401)

@@ -60,7 +60,18 @@ with tempfile.TemporaryDirectory() as folder:
     assert call("coins/grant",admin,**grant).status_code==200
     assert call("coins/grant",admin,**(grant|dict(amount=5))).status_code==409
     promo=call("coins/promo/create",admin,amount=3,hours=1,uses=1).json["code"]
-    assert call("coins/promo/redeem",player,code=promo).status_code==200
+    ticket=call("wardrobe/ticket",player).json["ticket"]
+    admin_ticket=call("wardrobe/ticket",admin).json["ticket"]
+    def scoped(path, token=ticket, **body):
+        return client.post("/desktop/"+path,json=body,headers={"Authorization":"Bearer "+token})
+    assert scoped("coins/history").json["balance"]==11
+    assert scoped("coins/grant",admin_ticket,**grant).status_code==401
+    assert scoped("coins/promo/create",admin_ticket,amount=3,hours=1,uses=1).status_code==401
+    assert scoped("coins/promo/redeem",code=promo).status_code==200
+    assert scoped("coins/history").json["balance"]==14
+    with database() as db:
+        db.execute("UPDATE wardrobe_tickets SET expires=0 WHERE ticket=?",(digest(ticket),))
+    assert scoped("coins/history").status_code==401
     assert call("coins/promo/redeem",player,code=promo).status_code==409
     assert call("coins/promo/redeem",peer,code=promo).status_code==409
     expired=call("coins/promo/create",admin,amount=3,hours=1,uses=2).json["code"]

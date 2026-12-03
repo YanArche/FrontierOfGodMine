@@ -71,7 +71,7 @@ def install(app, database, digest, identity):
         if type(before) is not int or not 1<=before<=2**63-1:
             abort(400)
         with database() as db:
-            account,_=identity(db)
+            account,_=identity(db, wardrobe=True)
             balance=db.execute("SELECT COALESCE(SUM(amount),0) FROM coin_ledger WHERE account=?",(account,)).fetchone()[0]
             rows=db.execute("SELECT id,amount,source,note,created FROM coin_ledger WHERE account=? AND id<? ORDER BY id DESC LIMIT 100",
                             (account,before)).fetchall()
@@ -116,7 +116,7 @@ def install(app, database, digest, identity):
         if not isinstance(code,str) or not re.fullmatch(r"[A-Za-z0-9_-]{24}",code.strip()):
             abort(400)
         with database() as db:
-            account,_=identity(db)
+            account,_=identity(db, wardrobe=True)
             row=db.execute("SELECT id,reward,capacity FROM coin_promos WHERE hash=? AND expires>?",
                            (digest(code.strip()),time.time())).fetchone()
             if not row:

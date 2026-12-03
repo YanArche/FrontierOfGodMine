@@ -22,11 +22,22 @@ final class Closet extends Hub {
     private int page,filter,previewLeft,listLeft,listWidth;
     private JsonObject state;
     private Choice selected;
-    private String message="";
+    private String message="",balance="Монеты: …";
+    private boolean readingBalance;
+
+    void refreshBalance(){
+        if(readingBalance)return;
+        readingBalance=true;
+        Client.api("/desktop/coins/history",new JsonObject()).whenComplete((result,error)->minecraft.execute(()->{
+            readingBalance=false;
+            balance=error==null?"Монеты: "+result.get("balance").getAsLong():"Монеты: недоступно";
+        }));
+    }
 
     Closet(Screen parent){super(parent,"Гардероб WoidWatch");}
 
     @Override protected void init(){
+        refreshBalance();
         if(state==null&&!busy)send(new JsonObject());
         else drawButtons();
     }
@@ -62,6 +73,8 @@ final class Closet extends Hub {
         listLeft=previewLeft+previewWidth+10;
         listWidth=panelWidth-previewWidth-10;
         int half=(listWidth-4)/2;
+        int promoWidth=Math.min(84,half);
+        control("Промокод",listLeft+listWidth-promoWidth,70,promoWidth,false,()->minecraft.setScreen(new Wallet(this)));
         control("Инвентарь",listLeft,26,half,!shop,()->switchMode(false));
         control("Магазин",listLeft+half+4,26,listWidth-half-4,shop,()->switchMode(true));
         int filterWidth=(listWidth-8)/FILTERS.size();
@@ -75,15 +88,15 @@ final class Closet extends Hub {
             var choices=Choice.rows(state,shop).stream().filter(row->filter==0||slot(row).equals(SLOTS.get(filter))).toList();
             int columns=listWidth>=224?3:2;
             int tileWidth=(listWidth-(columns-1)*4)/columns;
-            int perPage=columns*Math.max(1,(height-118)/44);
+            int perPage=columns*Math.max(1,(height-138)/44);
             int pages=Math.max(1,(choices.size()+perPage-1)/perPage);
             page=Math.min(page,pages-1);
             for(int i=0;i<perPage&&page*perPage+i<choices.size();i++){
                 var choice=choices.get(page*perPage+i);
-                int x=listLeft+(i%columns)*(tileWidth+4),y=70+44*(i/columns);
-                var tile=control(choice.label(),x,y,tileWidth,choice.equals(selected),()->{
+                int x=listLeft+(i%columns)*(tileWidth+4),y=92+44*(i/columns);
+                var tile=addRenderableWidget(Hub.button(choice.label(),x,y,tileWidth,choice.equals(selected),false,()->{
                     selected=choice;drawButtons();
-                });
+                }));
                 tile.setHeight(40);
                 tile.setTooltip(Tooltip.create(Component.literal(choice.label())));
                 tiles.add(new Tile(choice,x,y,tileWidth));
@@ -161,8 +174,9 @@ final class Closet extends Hub {
                 g.renderItem(new net.minecraft.world.item.ItemStack(item),x+(w-16)/2,y+5);
             }
             String label=tile.choice().label().split(" · ",2)[0];
-            g.drawCenteredString(font,font.plainSubstrByWidth(label,w-6),x+w/2,y+27,0xffe5f2ef);
+            g.drawCenteredString(font,font.plainSubstrByWidth(label,w-8),x+w/2,y+26,0xffe5f2ef);
         }
+        g.drawString(font,font.plainSubstrByWidth(balance,listWidth/2),listLeft+2,75,0xffe9c98e);
         int split=listLeft-8;
         g.fillGradient(previewLeft,26,split,height-49,0xff183841,0xff0c1d25);
         int cx=(previewLeft+split)/2;
@@ -176,6 +190,6 @@ final class Closet extends Hub {
         }finally{
             g.disableScissor();
         }
-        if(!message.isBlank())g.drawCenteredString(font,message,(listLeft+listLeft+listWidth)/2,height-17,0xffb4d1c9);
+        if(!message.isBlank())g.drawCenteredString(font,font.plainSubstrByWidth(message,listWidth),(listLeft+listLeft+listWidth)/2,height-17,0xffb4d1c9);
     }
 }

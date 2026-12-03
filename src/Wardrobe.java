@@ -18,6 +18,7 @@ final class Wardrobe extends JDialog {
     final Map<String,String> fitting=new HashMap<>();
     final JPanel rows=Look.clear(new GridLayout(0,1,0,6)),tabs=Look.clear(new GridLayout(2,3,5,4));
     final JLabel note=Look.label("Загрузка гардероба…",13,Look.PAPER,false);
+    final JLabel balance=Look.label("Монеты: …",14,Look.GOLD,true);
     final Avatar avatar=new Avatar();
     final Runnable refresh;
     JsonObject state;
@@ -34,9 +35,18 @@ final class Wardrobe extends JDialog {
         header.add(Look.label("Гардероб",27,Look.PAPER,true),BorderLayout.WEST);
         var mode=Look.clear(new FlowLayout(FlowLayout.RIGHT,6,0));header.add(mode,BorderLayout.EAST);
         var inventory=Look.button("Примерочная",false);inventory.setForeground(Look.MINT);var shop=Look.button("Магазин",false);
-        mode.add(inventory);mode.add(shop);
+        var promo=Look.button("Промокод",false);
+        promo.addActionListener(e->{
+            String value=JOptionPane.showInputDialog(this,"Введите промокод","Активация промокода",JOptionPane.PLAIN_MESSAGE);
+            if(value==null)return;
+            if(!value.strip().matches("[A-Za-z0-9_-]{24}")){
+                note.setText("Проверьте код. В нём должно быть 24 символа.");return;
+            }
+            coins(promo,value.strip());
+        });
+        mode.add(balance);mode.add(promo);mode.add(inventory);mode.add(shop);
         inventory.addActionListener(e->{store=false;category="skin";inventory.setForeground(Look.MINT);shop.setForeground(Look.PAPER);draw();});
-        shop.addActionListener(e->{store=true;category="hat";inventory.setForeground(Look.PAPER);shop.setForeground(Look.MINT);draw();});
+        shop.addActionListener(e->{store=true;category="hat";inventory.setForeground(Look.PAPER);shop.setForeground(Look.MINT);draw();coins(promo,null);});
 
         var body=Look.clear(new GridLayout(1,2,16,0));body.setBorder(Look.pad(14,0));scene.add(body);
         var stage=glass(new BorderLayout(4,8),195);stage.add(Look.label("ВИД ПЕРСОНАЖА",12,Look.MINT,true),BorderLayout.NORTH);
@@ -93,7 +103,7 @@ final class Wardrobe extends JDialog {
         reset.addActionListener(e->{if(state!=null&&!busy){restore();draw();note.setText("Восстановлен сохранённый образ.");}});
         save.addActionListener(e->save());
         setSize(1000,690);setMinimumSize(new Dimension(850,600));setLocationRelativeTo(owner);
-        send(new JsonObject(),true);setVisible(true);
+        send(new JsonObject(),true);coins(promo,null);setVisible(true);
     }
 
     static JPanel glass(LayoutManager layout,int alpha){
@@ -141,6 +151,35 @@ final class Wardrobe extends JDialog {
                 g.fillOval(thumbRect.x+3,thumbRect.y+4,thumbRect.width-6,thumbRect.height-8);g.dispose();}
         });
         input.addChangeListener(e->{reading.setText(Integer.toString(input.getValue()));change.accept(input.getValue());});row.add(input);row.add(reading,BorderLayout.EAST);return row;
+    }
+
+    private void coins(JButton promo,String code){
+        if(!promo.isEnabled())return;
+        promo.setEnabled(false);
+        new SwingWorker<Long,Void>(){
+            protected Long doInBackground()throws Exception{
+                boolean test=AccountPanel.test();
+                String token=AccountPanel.token(test);
+                if(token==null)throw new IOException("Войдите в WoidWatch.");
+                if(code!=null){
+                    var data=new JsonObject();data.addProperty("code",code);
+                    if(AccountPanel.api(test,"/desktop/coins/promo/redeem",data,token)==null)throw new IOException("Войдите в WoidWatch.");
+                }
+                var history=AccountPanel.api(test,"/desktop/coins/history",new JsonObject(),token);
+                if(history==null)throw new IOException("Войдите в WoidWatch.");
+                return history.get("balance").getAsLong();
+            }
+            protected void done(){
+                promo.setEnabled(true);
+                try{
+                    balance.setText("Монеты: "+get());
+                    if(code!=null)note.setText("Промокод активирован. Монеты зачислены.");
+                }catch(Exception error){
+                    if(code==null)balance.setText("Монеты: недоступно");
+                    else note.setText("Не удалось активировать промокод. Проверьте код и срок действия.");
+                }
+            }
+        }.execute();
     }
 
     void send(JsonObject body,boolean replaceDraft){

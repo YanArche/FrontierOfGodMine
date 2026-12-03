@@ -137,6 +137,26 @@ final class DirectGame {
             : key+" = "+value+System.lineSeparator()+toml;
     }
 
+    static void installWardrobe(Path game)throws Exception{
+        String key="mods/woidwatch-wardrobe.jar";
+        Path installed=game.resolve(key),index=game.resolve(".frontier/index.json");
+        if(Files.isRegularFile(index)){
+            var published=Pack.read(index).getAsJsonObject("files").getAsJsonObject(key);
+            if(published!=null){
+                if(!Files.isRegularFile(installed)||!Pack.digest(installed).equals(published.get("sha256").getAsString()))
+                    throw new IOException("Файл гардероба не прошёл проверку. Обновите сборку.");
+                return;
+            }
+        }
+        try(var resource=DirectGame.class.getResourceAsStream("/woidwatch-wardrobe.jar")){
+            if(resource==null)throw new IOException("Отсутствует мод гардероба.");
+            Files.createDirectories(installed.getParent());
+            Path temp=Files.createTempFile(installed.getParent(),"ww-",".tmp");
+            try{Files.copy(resource,temp,StandardCopyOption.REPLACE_EXISTING);Pack.move(temp,installed);}
+            finally{Files.deleteIfExists(temp);}
+        }
+    }
+
     static void run(Path game,MinecraftAccount.Identity identity,boolean local,Consumer<String> log,boolean verifyOnly,String address)throws Exception{
         log.accept("Проверка файлов Minecraft и NeoForge…");
         var installation=prepare(local,log);
@@ -206,12 +226,7 @@ final class DirectGame {
             }
             var builder=new ProcessBuilder(cmd).directory(game.toFile()).redirectErrorStream(true);
             if(!verifyOnly){
-                try(var resource=DirectGame.class.getResourceAsStream("/woidwatch-wardrobe.jar")){
-                    if(resource==null)throw new IOException("Отсутствует мод гардероба.");
-                    Path mods=game.resolve("mods");Files.createDirectories(mods);
-                    Path tmp=Files.createTempFile(mods,"ww-",".tmp");
-                    try{Files.copy(resource,tmp,StandardCopyOption.REPLACE_EXISTING);Pack.move(tmp,mods.resolve("woidwatch-wardrobe.jar"));}finally{Files.deleteIfExists(tmp);}
-                }
+                installWardrobe(game);
                 if(gameTicket!=null){builder.environment().put("WW_GAME_TICKET",gameTicket);builder.environment().put("WW_GAME_PROFILE",gameProfile);}
                 try{var ticket=AccountPanel.api(test,"/desktop/wardrobe/ticket",new JsonObject(),AccountPanel.token(test));
                     if(ticket!=null){builder.environment().put("WW_COSMETICS",ticket.get("ticket").getAsString());builder.environment().put("WW_COSMETICS_MODE",test?"test":"production");}

@@ -16,6 +16,8 @@ app_only='--app-only' in sys.argv[2:]
 server_bundle='--server-bundle' in sys.argv[2:]
 if server_bundle and not app_only:raise SystemExit('--server-bundle requires --app-only')
 artifact=next((arg.split('=',1)[1] for arg in sys.argv[2:] if arg.startswith('--launcher-artifact=')),None)
+include_manifest="--launcher-manifest" in sys.argv[2:]
+if include_manifest and (not app_only or server_bundle):raise SystemExit("--launcher-manifest requires a launcher-only release")
 if app_only and not launcher:raise SystemExit('--app-only requires a launcher tag')
 if launcher:
     details={'tag_name':tag,'name':'WoidWatch Launcher '+tag.removeprefix('launcher-v'),'draft':True,'target_commitish':'main','body':'Библиотека, импорт существующего Фронтира и подписанные обновления приложения. Полностью распакуйте архив Windows или macOS. Для перехода с 1.0.0 также доступен маленький архив Migration с инструкцией.'}
@@ -34,7 +36,8 @@ if server_bundle:
 woidwatch.jar — подписанное автообновление лаунчера 1.10.0. Существующая установка получит его через стабильный канал. Проверки на рабочем сервере, после перезагрузки и из двух разных сетей выполняются на ПК развёртывания."""
 if not release:release=api('/releases',details or {'tag_name':tag,'target_commitish':'main','name':'Frontier of God · '+tag,'draft':True,'body':'Распакуйте один архив для вашей платформы. Windows — WoidWatch.exe, macOS — WoidWatch Launcher.app, выделенный сервер Windows — Prepare-server.cmd для подготовки и Start-server.cmd для запуска.'})
 def upload(name):
-    f=Path(artifact) if name=='woidwatch.jar' and artifact else Path('dist')/name
+    f=(Path(artifact) if name=='woidwatch.jar' and artifact else
+       Path('launcher/stable.json') if name=='stable.json' else Path('dist')/name)
     with f.open('rb') as source:
         sha='sha256:'+hashlib.file_digest(source,'sha256').hexdigest()
     existing=next((a for a in release['assets'] if a['name']==name),None)
@@ -52,6 +55,7 @@ if '--wardrobe' in sys.argv:
     assets.append('WoidWatch-Accounts.zip')
     details['body']+=' Гардероб, свои скины, два комплекта, титулы и броши. Для обновления службы аккаунтов распакуйте WoidWatch-Accounts.zip в папку accounts и перезапустите службу.'
 if server_bundle:assets.extend(['Frontier-Server.zip','Frontier-Server.zip.sha256','SERVER-DEPLOY.md'])
+if include_manifest:assets.append('stable.json')
 if '--icons' in sys.argv:assets.append('WoidWatch-Icons.zip')
 if '--accounts' in sys.argv:assets.extend(['WoidWatch-Accounts.zip','Frontier-Server.zip'])
 with concurrent.futures.ThreadPoolExecutor(3) as pool:list(pool.map(upload,assets))

@@ -41,6 +41,10 @@ final class CommunityTools {
         root.add(tabs);root.add(notice,BorderLayout.SOUTH);
         dialog.setContentPane(root);dialog.setSize(770,610);dialog.setLocationRelativeTo(owner);
         if(wallet){
+            var selected=(JPanel)tabs.getSelectedComponent();
+            var load=(Runnable)selected.getClientProperty("initialLoad");
+            selected.putClientProperty("initialLoad",null);
+            load.run();
             new SwingWorker<JsonObject,Void>(){
                 protected JsonObject doInBackground()throws Exception{
                     return call("/desktop/admin/players",new JsonObject());

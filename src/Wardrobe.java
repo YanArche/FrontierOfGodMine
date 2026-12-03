@@ -168,8 +168,10 @@ final class Wardrobe extends JDialog {
                     if(AccountPanel.api(test,"/desktop/coins/promo/redeem",data,token)==null)throw new IOException("Войдите в WoidWatch.");
                 }
                 var history=AccountPanel.api(test,"/desktop/coins/history",new JsonObject(),token);
-                if(history==null)throw new IOException("Войдите в WoidWatch.");
-                return history.get("balance").getAsLong();
+                if(history==null||!history.has("balance")||!history.get("balance").isJsonPrimitive()
+                    ||!history.getAsJsonPrimitive("balance").isNumber())
+                    throw new IOException("Сервис не подтвердил баланс.");
+                return history.get("balance").getAsBigDecimal().longValueExact();
             }
             protected void done(){
                 promo.setEnabled(true);
@@ -177,7 +179,7 @@ final class Wardrobe extends JDialog {
                     balance.setText("Монеты: "+get());
                     if(code!=null)note.setText("Промокод активирован. Монеты зачислены.");
                 }catch(Exception error){
-                    if(code==null)balance.setText("Монеты: недоступно");
+                    if(code==null)balance.setText("Баланс недоступен");
                     else note.setText("Не удалось активировать промокод. Проверьте код и срок действия.");
                 }
             }

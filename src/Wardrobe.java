@@ -18,6 +18,8 @@ final class Wardrobe extends JDialog {
     final Map<String,String> fitting=new HashMap<>();
     final JPanel rows=Look.clear(new GridLayout(0,1,0,6)),tabs=Look.clear(new GridLayout(2,3,5,4));
     final JLabel note=Look.label("Загрузка гардероба…",13,Look.PAPER,false);
+    final JButton promo=Look.button("Промокод",false);
+    final JLabel balance=Look.label("Монеты: загрузка…",14,Look.GOLD,true);
     final Avatar avatar=new Avatar();
     final Runnable refresh;
     JsonObject state;
@@ -34,9 +36,19 @@ final class Wardrobe extends JDialog {
         header.add(Look.label("Гардероб",27,Look.PAPER,true),BorderLayout.WEST);
         var mode=Look.clear(new FlowLayout(FlowLayout.RIGHT,6,0));header.add(mode,BorderLayout.EAST);
         var inventory=Look.button("Примерочная",false);inventory.setForeground(Look.MINT);var shop=Look.button("Магазин",false);
-        mode.add(inventory);mode.add(shop);
+        promo.addActionListener(e->{
+            String value=JOptionPane.showInputDialog(this,"Введите промокод","Активация промокода",JOptionPane.PLAIN_MESSAGE);
+            if(value==null)return;
+            if(!value.strip().matches("[A-Za-z0-9_-]{24}")){
+                note.setText("Проверьте код. В нём должно быть 24 символа.");return;
+            }
+            coins(promo,value.strip());
+        });
+        balance.setOpaque(true);balance.setBackground(new Color(53,42,22));
+        balance.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Look.GOLD),Look.pad(10,12)));
+        mode.add(balance);mode.add(promo);mode.add(inventory);mode.add(shop);
         inventory.addActionListener(e->{store=false;category="skin";inventory.setForeground(Look.MINT);shop.setForeground(Look.PAPER);draw();});
-        shop.addActionListener(e->{store=true;category="hat";inventory.setForeground(Look.PAPER);shop.setForeground(Look.MINT);draw();});
+        shop.addActionListener(e->{store=true;category="hat";inventory.setForeground(Look.PAPER);shop.setForeground(Look.MINT);draw();coins(promo,null);});
 
         var body=Look.clear(new GridLayout(1,2,16,0));body.setBorder(Look.pad(14,0));scene.add(body);
         var stage=glass(new BorderLayout(4,8),195);stage.add(Look.label("ВИД ПЕРСОНАЖА",12,Look.MINT,true),BorderLayout.NORTH);
@@ -93,7 +105,7 @@ final class Wardrobe extends JDialog {
         reset.addActionListener(e->{if(state!=null&&!busy){restore();draw();note.setText("Восстановлен сохранённый образ.");}});
         save.addActionListener(e->save());
         setSize(1000,690);setMinimumSize(new Dimension(850,600));setLocationRelativeTo(owner);
-        send(new JsonObject(),true);setVisible(true);
+        send(new JsonObject(),true);coins(promo,null);setVisible(true);
     }
 
     static JPanel glass(LayoutManager layout,int alpha){
@@ -143,6 +155,38 @@ final class Wardrobe extends JDialog {
         input.addChangeListener(e->{reading.setText(Integer.toString(input.getValue()));change.accept(input.getValue());});row.add(input);row.add(reading,BorderLayout.EAST);return row;
     }
 
+    private void coins(JButton promo,String code){
+        if(!promo.isEnabled())return;
+        promo.setEnabled(false);
+        if(code==null)balance.setText("Монеты: загрузка…");
+        new SwingWorker<Long,Void>(){
+            protected Long doInBackground()throws Exception{
+                boolean test=AccountPanel.test();
+                String token=AccountPanel.token(test);
+                if(token==null)throw new IOException("Войдите в WoidWatch.");
+                if(code!=null){
+                    var data=new JsonObject();data.addProperty("code",code);
+                    if(AccountPanel.api(test,"/desktop/coins/promo/redeem",data,token)==null)throw new IOException("Войдите в WoidWatch.");
+                }
+                var history=AccountPanel.api(test,"/desktop/coins/history",new JsonObject(),token);
+                if(history==null||!history.has("balance")||!history.get("balance").isJsonPrimitive()
+                    ||!history.getAsJsonPrimitive("balance").isNumber())
+                    throw new IOException("Сервис не подтвердил баланс.");
+                return history.get("balance").getAsBigDecimal().longValueExact();
+            }
+            protected void done(){
+                promo.setEnabled(true);
+                try{
+                    balance.setText("Монеты: "+get());
+                    if(code!=null)note.setText("Промокод активирован. Монеты зачислены.");
+                }catch(Exception error){
+                    if(code==null)balance.setText("Баланс недоступен");
+                    else note.setText("Не удалось активировать промокод. Проверьте код и срок действия.");
+                }
+            }
+        }.execute();
+    }
+
     void send(JsonObject body,boolean replaceDraft){
         if(busy)return;busy=true;note.setText("Синхронизация с аккаунтом…");
         new SwingWorker<JsonObject,Void>(){
@@ -155,6 +199,7 @@ final class Wardrobe extends JDialog {
             }
             protected void done(){busy=false;try{
                 state=get();if(replaceDraft)restore();draw();
+                if(body.has("op")&&body.get("op").getAsString().equals("buy"))coins(promo,null);
                 note.setText(body.size()==0?"Выберите вещь, чтобы примерить её.":replaceDraft?"Образ синхронизирован.":"Предмет добавлен в инвентарь.");
                 if(replaceDraft&&body.size()>0)refresh.run();
             }catch(Exception ex){note.setText(ex.getCause()==null?ex.getMessage():ex.getCause().getMessage());draw();}}
@@ -182,6 +227,7 @@ final class Wardrobe extends JDialog {
             var tab=Look.button(label,category.equals(id));tab.setFont(Look.font(11,true));tab.setBorder(Look.pad(6,7));tabs.add(tab);
             tab.addActionListener(e->{category=id;draw();});
         });
+        rows.setLayout(new GridLayout(0,java.util.Set.of("skin","sets").contains(category)?1:2,8,8));
         if(state!=null){
             preview();
             switch(category){
@@ -201,17 +247,25 @@ final class Wardrobe extends JDialog {
     }
 
     void tile(String id,boolean sample){
-        var row=glass(new BorderLayout(8,0),160);rows.add(row);
-        var item=Look.toggle(name(id),selected(category).equals(id));item.setOpaque(false);item.setForeground(Look.PAPER);item.setFont(Look.font(13,true));row.add(item);
+        var row=glass(new BorderLayout(0,6),180);rows.add(row);
+        var item=Look.toggle(name(id),selected(category).equals(id));item.setOpaque(false);item.setForeground(Look.PAPER);item.setFont(Look.font(13,true));row.add(item,BorderLayout.CENTER);
         item.addActionListener(e->select(item.isSelected()?id:""));
         var icon=artwork.get(id);
         if(icon!=null){
             int scale=Math.max(icon.getWidth(),icon.getHeight());
-            row.add(new JLabel(new ImageIcon(icon.getScaledInstance(Math.max(1,40*icon.getWidth()/scale),Math.max(1,40*icon.getHeight()/scale),Image.SCALE_FAST))),BorderLayout.WEST);
+            row.add(new JLabel(new ImageIcon(icon.getScaledInstance(Math.max(1,60*icon.getWidth()/scale),Math.max(1,60*icon.getHeight()/scale),Image.SCALE_FAST))),BorderLayout.NORTH);
         }
         if(store&&!sample&&!owned(id)){
-            var get=Look.button("Получить",false);row.add(get,BorderLayout.EAST);get.addActionListener(e->send(request("claim",id),false));
-        }else row.add(Look.label(sample?"Образец":owned(id)?"В наличии":"В магазине",11,Look.MUTED,false),BorderLayout.EAST);
+            var prices=state.getAsJsonObject("prices");
+            int price=prices!=null&&prices.has(id)?prices.get(id).getAsInt():0;
+            var get=Look.button(price==0?"Получить":"Купить · "+price+" мон.",false);
+            row.add(get,BorderLayout.SOUTH);
+            get.addActionListener(e->{
+                var body=request(price==0?"claim":"buy",id);
+                if(price>0)body.addProperty("price",price);
+                send(body,false);
+            });
+        }else row.add(Look.label(sample?"Образец":owned(id)?"В наличии":"В магазине",11,Look.MUTED,false),BorderLayout.SOUTH);
     }
     void select(String id){if(busy)return;fitting.put(category,id);draw();
         if(!id.isEmpty()&&!owned(id))note.setText("Примерка · "+name(id)+" пока недоступен для сохранения.");

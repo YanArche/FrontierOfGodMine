@@ -56,6 +56,35 @@ final class Pack {
              key.startsWith("datapacks/")||key.startsWith("defaultconfigs/")||key.startsWith("shaderpacks/")||
              key.equals("options.txt")||key.matches("essential/[^/]+")||key.equals("CustomSkinLoader/CustomSkinLoader.json"));
     }
+    static boolean personalProfileFile(String key){
+        return key.equals("options.txt")||key.equals("config/DistantHorizons.toml")
+            ||key.equals("config/simplerkeybinds.json")||key.equals("config/fzzy_config/keybinds.toml");
+    }
+    boolean preserveProfile(String key,Path target,JsonObject previous)throws Exception{
+        if(!Files.exists(target,LinkOption.NOFOLLOW_LINKS))return false;
+        if(personalProfileFile(key))return true;
+        if(server||!key.startsWith("config/")||!Files.isRegularFile(target))return false;
+        var entry=previous.get(key);
+        if(entry==null||!entry.isJsonObject())return true;
+        var sha=entry.getAsJsonObject().get("sha256");
+        return sha==null||!sha.isJsonPrimitive()||!digest(target).equals(sha.getAsString());
+    }
+    static void seedClientProfile(String key,Path staged)throws IOException{
+        if(key.equals("options.txt")){
+            String source=Files.readString(staged);
+            String mapping="key_key.simplerkeybinds.open:";
+            String result=source.replaceAll("(?m)^"+java.util.regex.Pattern.quote(mapping)+"[^\\r\\n]*",mapping+"key.keyboard.j");
+            if(result.lines().noneMatch(line->line.startsWith(mapping)))
+                result+=(result.isEmpty()||result.endsWith("\n")?"":"\n")+mapping+"key.keyboard.j\n";
+            if(result.lines().noneMatch(line->line.startsWith("key_key.push_to_talk:")))
+                result+=(result.endsWith("\n")?"":"\n")+"key_key.push_to_talk:key.keyboard.left.alt\n";
+            if(!result.equals(source))Files.writeString(staged,result);
+        }else if(key.equals("config/DistantHorizons.toml")){
+            String source=Files.readString(staged);
+            String result=source.replaceAll("(?m)^(\\h*enableRendering\\h*=\\h*)true(?=\\h*(?:#|\\r?$))","$1false");
+            if(!result.equals(source))Files.writeString(staged,result);
+        }
+    }
     Path safe(String key) throws IOException {
         if(!managed(key))throw new IOException("Недопустимый файл: "+key);
         Path p=game.resolve(key).normalize();
@@ -130,7 +159,7 @@ final class Pack {
                 String key=pair.getKey();var item=pair.getValue().getAsJsonObject();
                 if(server&&!item.get("server").getAsBoolean())continue;
                 Path target=safe(key);
-                if(Files.exists(target)&&(key.equals("options.txt")||key.equals("config/simplerkeybinds.json")||key.equals("config/fzzy_config/keybinds.toml")))continue;
+                if(preserveProfile(key,target,old))continue;
                 String hash=item.get("sha256").getAsString();
                 if(Files.isRegularFile(target)&&digest(target).equals(hash))continue;
                 log.accept("Обновление: "+key);
@@ -146,22 +175,13 @@ final class Pack {
                     try(var in=extras.getInputStream(extras.getEntry(key))){Files.copy(in,staged);}
                 }
                 if(!digest(staged).equals(hash))throw new IOException("Хеш не совпал: "+key);
+                if(!server&&!Files.exists(target))seedClientProfile(key,staged);
                 changes.addProperty(key,Files.exists(target));
             }
         }finally{if(extras!=null)extras.close();}
         for(String key:old.keySet()){
             boolean removed=!files.has(key)||(server&&!files.getAsJsonObject(key).get("server").getAsBoolean());
             if(removed&&key.startsWith("mods/")&&Files.exists(safe(key)))changes.addProperty(key,true);
-        }
-        Path options=safe("options.txt");
-        if(!server&&Files.isRegularFile(options)){
-            String existing=Files.readString(options);
-            String key="key_key.push_to_talk:";
-            if(existing.lines().noneMatch(line->line.startsWith(key))){
-                Files.createDirectories(tx.resolve("new"));
-                Files.writeString(tx.resolve("new/options.txt"),existing+(existing.endsWith("\n")?"":"\n")+key+"key.keyboard.left.alt\n");
-                changes.addProperty("options.txt",true);
-            }
         }
         write(tx.resolve("journal.json"),JSON.toJson(changes));
         try{

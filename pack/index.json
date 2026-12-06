@@ -3359,6 +3359,16 @@
     "resourcepacks/Frontier Russian/pack.mcmeta": {
       "sha256": "86f196fbf3a31ceb580ab8d71cb6bb511810e484cb803b24d4bd385f2b52a29d",
       "server": false
+    },
+    "mods/ZombifiedPlayer-2.0.1-NeoForge-mc1.21.1.jar": {
+      "sha256": "915d4787533fdc53a47abc414c82bc30186684e2efc722ca22551aff441edacd",
+      "server": true,
+      "url": "https://mediafilez.forgecdn.net/files/9801/258/ZombifiedPlayer-2.0.1-NeoForge-mc1.21.1.jar"
+    },
+    "config/zombifiedplayer-server.toml": {
+      "sha256": "07ff85855451b2cb5a2bb1634b5fba373981cb8999468f398cbb9228f072873c",
+      "server": true,
+      "repo": "pack/config/zombifiedplayer-server.toml"
     }
   }
 }

@@ -1,0 +1,54 @@
+#If true, a zombified player will spawn after the player gets killed by an Undead | default: true
+spawnZombifiedPlayerAfterDeath = true
+#If true, the Main and the OffHand of the dead player will be transferred to the zombified player | default: true
+transferMainAndOffHandToZombifiedPlayer = false
+#If true, the armor of the dead player will be transferred to the zombified player | default: true
+transferArmorToZombifiedPlayer = false
+#If true, the inventory of the dead player will be transferred to the zombified player | default: true
+transferInventoryToZombifiedPlayer = false
+#If true, all equipped curios/trinket items of the dead player will be transferred to the zombified player | default: true
+transferCuriosOrTrinketItemsToZombifiedPlayer = false
+#If true, the items are transferred to the zombified player even if the game rule keepInventory is on. If false, the player keeps the items with keepInventory and the zombified player spawns without them | default: false
+ignoreKeepInventory = false
+#If true, a zombified player will spawn no matter how the player died | default: false
+spawnOnAnyDeath = false
+#If true, zombified players also spawn naturally in the dark wherever zombies spawn. They get a skin from randomSkinPlayerNames, drop their equipment only by chance like zombies and despawn like zombies. Only applied when the world is loaded | default: false
+naturalSpawning = false
+#Player names for zombified players that do not come from a player death (/summon, spawn egg, spawner). One name is picked at random, its skin is used. Empty: Steve | default: ["jeb_", "Dinnerbone", "XxRexRaptorxX", "McModsPete"]
+randomSkinPlayerNames = []
+#If true, no gravestone (Gravestone mod) will spawn when a Zombified Player is created | default: false
+gravestoneCompatibility = false
+#If true, no corpse (Corpse mod) will spawn when a Zombified Player is created | default: false
+corpseCompatibility = false
+#If true, the name tag will be displayed above the Zombified Player | default: true
+displayNameTagForZombifiedPlayer = true
+#Spawn weight of naturally spawning zombified players, compared to zombies (95) and zombie villagers (5) in most biomes. Only applied when the world is loaded | default: 5
+# Default: 5
+# Range: 1 ~ 100
+naturalSpawnWeight = 5
+#If true, naturally spawned zombified players display the name tag "Zombified <name>" (needs displayNameTagForZombifiedPlayer) | default: false
+displayNameTagForNaturalZombifiedPlayers = false
+#If true, a message will be printed out in chat that a zombified player has spawned | default: true
+printSpawnMessageInChat = true
+#If true, the spawn location of the zombified player will be printed out in chat | default: false
+printSpawnLocationInChat = false
+#If true, zombified players can break through wooden doors on every difficulty. If false, only on hard difficulty like zombies (both need the game rule mobGriefing) | default: false
+zombifiedPlayersCanAlwaysBreakDoors = false
+#If true, zombified players are stronger, faster and have more health | default: false
+makeTheZombifiedPlayersStronger = false
+#If true, zombified players are immune to fire and lava | default: false
+makeTheZombifiedPlayersImmuneToFire = false
+#If true, the mod will stop trying to fetch the player skin after several unsuccessful tries | default: true
+limitSkinFetchTries = true
+#If true, spawn zombified player after death by infection (Contagion mod needed!) | default: true
+spawnWhenKilledByInfection = true
+#If true, spawn zombified player when the player dies while infected, no matter how (e.g. fall damage), not only from the infection itself (Contagion mod needed!) | default: false
+spawnWhenDiedWhileInfected = false
+#If true, the custom eye height defined by customEyeHeight will be used for the Zombified Player | default: false
+useCustomEyeHeight = false
+#The custom eye height of the Zombified Player (only used if useCustomEyeHeight is true) | default: 1.74
+# Default: 1.74
+# Range: 0.0 ~ 10.0
+customEyeHeight = 1.74
+#If true, spawn zombified player when killed by Infectious Zombies (Infectious mod needed!) | default: false
+infectiousModCompatibility = false

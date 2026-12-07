@@ -44,9 +44,15 @@ final class WoidWatchSetup {
     static boolean selectReadyProfile(LauncherActivity activity){
         if(!new File(Tools.DIR_HOME_VERSION,VERSION+"/"+VERSION+".json").isFile()
             ||!new File(Tools.DIR_GAME_HOME,"WoidWatch/frontier-of-god/frontier-mobile.json").isFile())return false;
+        try{
+            if(!embeddedRevision(activity).equals(MobilePackUpdate.revision(MobilePackUpdate.json(
+                new File(Tools.DIR_GAME_HOME,"WoidWatch/frontier-of-god/frontier-mobile.json").toPath()))))return false;
+        }catch(IOException|RuntimeException invalid){return false;}
         selectProfile(activity);
         return true;
     }
+
+    static void prepareOnly(LauncherActivity activity){open(activity);}
 
     private static void open(LauncherActivity activity) {
         Dialog dialog = new Dialog(activity);
@@ -136,12 +142,24 @@ final class WoidWatchSetup {
         }
     }
 
+    private static String embeddedRevision(LauncherActivity activity)throws IOException {
+        try(java.io.BufferedReader in=new java.io.BufferedReader(new java.io.InputStreamReader(
+            activity.getAssets().open("woidwatch/pack-revision.txt"),java.nio.charset.StandardCharsets.US_ASCII))){
+            String revision=in.readLine();
+            if(revision==null||!revision.matches("[a-f0-9]{40}")||in.readLine()!=null)
+                throw new IOException("Invalid bundled pack revision");
+            return revision;
+        }
+    }
+
     private static File installPack(LauncherActivity activity)throws IOException {
         java.nio.file.Path parent = new File(Tools.DIR_GAME_HOME,"WoidWatch").getCanonicalFile().toPath();
         Files.createDirectories(parent);
         java.nio.file.Path game = parent.resolve("frontier-of-god");
-        if(Files.isRegularFile(game.resolve("frontier-mobile.json")))return game.toFile();
-        if(Files.exists(game))throw new IOException("Папка профиля уже существует без манифеста.");
+        boolean installed=Files.isRegularFile(game.resolve(MobilePackUpdate.MANIFEST));
+        if(installed&&embeddedRevision(activity).equals(MobilePackUpdate.revision(
+            MobilePackUpdate.json(game.resolve(MobilePackUpdate.MANIFEST)))))return game.toFile();
+        if(Files.exists(game)&&!installed)throw new IOException("Папка профиля уже существует без манифеста.");
         java.nio.file.Path staging = Files.createTempDirectory(parent,"frontier-");
         long bytes=0;
         int count=0;
@@ -167,7 +185,8 @@ final class WoidWatchSetup {
             }
             if(!Files.isRegularFile(staging.resolve("frontier-mobile.json"))||!Files.isDirectory(staging.resolve("mods")))
                 throw new IOException("Неполный пакет Frontier.");
-            Files.move(staging,game);
+            if(installed)MobilePackUpdate.update(game,staging);
+            else Files.move(staging,game);
             return game.toFile();
         } finally {
             if(Files.exists(staging))try(java.util.stream.Stream<java.nio.file.Path> entries=Files.walk(staging)){

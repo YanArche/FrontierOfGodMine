@@ -1,5 +1,6 @@
 """Prepare the pinned Amethyst source checkout for WoidWatch Android."""
 import argparse
+import json
 import shutil
 import subprocess
 import zipfile
@@ -36,8 +37,11 @@ def prepare(target, pack):
     shutil.copyfile(HERE.parent/"launcher/woidwatch-wardrobe.jar",assets/"woidwatch-wardrobe.jar")
     if pack is not None:
         with zipfile.ZipFile(pack) as archive:
-            if "frontier-mobile.json" not in archive.namelist():
-                raise ValueError("Expected the package produced by build_pack.py")
+            manifest=json.loads(archive.read("frontier-mobile.json"))
+            pack_rev=manifest.get("sourceRevision","")
+            if manifest.get("format") != 2 or len(pack_rev)!=40 or any(c not in "0123456789abcdef" for c in pack_rev):
+                raise ValueError("Expected the validated current mobile pack with an exact sourceRevision")
+            (assets/"pack-revision.txt").write_text(pack_rev+"\n",encoding="ascii")
         shutil.copyfile(pack,assets/"Frontier-Android.zip")
     layout=source/"res/layout/activity_pojav_launcher.xml"
     edit(layout,'@+id/woidwatch_library',
@@ -58,6 +62,49 @@ def prepare(target, pack):
     edit(layout,'app:layout_constraintTop_toBottomOf="@id/woidwatch_library"',
         'app:layout_constraintTop_toBottomOf="@+id/account_spinner" />',
         'app:layout_constraintTop_toBottomOf="@id/woidwatch_library" />')
+    # The original launcher is engine infrastructure, not a second front end.
+    brand=HERE/"branding"
+    shutil.copyfile(brand/"MainMenuFragment.java",package/"fragments/MainMenuFragment.java")
+    for mode in ("layout","layout-land"):
+        shutil.copyfile(brand/"fragment_launcher.xml",source/f"res/{mode}/fragment_launcher.xml")
+    shutil.copyfile(brand/"woidwatch.xml",source/"res/values/woidwatch.xml")
+    layout_text=layout.read_text(encoding="utf-8")
+    if 'android:visibility="gone"\n        android:text="WoidWatch' not in layout_text:
+        layout.write_text(layout_text.replace('android:text="WoidWatch', 'android:visibility="gone"\n        android:text="WoidWatch'),encoding="utf-8")
+    import re
+    for strings in (source/"res").glob("values*/strings.xml"):
+        current=strings.read_text(encoding="utf-8")
+        updated=re.sub(r'https://discord[.]gg/[^<"\s]+',"https://discord.gg/zsQffdzPwP",current)
+        # Keep upstream identities in the embedded credits, not user-facing crashes and banners.
+        updated=updated.replace("Amethyst Foreground Service","WoidWatch Foreground Service").replace("Amethyst has unexpectedly crashed","WoidWatch has unexpectedly crashed")
+        updated=re.sub(r"(?i)pojav(?:launcher|lancher|luancher)","WoidWatch",updated)
+        for key in ("app_name","app_short_name","error_fatal","lazy_service_default_title"):
+            updated=re.sub(r'(<string name="'+key+r'"[^>]*>)([^<]*)(</string>)',
+                lambda m:m.group(1)+m.group(2).replace("Amethyst","WoidWatch")+m.group(3),updated)
+        if current!=updated:strings.write_text(updated,encoding="utf-8")
+    tools=package/"Tools.java"
+    body=tools.read_text(encoding="utf-8")
+    body=body.replace('public static String APP_NAME = "Amethyst";','public static String APP_NAME = "WoidWatch";')
+    body=body.replace('public static final String URL_HOME = "https://wiki.angelauramc.dev";','public static final String URL_HOME = "https://discord.gg/zsQffdzPwP";')
+    tools.write_text(body,encoding="utf-8")
+    for rel in ("PojavApplication.java","MainActivity.java"):
+        f=package/rel
+        data=f.read_text(encoding="utf-8")
+        f.write_text(data.replace("Amethyst crash report","WoidWatch crash report")
+            .replace("Amethyst-Android does NOT support this mod","WoidWatch's Android runtime does not support this mod"),encoding="utf-8")
+    notices=["WoidWatch / Frontier of God — Android runtime notices",
+             "Amethyst Android, modified at source revision "+REV,
+             "https://github.com/AngelAuraMC/Amethyst-Android",
+             "PojavLauncher contributors and inherited runtime work, as credited by Amethyst.",
+             "WoidWatch changes provide a branded launcher, Frontier installer and project UI.",
+             "The bundled engine is not an affiliation or endorsement. Licenses follow.", ""]
+    for part in ("", "MioLibPatcher","androidnsbypass"):
+        where=target/part
+        for license in sorted(where.glob("LICENSE*")):
+            if license.is_file():
+                notices.extend(["", "***** "+(part or "Amethyst Android")+" / "+license.name+" *****",
+                                license.read_text(encoding="utf-8",errors="replace")])
+    (assets/"OSS-NOTICES.txt").write_text("\n".join(notices),encoding="utf-8")
     gradle=app/"build.gradle"
     gradle.write_text(gradle.read_text(encoding="utf-8")
         .replace("org.angelauramc.amethyst","win.noboredgames.woidwatch")
@@ -65,6 +112,8 @@ def prepare(target, pack):
         .replace("versionCode 10000000\n","versionCode 10000003\n")
         .replace("versionCode 10000001\n","versionCode 10000003\n")
         .replace("versionCode 10000002\n","versionCode 10000003\n")
+        .replace("versionCode 10000003\n","versionCode 10000004\n")
+        .replace("versionName getVersionName()", 'versionName "1.1.8-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')
         .replace('resValue "string", "app_short_name", "Amethyst (Debug)"','resValue "string", "app_short_name", "WoidWatch"'),encoding="utf-8")
     icons=source/"res/drawable-nodpi"
@@ -121,6 +170,16 @@ def prepare(target, pack):
     }
 
     private final ExtraListener<Boolean> mLaunchGameListener""")
+    edit(package/"LauncherActivity.java","public void woidPrimary()",
+        "    private WoidWatchScreens woidwatchSkinTarget;",
+        """    public void woidPrimary() {
+        if(WoidWatchSetup.selectReadyProfile(this))woidwatchLaunchServer(null);
+        else WoidWatchSetup.prepareOnly(this);
+    }
+
+    public void woidCommunity() { WoidWatchScreens.open(this); }
+
+    private WoidWatchScreens woidwatchSkinTarget;""")
     edit(package/"utils/JREUtils.java",'WoidWatch: start the heap small',
         '        userArgs.add("-Xms" + LauncherPreferences.PREF_RAM_ALLOCATION + "M");',
         '        // WoidWatch: start the heap small on phones.\n        userArgs.add("-Xms512M");')

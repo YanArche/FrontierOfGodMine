@@ -4,8 +4,9 @@
     <string name="woid_voice_opt_in">Разрешить микрофон</string>
     <string name="woid_voice_minecraft">Меню голосового чата (V)</string>
     <string name="woid_voice_android_settings">Разрешения Android</string>
-    <string name="woid_voice_ready">Микрофон разрешён. В Simple Voice Chat выбери микрофон по умолчанию и проверь его. Если игра уже пыталась открыть микрофон без разрешения, перезапусти Minecraft.</string>
+    <string name="woid_voice_ready">Микрофон разрешён. В Simple Voice Chat выбери микрофон по умолчанию и проверь его. Если игра уже пыталась открыть микрофон без разрешения, перезапусти Minecraft. В Simple Voice Chat выбери «Нажать для разговора» и удерживай кнопку «Голос» в игре.</string>
     <string name="woid_voice_granted">Микрофон разрешён. Перезапусти Minecraft, если мод уже пытался открыть микрофон.</string>
     <string name="woid_voice_denied">Микрофон не разрешён. Его можно включить позже в разрешениях приложения Android.</string>
     <string name="woid_voice_launcher_summary">Необязательный доступ к микрофону для Simple Voice Chat в Minecraft.</string>
+    <string name="woid_ptt_permission_hint">Микрофон выключен. Для доступа открой «Меню → Голосовой чат и микрофон».</string>
 </resources>

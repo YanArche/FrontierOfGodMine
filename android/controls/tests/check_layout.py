@@ -16,7 +16,7 @@ from prepare_voice import apply_voice
 from prepare_engine import edit
 from layout import build
 
-NAME = "frontier-touch-v2.json"
+NAME = "frontier-touch-v3.json"
 STOCK_FILES = {
     "java/net/kdt/pojavlaunch/MainActivity.java",
     "java/net/kdt/pojavlaunch/LauncherActivity.java",
@@ -62,6 +62,9 @@ def check_layout():
     assert all(70 not in b["keycodes"] for b in buttons+drawer["buttonProperties"])
     for label in ("Тихо", "Исп.", "Ввод", "Руки ↔"):
         assert any(b["name"]==label for b in buttons+drawer["buttonProperties"])
+    ptt = [b for b in buttons if b["keycodes"][0]==-14]
+    assert len(ptt)==1 and ptt[0]["displayInGame"] and not ptt[0]["displayInMenu"] and not ptt[0]["isToggle"]
+    assert not ptt[0]["passThruEnabled"] and not ptt[0]["isSwipeable"]
     wheel = [b for b in buttons if b["keycodes"][0]==-12]
     assert len(wheel)==1 and wheel[0]["displayInGame"] and not wheel[0]["isToggle"]
     assert all(342 not in b["keycodes"] for b in buttons+drawer["buttonProperties"])
@@ -91,7 +94,10 @@ def check_engine(engine):
         assert "nativeSendKey(-1, 0x574F49, 1, 0)" in bridge and "nativeSendKey(-1, 0x574F49, 0, 0)" in bridge
         assert "if(isDown && CallbackBridge.isGrabbing()) CallbackBridge.sendFrontierSwapHandsTouch()" in control
         assert "nativeSendKey(-1, 0x574F4A, 1, 0)" in bridge and "nativeSendKey(-1, 0x574F4A, 0, 0)" in bridge
-        for layout in ("frontier-touch-v1.json", NAME):
+        assert "nativeSendKey(-1, 0x574F4B, held ? 1 : 0, 0)" in bridge
+        assert "checkSelfPermission(getContext()" in control and "onWindowFocusChanged" in control
+        assert "ACTION_CANCEL:" in control and "sendFrontierPtt(false)" in control and "postDelayed(this, 100)" in control
+        for layout in ("frontier-touch-v1.json", "frontier-touch-v2.json", NAME):
             assert (target/"assets/woidwatch"/layout).read_bytes() == (TOP/"controls"/layout).read_bytes()
 
 

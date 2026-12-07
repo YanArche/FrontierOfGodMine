@@ -29,6 +29,7 @@ def build():
         button("Исп.", -4, 70, 60, right(0), bottom(0), color=0xC7263B54),
         button("Тихо", 340, 70, 60, right(1), bottom(1)),
         button("Прыг", 32, 70, 60, right(0), bottom(1)),
+        button("Голос", -14, 70, 60, right(1), bottom(2), color=0xDE493453),
         button("Колесо", -12, 70, 60, right(0), bottom(2), color=0xDE214A46),
     ]
     system = [
@@ -53,4 +54,4 @@ def build():
 
 
 if __name__ == "__main__":
-    (HERE/"frontier-touch-v2.json").write_text(json.dumps(build(), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    (HERE/"frontier-touch-v3.json").write_text(json.dumps(build(), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

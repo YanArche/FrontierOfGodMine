@@ -1,5 +1,6 @@
 """Install native Frontier controls without replacing the engine's default.json."""
 from pathlib import Path
+from prepare_ptt import apply_ptt
 import shutil
 
 HERE = Path(__file__).resolve().parent
@@ -9,7 +10,7 @@ def apply_controls(source, edit):
     package = source / "java/net/kdt/pojavlaunch"
     assets = source / "assets/woidwatch"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in ("frontier-touch-v1.json", "frontier-touch-v2.json"):
+    for name in ("frontier-touch-v1.json", "frontier-touch-v2.json", "frontier-touch-v3.json"):
         shutil.copyfile(HERE / "controls" / name, assets / name)
 
     main = package / "MainActivity.java"
@@ -88,3 +89,5 @@ def apply_controls(source, edit):
     edit(source / "res/values/headings_array.xml", "Колесо действий Frontier",
          '        <item>@string/woid_voice_title</item>',
          '        <item>@string/woid_voice_title</item>\n        <item>Колесо действий Frontier</item>')
+
+    apply_ptt(source, edit)

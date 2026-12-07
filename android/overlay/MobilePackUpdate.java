@@ -71,12 +71,18 @@ final class MobilePackUpdate {
             throw new IOException("Unknown Frontier profile version");
         if(revision(prior).equals(revision(next)))return;
         String installedRevision=revision(prior);
-        if(!installedRevision.isEmpty()){
+        JsonObject updates=next.getAsJsonObject("managedUpdates");
+        if(next.has("upgradePlans")){
+            JsonObject plans=next.getAsJsonObject("upgradePlans");
+            if(plans==null||plans.size()<1||plans.size()>8||!installedRevision.matches("[a-f0-9]{40}")||
+               !plans.has(installedRevision)||!plans.get(installedRevision).isJsonObject())
+                throw new IOException("No verified update path from installed pack");
+            updates=plans.getAsJsonObject(installedRevision);
+        }else if(!installedRevision.isEmpty()){
             String base=next.has("baseRevision")?next.get("baseRevision").getAsString():"";
             if(!base.matches("[a-f0-9]{40}")||!installedRevision.equals(base))
                 throw new IOException("No safe upgrade from installed pack revision");
         }
-        JsonObject updates=next.getAsJsonObject("managedUpdates");
         if(updates==null||updates.size()<1||updates.size()>160)throw new IOException("Invalid pack update list");
         if(Files.isSymbolicLink(game))throw new IOException("Invalid profile folder");
         List<Change> pending=new ArrayList<>();

@@ -8,6 +8,8 @@ from pathlib import Path
 from prepare_voice import apply_voice
 from prepare_controls import apply_controls
 from prepare_gui import apply_gui
+from prepare_ptt import apply_ptt
+from prepare_keyboard import apply_keyboard
 
 HERE=Path(__file__).resolve().parent
 UPSTREAM="https://github.com/AngelAuraMC/Amethyst-Android.git"
@@ -134,6 +136,7 @@ def prepare(target, pack):
         .replace("versionCode 10000009\n","versionCode 10000010\n")
         .replace("versionCode 10000010\n","versionCode 10000011\n")
         .replace("versionCode 10000011\n","versionCode 10000012\n")
+        .replace("versionCode 10000012\n","versionCode 10000013\n")
         .replace('versionName "1.1.8-android"', 'versionName "1.1.9-android"')
         .replace("versionName getVersionName()", 'versionName "1.1.9-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')
@@ -301,6 +304,8 @@ def prepare(target, pack):
     apply_voice(source, edit)
     apply_controls(source, edit)
     apply_gui(source, edit)
+    apply_ptt(source, edit)
+    apply_keyboard(source, edit)
     edit(package / "prefs/LauncherPreferences.java", "WoidWatchDisplayDefaults.RENDER_PERCENT",
          'DEFAULT_PREF.getInt("resolutionRatio", findBestResolution(ctx, isDevicePowerful))/100f;',
          'DEFAULT_PREF.getInt("resolutionRatio", net.kdt.pojavlaunch.WoidWatchDisplayDefaults.RENDER_PERCENT)/100f;')

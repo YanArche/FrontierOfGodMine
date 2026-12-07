@@ -47,7 +47,20 @@ def build(base, jar, expected, ptt_mixin, out):
                 raise ValueError('Wrong pack marker or installed module')
             if len(set(old.namelist()))!=len(old.infolist()):
                 raise ValueError('Duplicate baseline entry')
-            mark.update(baseRevision=BASE_REV,sourceRevision=rev,managedUpdates={KEY:{'old':OLD,'new':expected}})
+            recent = {KEY:{'old':OLD,'new':expected}}
+            previous = {KEY:{'old':'e1027cac000ec8183faee7b2fb5bd71afb144fd77d9f04c4e3527ef7f004412e','new':expected}}
+            integrated = {KEY:{'old':None,'new':expected}}
+            early = {
+                **integrated,
+                'mods/frontier-zombie-skin-1.0.0.jar':{'old':None,'new':sha(old.read('mods/frontier-zombie-skin-1.0.0.jar'))},
+                'mods/woidwatch-android-voice-1.0.0.jar':{'old':None,'new':sha(old.read('mods/woidwatch-android-voice-1.0.0.jar'))},
+            }
+            mark.update(baseRevision=BASE_REV,sourceRevision=rev,managedUpdates=recent,upgradePlans={
+                BASE_REV:recent,
+                'd8743d24aed3fed3aad614c1261f6ad18ee2cabd':previous,
+                '95f4caf86f17e74e18ffd61d3470443d7e3b9fa6':integrated,
+                '043ab5808bd3af52ba68f61185bdc7bc0cac92f7':early,
+            })
             for info in old.infolist():
                 n=info.filename
                 new.writestr(info, raw if n==KEY else json.dumps(mark,indent=2).encode() if n==MARKER else old.read(info))

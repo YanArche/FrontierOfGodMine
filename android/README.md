@@ -32,3 +32,11 @@
 После проверки подписи APK и его `versionCode` подготовьте манифест командой `tools/sign-launcher.ps1 -Build <versionCode> -AndroidApk <signed-apk>`. Для этого нужен закрытый ключ сертификата `launcher/release.cer` в хранилище текущего пользователя Windows. В согласованном релизе `android-v<versionCode>` имя APK должно быть `WoidWatch.apk`. Публикуйте `android/stable.json` после появления APK в релизе.
 
 На вкладке «Аккаунт» WoidWatch проверяет подпись манифеста, размер и SHA-256 APK, версию, имя пакета и сертификат установленного приложения. Установку подтверждает пользователь в системном окне Android.
+
+## Experimental performance check (debug package only)
+
+- Keep the render scale fixed at 40% for an A/B pass. Take baseline samples after the world is fully visible; the game-ready log occurs before terrain finishes loading.
+- Send only one of `light`, `geometry`, `light+geometry`, `restore` in the debug app's private `files/woidwatch-graphics-mode` file before launching Minecraft. The launcher consumes the command in the Frontier profile before game launch. With no file it does not touch graphics. MobileGraphicsProbeChecks verifies the patch/restore behavior on ordinary and exact-pack fixtures.
+- `light` tests dynamic item lights off, flat Flywheel lighting, and simplified Sable dynamic shading. `geometry` tests 4 rendered chunks and 50% entity rendering distance. It does not change simulation distance, key bindings, mods, saves or the server. Compare one group at a time; restore between runs unless intentionally measuring the combined group.
+- Run `android/measure_render_probe.ps1 -Adb <path-to-adb> -Seconds 60 -RotateCamera -Label <variant>` from the exact same position and camera heading after warmup. Capture a second sample after sustained play and test travel/loading separately. Note the thermal state, five-second FPS buckets and p95/p99 frame times. Do not mix samples taken in a menu or while entering the server.
+- Treat scores as observed results, not release claims. Reference: Redmi Note 13 Pro 4G, 10000008 staging, 2560 MB Java heap, MobileGlues, 40% scale: 17.08 FPS averaged across 57.33 seconds on the server at the base during camera turns (p95 92.4 ms). Stable 25–30 FPS has not been demonstrated.

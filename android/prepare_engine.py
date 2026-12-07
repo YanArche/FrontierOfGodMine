@@ -142,8 +142,12 @@ def prepare(target, pack):
         .replace("versionCode 10000012\n","versionCode 10000013\n")
         .replace("versionCode 10000013\n","versionCode 10000014\n")
         .replace("versionCode 10000014\n","versionCode 10000015\n")
-        .replace('versionName "1.1.8-android"', 'versionName "1.1.9-android"')
-        .replace("versionName getVersionName()", 'versionName "1.1.9-android"')
+        .replace("versionCode 10000015\n","versionCode 10000017\n")
+        .replace("versionCode 10000016\n","versionCode 10000017\n")
+        .replace('versionName "1.1.9-android"', 'versionName "1.1.11-android"')
+        .replace('versionName "1.1.8-android"', 'versionName "1.1.11-android"')
+        .replace('versionName "1.1.10-android"', 'versionName "1.1.11-android"')
+        .replace("versionName getVersionName()", 'versionName "1.1.11-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')
         .replace('resValue "string", "app_short_name", "Amethyst (Debug)"','resValue "string", "app_short_name", "WoidWatch"'),encoding="utf-8")
     icons=source/"res/drawable-nodpi"
@@ -188,6 +192,21 @@ def prepare(target, pack):
     launcher_text=launcher.read_text(encoding="utf-8")
     launcher_text=launcher_text.replace("\n        WoidWatchSetup.mount(this);", "")
     launcher.write_text(launcher_text, encoding="utf-8")
+    edit(package/"LauncherActivity.java","woidwatchPickBugImage(WoidWatchBugReport report)",
+        "    private final ExtraListener<Boolean> mLaunchGameListener",
+        """    private WoidWatchBugReport woidwatchBugTarget;
+    private final androidx.activity.result.ActivityResultLauncher<String> woidwatchBugPicker =
+        registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.GetContent(), uri -> {
+            WoidWatchBugReport report = woidwatchBugTarget;
+            woidwatchBugTarget = null;
+            if (report != null) report.importScreenshot(uri);
+        });
+    void woidwatchPickBugImage(WoidWatchBugReport report) {
+        woidwatchBugTarget = report;
+        woidwatchBugPicker.launch("image/*");
+    }
+
+    private final ExtraListener<Boolean> mLaunchGameListener""")
     edit(package/"LauncherActivity.java","woidwatchPickSkin(WoidWatchScreens screens)",
         "    private final ExtraListener<Boolean> mLaunchGameListener",
         """    private WoidWatchScreens woidwatchSkinTarget;

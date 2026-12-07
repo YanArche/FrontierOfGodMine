@@ -22,6 +22,7 @@
   <string name="woid_licenses">Лицензии открытого ПО</string>
   <string name="woid_licenses_unavailable">Не удалось загрузить список лицензий.</string>
   <string name="woid_discord_short">Discord</string>
+  <string name="woid_report">Отчёт</string>
   <string name="woid_memory">Память для Minecraft</string>
   <string name="woid_memory_short">Память</string>
   <string name="woid_memory_saved">Сейчас сохранено: %1$d МиБ</string>

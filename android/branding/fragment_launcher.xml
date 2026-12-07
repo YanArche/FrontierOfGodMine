@@ -86,7 +86,10 @@
                 <Button android:id="@+id/woid_memory"
                     android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                     android:minHeight="54dp" android:text="@string/woid_memory_short"
-                    android:contentDescription="@string/woid_memory" />
+                    android:contentDescription="@string/woid_memory" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/woid_report"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.1"
+                    android:minHeight="54dp" android:text="@string/woid_report" />
             </LinearLayout>
             <Button android:id="@+id/play_button"
                 android:layout_width="match_parent" android:layout_height="wrap_content"

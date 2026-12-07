@@ -28,6 +28,7 @@ import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.WoidWatchScreens;
 import net.kdt.pojavlaunch.WoidWatchMemorySettings;
+import net.kdt.pojavlaunch.WoidWatchBugReport;
 import net.kdt.pojavlaunch.WoidWatchUiMetrics;
 
 public final class MainMenuFragment extends Fragment {
@@ -129,6 +130,7 @@ public final class MainMenuFragment extends Fragment {
                 else if(which==1)Tools.swapFragment(app,GamepadMapperFragment.class,GamepadMapperFragment.TAG,null);
                 else if(oldSettings!=null)oldSettings.performClick();
             }).show());
+        view.findViewById(R.id.woid_report).setOnClickListener(v->WoidWatchBugReport.open(app));
         view.findViewById(R.id.woid_memory).setOnClickListener(v->WoidWatchMemorySettings.open(app));
         view.findViewById(R.id.woid_discord).setOnClickListener(v->
             Tools.openURL(app,getString(R.string.discord_invite)));
@@ -168,8 +170,9 @@ public final class MainMenuFragment extends Fragment {
         ((TextView)root.findViewById(R.id.woid_tagline)).setTextSize(sizes.taglineText);
         style(root.findViewById(R.id.woid_profile),PANEL,LINE,INK,sizes.secondaryText,sizes.secondaryHeight,false,22);
         style(play,MINT,0,0xff152019,sizes.playText,sizes.playHeight,true,14);
-        style(root.findViewById(R.id.woid_controls),0xff231b30,LINE,INK,sizes.quickText(),sizes.secondaryHeight,false,13);
+        style(root.findViewById(R.id.woid_controls),0xff231b30,LINE,INK,Math.max(10,sizes.quickText()-2),sizes.secondaryHeight,false,13);
         style(root.findViewById(R.id.woid_discord),0xff231b30,LINE,INK,sizes.quickText(),sizes.secondaryHeight,false,13);
+        style(root.findViewById(R.id.woid_report),0xff231b30,LINE,INK,sizes.quickText(),sizes.secondaryHeight,false,13);
         style(root.findViewById(R.id.woid_memory),0xff231b30,LINE,INK,sizes.quickText(),sizes.secondaryHeight,false,13);
         style(root.findViewById(R.id.woid_licenses),BASE,LINE,SUB,sizes.footText,sizes.footHeight,false,13);
         style(root.findViewById(R.id.woid_nav_home),0xff292134,0,MINT,sizes.navText,sizes.navHeight,false,13);

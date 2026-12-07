@@ -113,7 +113,9 @@ def prepare(target, pack):
         .replace("versionCode 10000001\n","versionCode 10000003\n")
         .replace("versionCode 10000002\n","versionCode 10000003\n")
         .replace("versionCode 10000003\n","versionCode 10000004\n")
-        .replace("versionName getVersionName()", 'versionName "1.1.8-android"')
+        .replace("versionCode 10000004\n","versionCode 10000005\n")
+        .replace('versionName "1.1.8-android"', 'versionName "1.1.9-android"')
+        .replace("versionName getVersionName()", 'versionName "1.1.9-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')
         .replace('resValue "string", "app_short_name", "Amethyst (Debug)"','resValue "string", "app_short_name", "WoidWatch"'),encoding="utf-8")
     icons=source/"res/drawable-nodpi"
@@ -151,9 +153,13 @@ def prepare(target, pack):
         "            excludes += ['lib/armeabi/**', 'lib/armeabi-v7a/**', 'lib/x86/**', 'lib/x86_64/**', 'lib/mips/**', 'lib/mips64/**']")
     edit(source/"AndroidManifest.xml",'android:label="WoidWatch Launcher"',
         'android:label="@string/app_name"','android:label="WoidWatch Launcher"')
-    edit(package/"LauncherActivity.java","WoidWatchSetup.mount(this)",
-        "        setContentView(R.layout.activity_pojav_launcher);",
-        "        setContentView(R.layout.activity_pojav_launcher);\n        WoidWatchSetup.mount(this);")
+    # The hidden legacy launcher button isn't present in landscape. The visible
+    # play action already calls prepareOnly(), so remove the redundant mount
+    # including from engine worktrees prepared with older overlays.
+    launcher=package/"LauncherActivity.java"
+    launcher_text=launcher.read_text(encoding="utf-8")
+    launcher_text=launcher_text.replace("\n        WoidWatchSetup.mount(this);", "")
+    launcher.write_text(launcher_text, encoding="utf-8")
     edit(package/"LauncherActivity.java","woidwatchPickSkin(WoidWatchScreens screens)",
         "    private final ExtraListener<Boolean> mLaunchGameListener",
         """    private WoidWatchScreens woidwatchSkinTarget;

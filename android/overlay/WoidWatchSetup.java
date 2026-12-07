@@ -33,10 +33,6 @@ final class WoidWatchSetup {
     private static final int MINT = 0xff85edcc;
     private static final String ARCHIVE = "woidwatch/Frontier-Android.zip";
 
-    static void mount(LauncherActivity activity) {
-        activity.findViewById(R.id.woidwatch_library).setOnClickListener(v -> open(activity));
-    }
-
     static boolean handlesProfile(LauncherActivity activity, String profile){
         return PROFILE.equals(profile)&&WoidWatchApi.hasSession(activity);
     }
@@ -80,7 +76,7 @@ final class WoidWatchSetup {
         TextView status = new TextView(activity);
         status.setTextColor(0xffc1d8d2);
         status.setPadding(0,pad/3,0,pad/2);
-        status.setText("Minecraft Java 1.21.1 · NeoForge 21.1.267\nМобильный профиль · 30 кадров/с");
+        status.setText("Minecraft Java 1.21.1 · NeoForge 21.1.267\nМобильный профиль · ограничение 30 FPS");
         panel.addView(status);
         Button install = new Button(activity);
         install.setText("Подготовить сборку");

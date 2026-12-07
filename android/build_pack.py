@@ -13,7 +13,7 @@ EXPERIMENTAL_RENDERER_EXCLUSIONS = (
 MOBILE_OPTIONS = {
     "renderDistance": "5", "simulationDistance": "5", "maxFps": "30",
     "entityDistanceScaling": "0.75", "graphicsMode": "0", "particles": "1",
-    "biomeBlendRadius": "0", "showSubtitles": "true", "lang": "ru_ru",
+    "biomeBlendRadius": "0", "showSubtitles": "true", "lang": "ru_ru", "guiScale": "0",
 }
 
 def build(source, output):

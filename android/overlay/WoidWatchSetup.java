@@ -235,7 +235,8 @@ final class WoidWatchSetup {
                 if(heap>0){edits.putInt("allocation",heap);LauncherPreferences.PREF_RAM_ALLOCATION=heap;}
             }
             if(!settings.contains("resolutionRatio")){
-                edits.putInt("resolutionRatio",60);LauncherPreferences.PREF_SCALE_FACTOR=.60f;
+                edits.putInt("resolutionRatio",WoidWatchDisplayDefaults.RENDER_PERCENT);
+                LauncherPreferences.PREF_SCALE_FACTOR=WoidWatchDisplayDefaults.RENDER_PERCENT/100f;
             }
             edits.apply();
         }

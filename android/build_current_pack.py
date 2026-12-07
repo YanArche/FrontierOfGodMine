@@ -7,7 +7,7 @@ EXCLUDED = ('mods/distanthorizons-', 'mods/iris-', 'mods/customskinloader_',
 LIMIT = 2 * 1024**3
 OPTIONS = (
     "renderDistance:5\nsimulationDistance:5\nmaxFps:30\nentityDistanceScaling:0.75\n"
-    "graphicsMode:0\nparticles:1\nbiomeBlendRadius:0\nshowSubtitles:true\nlang:ru_ru\n"
+    "graphicsMode:0\nparticles:1\nbiomeBlendRadius:0\nshowSubtitles:true\nlang:ru_ru\nguiScale:0\n"
 )
 WARDROBE = "mods/woidwatch-wardrobe.jar"
 

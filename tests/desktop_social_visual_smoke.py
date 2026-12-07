@@ -52,6 +52,7 @@ with tempfile.TemporaryDirectory(prefix="voidwatch-desktop-social-visual-") as t
         return response.json
     call("AmberQA","request","BerylQA")
     call("BerylQA","accept","AmberQA")
+    assert call("AmberQA","launcher_heartbeat","")["ttlSeconds"]==90
     call("AmberQA","message","BerylQA",body="Добро пожаловать на Фронтир.")
     server=make_server("127.0.0.1",18787,app,threaded=True)
     thread=threading.Thread(target=server.serve_forever,daemon=True)

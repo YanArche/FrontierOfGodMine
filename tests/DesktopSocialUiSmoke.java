@@ -67,7 +67,9 @@ final class DesktopSocialUiSmoke {
             boolean checkChat=args.length>1&&args[1].equals("chat");
             String chatButton=checkChat?"Чат · 1":"Чат";
             waitFor(()->find(view,JButton.class,b->b.getText().equals(chatButton))!=null,"fixture friendship not found");
-            screenshot(view,output.resolve(checkChat?"qa-friends-unread.png":"qa-friends.png"));
+            if(edt(()->find(view,JLabel.class,b->b.getText().equals("Лаунчер открыт")))==null)
+                throw new AssertionError("Authenticated launcher heartbeat missing from UI");
+            screenshot(view,output.resolve("qa-friends-presence.png"));
             click(view,"Профиль");
             waitFor(()->find(view,FriendsPanel.FriendHead.class,h->h.skin!=null)!=null,"real fixture skin API not shown");
             screenshot(view,output.resolve(checkChat?"qa-friend-profile-chat-build.png":"qa-friend-profile.png"));

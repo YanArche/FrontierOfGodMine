@@ -25,6 +25,9 @@ def apply_gui(source, edit):
 
     public static int getMcScale() {""")
     hotbar = package / "customcontrols/mouse/HotbarView.java"
+    edit(hotbar, "CallbackBridge.sendFrontierSwapHandsTouch();",
+         "CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_F);",
+         "CallbackBridge.sendFrontierSwapHandsTouch();")
     edit(hotbar, "private double mGuiScale;", "private int mGuiScale;", "private double mGuiScale;")
     edit(hotbar, "double scale = MCOptionUtils.getTouchGuiScale();",
          "int scale = MCOptionUtils.getMcScale();", "double scale = MCOptionUtils.getTouchGuiScale();")

@@ -9,7 +9,7 @@ final class LauncherSettings {
     static int memory(JsonObject j){return j.has("memory")?Math.clamp(j.get("memory").getAsInt(),2,16):6;}
     static boolean motion(JsonObject j){return !j.has("motion")||j.get("motion").getAsBoolean();}
     static void open(JFrame owner,Avatar avatar,String player,Runnable merge)throws Exception{
-        var values=read();var d=new JDialog(owner,"Настройки WoidWatch",true);
+        var values=read();var d=new JDialog(owner,"Настройки VoidWatch",true);
         var p=Look.dialog(d,"Настройки","Память Minecraft, анимация и папка сборки.");
         var ram=new JSlider(2,16,memory(values));ram.setOpaque(false);
         ram.setMajorTickSpacing(2);ram.setMinorTickSpacing(1);ram.setPaintTicks(true);ram.setSnapToTicks(true);

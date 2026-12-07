@@ -34,9 +34,9 @@ final class MinecraftAccount {
     }
     record Identity(String name,String uuid,String access,String xuid){}
     static Identity signIn(String community)throws Exception{
-        String id=clientId();if(id.isEmpty())throw new IOException("Доступ WoidWatch к Minecraft Services ещё не настроен.");
+        String id=clientId();if(id.isEmpty())throw new IOException("Доступ VoidWatch к Minecraft Services ещё не настроен.");
         String slot="mc-"+community.toLowerCase(Locale.ROOT);
-        if(!slot.matches("mc-[a-z0-9_]{3,24}"))throw new IOException("Неверный профиль WoidWatch");
+        if(!slot.matches("mc-[a-z0-9_]{3,24}"))throw new IOException("Неверный профиль VoidWatch");
         Path file=LauncherUpdates.home().resolve(slot+".session");JsonObject token=null;
         if(Files.exists(file)){
             String refresh=WoidAccount.protect(Files.readString(file),false,slot);

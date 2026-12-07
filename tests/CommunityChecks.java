@@ -10,6 +10,23 @@ class CommunityChecks {
         Path marker=game.resolve(".frontier/community-server.txt");Files.delete(marker);
         Path list=game.resolve("servers.dat");byte[] original=Files.readAllBytes(list);
         ServerListFile.sync(game,"frontier.example");
+        // Simulate an existing launcher-owned entry written before the branding fix.
+        byte[] current=Files.readAllBytes(list);
+        byte[] oldLabel="WoidWatch · Frontier of God".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] newLabel="VoidWatch · Frontier of God".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        if(newLabel.length!=oldLabel.length)throw new AssertionError("fixture label size");
+        int found=0;
+        for(int i=0;i<=current.length-newLabel.length;i++){
+            if(!Arrays.equals(current,i,i+newLabel.length,newLabel,0,newLabel.length))continue;
+            // Do not touch the unrelated player's entry; use the leading owned item.
+            System.arraycopy(oldLabel,0,current,i,oldLabel.length);found++;break;
+        }
+        if(found!=1)throw new AssertionError("fixture server missing");
+        byte[] expectedBytes=Files.readAllBytes(list);
+        Files.write(list,current);
+        ServerListFile.sync(game,"frontier.example");
+        if(!Arrays.equals(expectedBytes,Files.readAllBytes(list)))throw new AssertionError("legacy rename changed other data");
+        if(!Files.readString(marker).equals("frontier.example"))throw new AssertionError("owned marker lost");
         byte[] once=Files.readAllBytes(list);ServerListFile.sync(game,"frontier.example");
         if(!Arrays.equals(once,Files.readAllBytes(list)))throw new AssertionError("duplicate");
         ServerListFile.sync(game,"[::1]:25566");ServerListFile.sync(game,"");

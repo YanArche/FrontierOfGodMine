@@ -61,7 +61,7 @@ final class Avatar extends JComponent {
                 if(appearanceRequest!=request)return;
                 skin=image;hat=equippedHat;cape=equippedCape;pin=equippedPin;repaint();
             });
-        },"WoidWatch skin").start();
+        },"VoidWatch skin").start();
     }
     record V(double x,double y,double z){}
     V transform(double x,double y,double z,double a,double p){double u=x*Math.cos(a)+z*Math.sin(a),v=-x*Math.sin(a)+z*Math.cos(a);return new V(u,y*Math.cos(p)-v*Math.sin(p),y*Math.sin(p)+v*Math.cos(p));}

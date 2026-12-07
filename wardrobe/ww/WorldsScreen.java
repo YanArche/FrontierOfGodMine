@@ -19,7 +19,7 @@ final class WorldsScreen extends Hub {
     private String name="";
     private String note="";
 
-    WorldsScreen(Screen parent){super(parent,"Совместные миры WoidWatch");}
+    WorldsScreen(Screen parent){super(parent,"Совместные миры VoidWatch");}
 
     @Override protected void init(){
         layout();

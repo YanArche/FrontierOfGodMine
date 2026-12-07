@@ -30,7 +30,7 @@ public class Client {
     static final Map<String,Long> next=new HashMap<>();
     static final Set<String> pending=new HashSet<>();
     static CompletableFuture<JsonObject> api(String path,JsonObject body){
-        if(ticket==null)return CompletableFuture.failedFuture(new IllegalStateException("Войдите через WoidWatch"));
+        if(ticket==null)return CompletableFuture.failedFuture(new IllegalStateException("Войдите через VoidWatch"));
         var req=HttpRequest.newBuilder(URI.create(base+path)).timeout(Duration.ofSeconds(8)).header("Authorization","Bearer "+ticket);
         if(body!=null)req.header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body.toString()));
         return http.sendAsync(req.build(),HttpResponse.BodyHandlers.ofString()).thenApply(r->{
@@ -48,7 +48,7 @@ public class Client {
             next.put(name,System.currentTimeMillis()+30000);
             api("/wardrobe/player/"+name,null).whenComplete((data,error)->mc.execute(()->{
                 pending.remove(name);
-                if(error!=null){com.mojang.logging.LogUtils.getLogger().warn("WoidWatch skin lookup failed: {}",error.getMessage());return;}
+                if(error!=null){com.mojang.logging.LogUtils.getLogger().warn("VoidWatch skin lookup failed: {}",error.getMessage());return;}
                 if(!data.get("member").getAsBoolean())return;
                 try{ResourceLocation loc=steve;boolean slim=false;String png=data.get("skin").getAsString();
                     if(!png.isEmpty()){byte[] raw=Base64.getDecoder().decode(png);loc=ResourceLocation.fromNamespaceAndPath("woidwatch_wardrobe","skin/"+name.toLowerCase(Locale.ROOT)+"/"+Integer.toUnsignedString(Arrays.hashCode(raw)));
@@ -62,7 +62,7 @@ public class Client {
                     var old=looks.put(name,new Look(loc,data.get("title").getAsString(),data.get("accessory").getAsString(),
                         data.has("hat")?data.get("hat").getAsString():"",data.has("cape")?data.get("cape").getAsString():"",slim));
                     if(old!=null&&!old.skin().equals(loc)&&!old.skin().equals(steve))mc.getTextureManager().release(old.skin());
-                }catch(Exception decodeError){com.mojang.logging.LogUtils.getLogger().warn("WoidWatch skin could not be rendered",decodeError);}
+                }catch(Exception decodeError){com.mojang.logging.LogUtils.getLogger().warn("VoidWatch skin could not be rendered",decodeError);}
             }));
         }return looks.get(name);
     }
@@ -101,7 +101,7 @@ public class Client {
         if(address==null)return;
         var servers=new net.minecraft.client.multiplayer.ServerList(mc);
         servers.load();
-        String name="WoidWatch · Frontier of God";
+        String name="VoidWatch · Frontier of God";
         var marker=mc.gameDirectory.toPath().resolve("woidwatch-community-address.txt");
         try{
             String previous=java.nio.file.Files.isRegularFile(marker)?java.nio.file.Files.readString(marker)
@@ -109,12 +109,15 @@ public class Client {
             net.minecraft.client.multiplayer.ServerData owned=null;
             for(int i=0;!previous.isEmpty()&&i<servers.size();i++){
                 var server=servers.get(i);
-                if(name.equals(server.name)&&previous.equals(server.ip)){
+                if((name.equals(server.name)||"WoidWatch · Frontier of God".equals(server.name))&&previous.equals(server.ip)){
                     owned=server;
                     break;
                 }
             }
-            if(owned!=null&&address.equals(previous))return;
+            if(owned!=null&&address.equals(previous)){
+                if(!name.equals(owned.name)){owned.name=name;servers.save();}
+                return;
+            }
             if(owned!=null)servers.remove(owned);
             boolean add=!address.isEmpty()&&servers.get(address)==null;
             if(add)servers.add(new net.minecraft.client.multiplayer.ServerData(name,address,
@@ -122,7 +125,7 @@ public class Client {
             if(owned!=null||add)servers.save();
             java.nio.file.Files.writeString(marker,add?address:"");
         }catch(java.io.IOException failure){
-            com.mojang.logging.LogUtils.getLogger().warn("Could not update the WoidWatch server entry",failure);
+            com.mojang.logging.LogUtils.getLogger().warn("Could not update the VoidWatch server entry",failure);
         }
     }
     @SubscribeEvent public static void connectCommunity(ScreenEvent.Opening event){

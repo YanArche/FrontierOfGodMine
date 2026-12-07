@@ -4,7 +4,7 @@ license="All Rights Reserved"
 [[mods]]
 modId="woidwatch_wardrobe"
 version="1.0.0"
-displayName="WoidWatch · Гардероб"
-description="Скины и гардероб сообщества WoidWatch"
+displayName="VoidWatch · Гардероб"
+description="Скины и гардероб сообщества VoidWatch"
 [[mixins]]
 config="woidwatch.mixins.json"

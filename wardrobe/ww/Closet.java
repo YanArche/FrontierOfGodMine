@@ -52,7 +52,7 @@ final class Closet extends Hub {
         }));
     }
 
-    Closet(Screen parent){super(parent,"Гардероб WoidWatch");}
+    Closet(Screen parent){super(parent,"Гардероб VoidWatch");}
 
     @Override protected void init(){
         if(state==null&&!busy)send(new JsonObject());

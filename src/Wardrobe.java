@@ -28,7 +28,7 @@ final class Wardrobe extends JDialog {
     BufferedImage steve;
 
     Wardrobe(JFrame owner,Runnable refresh){
-        super(owner,"Гардероб WoidWatch",true);
+        super(owner,"Гардероб VoidWatch",true);
         this.refresh=refresh;
         for(var item:SAMPLES)artwork.put(item.id(),Look.art("wardrobe/"+item.id()+".png"));
         var scene=new Look.Scene();scene.setBorder(Look.pad(18,20));setContentPane(scene);

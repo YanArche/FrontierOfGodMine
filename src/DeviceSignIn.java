@@ -27,7 +27,7 @@ final class DeviceSignIn {
         if(!"https".equals(uri.getScheme())||!java.util.Set.of("www.microsoft.com","microsoft.com","login.microsoftonline.com").contains(uri.getHost()))throw new IOException("Неожиданный адрес страницы Microsoft");
         var cancelled=new AtomicBoolean();JDialog[] view=new JDialog[1];
         SwingUtilities.invokeAndWait(()->{
-            var dialog=new JDialog(java.awt.KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow(),"WoidWatch · Вход в Minecraft");
+            var dialog=new JDialog(java.awt.KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow(),"VoidWatch · Вход в Minecraft");
             view[0]=dialog;dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             dialog.addWindowListener(new WindowAdapter(){public void windowClosed(WindowEvent e){cancelled.set(true);}});
             JPanel p=new JPanel();p.setBorder(BorderFactory.createEmptyBorder(18,24,18,24));p.setLayout(new BoxLayout(p,BoxLayout.Y_AXIS));

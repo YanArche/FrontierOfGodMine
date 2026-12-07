@@ -1,4 +1,4 @@
-"""Invite-only WoidWatch identity service, behind an HTTPS reverse proxy."""
+"""Invite-only VoidWatch identity service, behind an HTTPS reverse proxy."""
 import hashlib
 import json
 import os
@@ -116,7 +116,7 @@ def begin():
         if registration:
             invite=digest(str(body.get("invite","")))
             if not db.execute("SELECT 1 FROM invites WHERE hash=? AND expires>?",(invite,time.time())).fetchone():abort(403)
-            opt=generate_registration_options(rp_id=RP,rp_name="WoidWatch",user_id=user,user_name=name,
+            opt=generate_registration_options(rp_id=RP,rp_name="VoidWatch",user_id=user,user_name=name,
                 authenticator_selection=AuthenticatorSelectionCriteria(resident_key=ResidentKeyRequirement.PREFERRED,
                 user_verification=UserVerificationRequirement.REQUIRED))
         else:

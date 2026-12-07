@@ -70,7 +70,7 @@ final class AccountPanel {
         return new MinecraftAccount.Identity(name,UUID.fromString(Files.readString(file)).toString().replace("-",""),"0","");
     }
     static void open(JFrame parent,JLabel status)throws Exception{
-        JDialog d=new JDialog(parent,"Аккаунт WoidWatch",true);
+        JDialog d=new JDialog(parent,"Аккаунт VoidWatch",true);
         var p=Look.dialog(d,"Аккаунт","Войдите, чтобы играть и синхронизировать гардероб.");
         var sandbox=Look.toggle("Тестовая служба на этом ПК",test());p.add(sandbox);
         JTextField name=new JTextField(22),invite=new JTextField();JPasswordField pass=new JPasswordField();

@@ -97,7 +97,7 @@ public class Frontier {
         }
     }
     public static void main(String[] args)throws Exception{
-        if(args.length==0){try{LauncherUpdates.run();}catch(Exception e){JOptionPane.showMessageDialog(null,e.toString(),"WoidWatch",JOptionPane.ERROR_MESSAGE);}return;}
+        if(args.length==0){try{LauncherUpdates.run();}catch(Exception e){JOptionPane.showMessageDialog(null,e.toString(),"VoidWatch",JOptionPane.ERROR_MESSAGE);}return;}
         if(args[0].equals("--local-library")){System.setProperty("woidwatch.local","true");SwingUtilities.invokeLater(()->Library.open(null));return;}
         if(args[0].equals("--library")){SwingUtilities.invokeLater(()->Library.open(Path.of(args[1])));return;}
         var flags=Arrays.asList(args);Path target=Path.of(args[args.length-1]).toAbsolutePath().normalize();

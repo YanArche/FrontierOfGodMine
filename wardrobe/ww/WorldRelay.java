@@ -27,7 +27,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class WorldRelay {
     private static final InetAddress LOOPBACK=InetAddress.getLoopbackAddress();
     private static final ExecutorService IO=Executors.newCachedThreadPool(task->{
-        Thread thread=new Thread(task,"WoidWatch world relay");
+        Thread thread=new Thread(task,"VoidWatch world relay");
         thread.setDaemon(true);
         return thread;
     });

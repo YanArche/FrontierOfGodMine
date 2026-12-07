@@ -22,7 +22,7 @@ final class Community {
     }
     static JsonObject get(String url,String token)throws Exception{return api(url,token,null);}
     static JsonObject api(String url,String token,JsonObject body)throws Exception{
-        var b=HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(12)).header("User-Agent","WoidWatch");
+        var b=HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(12)).header("User-Agent","VoidWatch");
         if(token!=null)b.header("Authorization","Bearer "+token);
         if(body!=null)b.header("Content-Type","application/json").PUT(HttpRequest.BodyPublishers.ofString(body.toString()));
         var response=HttpClient.newHttpClient().send(b.build(),HttpResponse.BodyHandlers.ofString());
@@ -49,10 +49,10 @@ final class Community {
             var cfg=JsonParser.parseString(new String(Base64.getMimeDecoder().decode(file.get("content").getAsString()),StandardCharsets.UTF_8)).getAsJsonObject();
             String[] answer={null};SwingUtilities.invokeAndWait(()->answer[0]=JOptionPane.showInputDialog(frame,"Публичный адрес игрового сервера. Пустое поле снимает адрес.",cfg.get("address").getAsString()));
             if(answer[0]==null)return;
-            cfg.addProperty("address",address(answer[0]));var body=new JsonObject();body.addProperty("message","Обновить адрес сервера WoidWatch");body.addProperty("branch","main");body.add("sha",file.get("sha"));
+            cfg.addProperty("address",address(answer[0]));var body=new JsonObject();body.addProperty("message","Обновить адрес сервера VoidWatch");body.addProperty("branch","main");body.add("sha",file.get("sha"));
             body.addProperty("content",Base64.getEncoder().encodeToString(cfg.toString().getBytes(StandardCharsets.UTF_8)));api(FILE,token,body);
             SwingUtilities.invokeLater(()->label.setText("Адрес опубликован. Игроки получат его перед запуском."));
-        }catch(Exception e){SwingUtilities.invokeLater(()->JOptionPane.showMessageDialog(frame,e.getMessage(),"Сервер WoidWatch",JOptionPane.ERROR_MESSAGE));}
+        }catch(Exception e){SwingUtilities.invokeLater(()->JOptionPane.showMessageDialog(frame,e.getMessage(),"Сервер VoidWatch",JOptionPane.ERROR_MESSAGE));}
         finally{SwingUtilities.invokeLater(()->button.setEnabled(true));}}).start();
     }
 }

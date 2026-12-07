@@ -46,14 +46,18 @@ final class ServerListFile {
         if(tag.type!=9)throw new IOException("Неверный список серверов");Items list=(Items)tag.data;
         if(list.type==0&&list.values.isEmpty()){list=new Items(10,new ArrayList<>());map.put("servers",new Tag(9,list));}
         if(list.type!=10)throw new IOException("Неверный тип записи сервера");
+        Tag label=new Tag(8,"VoidWatch · Frontier of God");
+        Tag legacyLabel=new Tag(8,"WoidWatch · Frontier of God");
         Tag owned=null;boolean existing=false;for(Tag item:list.values){
             var entry=fields(item);if(new Tag(8,address).equals(entry.get("ip")))existing=true;
-            if(!previous.isEmpty()&&new Tag(8,previous).equals(entry.get("ip"))&&new Tag(8,"WoidWatch · Frontier of God").equals(entry.get("name")))owned=item;
+            if(!previous.isEmpty()&&new Tag(8,previous).equals(entry.get("ip"))&&(label.equals(entry.get("name"))||legacyLabel.equals(entry.get("name"))))owned=item;
         }
-        if(owned!=null&&address.equals(previous))return;
-        if(owned!=null)list.values.remove(owned);
-        boolean add=!existing&&!address.isEmpty();
-        if(add){var entry=new LinkedHashMap<String,Tag>();entry.put("name",new Tag(8,"WoidWatch · Frontier of God"));entry.put("ip",new Tag(8,address));list.values.add(0,new Tag(10,entry));}
+        boolean rename=owned!=null&&address.equals(previous);
+        if(rename&&label.equals(fields(owned).get("name")))return;
+        if(rename)fields(owned).put("name",label);
+        else if(owned!=null)list.values.remove(owned);
+        boolean add=!rename&&!existing&&!address.isEmpty();
+        if(add){var entry=new LinkedHashMap<String,Tag>();entry.put("name",label);entry.put("ip",new Tag(8,address));list.values.add(0,new Tag(10,entry));}
         if(owned!=null||add){
             Files.createDirectories(game);Path tmp=Files.createTempFile(game,"servers-",".tmp");
             try{try(var out=new DataOutputStream(Files.newOutputStream(tmp))){out.writeByte(10);out.writeUTF(name);write(out,root);}
@@ -61,6 +65,6 @@ final class ServerListFile {
                 Pack.move(tmp,f);
             }finally{Files.deleteIfExists(tmp);}
         }
-        Pack.write(marker,add?address:"");
+        Pack.write(marker,add||rename?address:"");
     }
 }

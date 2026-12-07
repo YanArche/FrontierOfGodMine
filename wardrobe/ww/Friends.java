@@ -17,11 +17,11 @@ final class Friends extends Hub {
     JsonObject state;boolean busy;int tab,page;
     String note="",draft="";
     EditBox nickname;
-    Friends(Screen previous){super(previous,"Друзья WoidWatch");}
+    Friends(Screen previous){super(previous,"Друзья VoidWatch");}
     @Override protected void init(){layout();if(state==null&&!busy&&Client.ticket!=null)request("view","");}
     private void request(String op,String target){
         if(busy)return;
-        if(!op.equals("view")&&!target.matches("[A-Za-z0-9_]{3,16}")){note="Введите ник WoidWatch (3–16 символов).";return;}
+        if(!op.equals("view")&&!target.matches("[A-Za-z0-9_]{3,16}")){note="Введите ник VoidWatch (3–16 символов).";return;}
         busy=true;note="Синхронизация…";
         var body=new JsonObject();body.addProperty("op",op);body.addProperty("target",target);
         Client.api("/desktop/social",body).whenComplete((result,error)->minecraft.execute(()->{
@@ -42,7 +42,7 @@ final class Friends extends Hub {
             var b=button(section.name,left+(i%2)*cell,26+(i/2)*20,cell-3,tab==i,()->{tab=choice;page=0;layout();});
             addRenderableWidget(b);
         }
-        nickname=new EditBox(font,left,69,available-142,18,Component.literal("Ник WoidWatch"));
+        nickname=new EditBox(font,left,69,available-142,18,Component.literal("Ник VoidWatch"));
         nickname.setHint(Component.literal("Ник игрока"));nickname.setMaxLength(16);nickname.setValue(draft);nickname.setResponder(s->draft=s);addRenderableWidget(nickname);
         control("Добавить",left+available-139,69,65,()->request("request",draft));
         control("Блокировать",left+available-72,69,72,()->request("block",draft));

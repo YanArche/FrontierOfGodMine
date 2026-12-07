@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 
 class Hub extends Screen {
     final Screen parent;
-    Hub(Screen parent){this(parent,"Менеджер WoidWatch");}
+    Hub(Screen parent){this(parent,"Менеджер VoidWatch");}
     Hub(Screen parent,String name){super(Component.literal(name));this.parent=parent;}
     static Button button(String text,int x,int y,int width,Runnable action){
         return button(text,x,y,width,false,action);

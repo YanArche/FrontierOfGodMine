@@ -116,7 +116,7 @@ final class DirectGame {
             catch(IOException|JsonParseException|IllegalStateException failure){missing=failure;}
         }
         if(local)throw new IOException("Для локальной игры нужны Minecraft 1.21.1, NeoForge 21.1.267 и их ресурсы.",missing);
-        log.accept("Установка Minecraft в хранилище WoidWatch…");
+        log.accept("Установка Minecraft в хранилище VoidWatch…");
         return installation(managed,false,log);
     }
 
@@ -167,7 +167,7 @@ final class DirectGame {
         var vars=Map.ofEntries(Map.entry("classpath",String.join(File.pathSeparator,cp)),Map.entry("library_directory",base.resolve("libraries").toString()),Map.entry("classpath_separator",File.pathSeparator),
             Map.entry("auth_player_name",identity.name()),Map.entry("auth_uuid",identity.uuid()),Map.entry("auth_access_token",identity.access()),Map.entry("auth_xuid",identity.xuid()),
             Map.entry("clientid",MinecraftAccount.clientId()),Map.entry("user_type","msa"),Map.entry("version_type","release"),Map.entry("version_name",Frontier.ID),Map.entry("game_directory",game.toString()),
-            Map.entry("assets_root",assets.toString()),Map.entry("assets_index_name",installation.assetsIndex()),Map.entry("natives_directory",natives.toString()),Map.entry("launcher_name","WoidWatch"),Map.entry("launcher_version",LauncherUpdates.VERSION));
+            Map.entry("assets_root",assets.toString()),Map.entry("assets_index_name",installation.assetsIndex()),Map.entry("natives_directory",natives.toString()),Map.entry("launcher_name","VoidWatch"),Map.entry("launcher_version",LauncherUpdates.VERSION));
         var jvm=new ArrayList<>(List.of("-Xmx"+LauncherSettings.memory(LauncherSettings.read())+"G","-Xms512M"));var args=new ArrayList<String>();
         for(var version:List.of(mc,neo)){var a=version.getAsJsonObject("arguments");arguments(jvm,a.getAsJsonArray("jvm"),vars);arguments(args,a.getAsJsonArray("game"),vars);}
         jvm.add("-Dcustomskinloader.ignorePatchFailure=true");
@@ -177,7 +177,7 @@ final class DirectGame {
             try{
                 var grant=AccountPanel.api(test,"/desktop/game-ticket",new JsonObject(),AccountPanel.token(test));
                 if(grant!=null){gameTicket=grant.get("ticket").getAsString();gameProfile=grant.get("profile").getAsString();}
-            }catch(Exception unavailable){log.accept("Сетевой вход WoidWatch пока недоступен");}
+            }catch(Exception unavailable){log.accept("Сетевой вход VoidWatch пока недоступен");}
         }
         if(gameTicket==null)args.add("--disableMultiplayer");
         else{

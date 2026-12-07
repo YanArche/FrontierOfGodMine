@@ -20,12 +20,12 @@ final class FriendsPanel extends JDialog {
         new Section("Блокировки","blocked","Разблокировать","unblock",null,null));
 
     FriendsPanel(JFrame owner){
-        super(owner,"Друзья WoidWatch",true);
+        super(owner,"Друзья VoidWatch",true);
         var scene=new Look.Scene();scene.setBorder(Look.pad(19,20));setContentPane(scene);
         var panel=Wardrobe.glass(new BorderLayout(0,12),235);listPage=panel;shell.add(panel);scene.add(shell);
         var header=Look.clear(new BorderLayout(0,8));panel.add(header,BorderLayout.NORTH);
         header.add(Look.label("Друзья",27,Look.PAPER,true),BorderLayout.NORTH);
-        var nick=new JTextField(16);var find=Look.clear(new BorderLayout(8,0));header.add(find);find.add(Look.field("Ник WoidWatch",nick));
+        var nick=new JTextField(16);var find=Look.clear(new BorderLayout(8,0));header.add(find);find.add(Look.field("Ник VoidWatch",nick));
         var actions=Look.clear(new FlowLayout(FlowLayout.LEFT,5,0));find.add(actions,BorderLayout.EAST);
         button(actions,"Добавить",true,()->send("request",nick.getText().strip()));
         button(actions,"Обновить",false,()->send("view",""));
@@ -55,7 +55,7 @@ final class FriendsPanel extends JDialog {
     void send(String op,String target){
         if(busy)return;
         if(!op.equals("view")&&!target.matches("[A-Za-z0-9_]{3,16}")){
-            status.setText("Введите ник WoidWatch из 3–16 символов.");return;
+            status.setText("Введите ник VoidWatch из 3–16 символов.");return;
         }
         busy=true;status.setText("Синхронизация…");
         new SwingWorker<JsonObject,Void>(){

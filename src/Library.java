@@ -31,13 +31,13 @@ final class Library {
         try{
             
             Look.defaults();
-            JFrame frame=new JFrame("WoidWatch Launcher "+LauncherUpdates.VERSION);frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            JFrame frame=new JFrame("VoidWatch Launcher "+LauncherUpdates.VERSION);frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setIconImages(java.util.List.of(16,24,32,48,64,128,256).stream().map(n->Look.EYE.getScaledInstance(n,n,Image.SCALE_SMOOTH)).toList());
             if(Taskbar.isTaskbarSupported()&&Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE))Taskbar.getTaskbar().setIconImage(Look.EYE);
             JPanel root=new JPanel(new BorderLayout(0,0));root.setBackground(Look.INK);
             JPanel side=new JPanel(new BorderLayout(0,12));side.setBackground(Look.INK);side.setPreferredSize(new Dimension(218,0));side.setBorder(Look.pad(18,16));root.add(side,BorderLayout.WEST);
             JPanel top=Look.clear(new BorderLayout(0,5));side.add(top,BorderLayout.NORTH);
-            JLabel brand=Look.label("  WoidWatch",21,Look.PAPER,true);brand.setIcon(new ImageIcon(Look.EYE.getScaledInstance(36,36,Image.SCALE_SMOOTH)));top.add(brand,BorderLayout.NORTH);
+            JLabel brand=Look.label("  VoidWatch",21,Look.PAPER,true);brand.setIcon(new ImageIcon(Look.EYE.getScaledInstance(36,36,Image.SCALE_SMOOTH)));top.add(brand,BorderLayout.NORTH);
             Avatar avatar=new Avatar();avatar.follow=LauncherSettings.motion(LauncherSettings.read());top.add(avatar,BorderLayout.CENTER);
             JButton account=Look.button("Аккаунт",false);top.add(account,BorderLayout.SOUTH);
             JPanel nav=Look.clear(new BorderLayout(0,9));side.add(nav,BorderLayout.CENTER);
@@ -57,7 +57,7 @@ final class Library {
                 catch(Exception failure){JOptionPane.showMessageDialog(frame,"Не удалось открыть Discord в браузере.");}
             });
             JPanel right=new JPanel(new BorderLayout(0,12));right.setBackground(new Color(19,29,35));right.setBorder(Look.pad(17,19));root.add(right);
-            JPanel bar=Look.clear(new BorderLayout());bar.add(Look.label("Библиотека",19,Look.PAPER,true),BorderLayout.WEST);JLabel updates=Look.label("WoidWatch   /   "+LauncherUpdates.VERSION,12,Look.MUTED,false);bar.add(footerActions,BorderLayout.EAST);bar.add(updates,BorderLayout.SOUTH);right.add(bar,BorderLayout.NORTH);
+            JPanel bar=Look.clear(new BorderLayout());bar.add(Look.label("Библиотека",19,Look.PAPER,true),BorderLayout.WEST);JLabel updates=Look.label("VoidWatch   /   "+LauncherUpdates.VERSION,12,Look.MUTED,false);bar.add(footerActions,BorderLayout.EAST);bar.add(updates,BorderLayout.SOUTH);right.add(bar,BorderLayout.NORTH);
             CardLayout cards=new CardLayout();JPanel pages=new JPanel(cards);pages.setOpaque(false);right.add(pages);
             Look.Scene scene=new Look.Scene();pages.add(scene,"library");scene.setBorder(Look.pad(28,34));
             JPanel intro=Look.clear(new GridLayout(0,1,0,0));intro.add(Look.label("MINECRAFT JAVA EDITION",12,Look.GOLD,true));
@@ -79,7 +79,7 @@ final class Library {
                 String nick=local.matches("[a-zA-Z0-9_]{1,16}")?local:"Player";boolean signed=false;
                 try{var me=AccountPanel.current(AccountPanel.test());if(me!=null){nick=me.get("name").getAsString();signed=true;}}catch(Exception ignored){}
                 String who=nick;boolean logged=signed;SwingUtilities.invokeLater(()->{player[0]=who;account.setText(logged?who+"   ·   Аккаунт":who+"   ·   Войти");avatar.load(dir,who);});
-            }catch(Exception ex){SwingUtilities.invokeLater(()->status.setText(ex.getMessage()));}},"WoidWatch profile").start();
+            }catch(Exception ex){SwingUtilities.invokeLater(()->status.setText(ex.getMessage()));}},"VoidWatch profile").start();
             refresh.run();user.run();
             Path rollback=LauncherUpdates.home().resolve("rollback.txt");if(Files.isRegularFile(rollback)){status.setText(Files.readString(rollback));Files.deleteIfExists(rollback);}
             account.addActionListener(e->{try{AccountPanel.open(frame,status);user.run();}catch(Exception ex){status.setText(ex.getMessage());}});

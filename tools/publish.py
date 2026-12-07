@@ -20,7 +20,7 @@ include_manifest="--launcher-manifest" in sys.argv[2:]
 if include_manifest and (not app_only or server_bundle):raise SystemExit("--launcher-manifest requires a launcher-only release")
 if app_only and not launcher:raise SystemExit('--app-only requires a launcher tag')
 if launcher:
-    details={'tag_name':tag,'name':'WoidWatch Launcher '+tag.removeprefix('launcher-v'),'draft':True,'target_commitish':'main','body':'Библиотека, импорт существующего Фронтира и подписанные обновления приложения. Полностью распакуйте архив Windows или macOS. Для перехода с 1.0.0 также доступен маленький архив Migration с инструкцией.'}
+    details={'tag_name':tag,'name':'VoidWatch Launcher '+tag.removeprefix('launcher-v'),'draft':True,'target_commitish':'main','body':'Библиотека, импорт существующего Фронтира и подписанные обновления приложения. Полностью распакуйте архив Windows или macOS. Для перехода с 1.0.0 также доступен маленький архив Migration с инструкцией.'}
     if app_only:details['body']='Подписанное обновление WoidWatch. Установленный лаунчер получает новую версию автоматически. Для первой установки используйте полный клиентский архив из выпуска launcher-v1.1.0.'
 else:
     details=None
@@ -31,7 +31,7 @@ if server_bundle:
 
 Скачайте Frontier-Server.zip и Frontier-Server.zip.sha256. Сверьте SHA-256 и распакуйте архив в D:/FrontierServer. Инструкция SERVER-DEPLOY.md лежит в архиве и приложена отдельно.
 
-Комплект включает NeoForge, Java 21, службу WoidWatch, регистрацию, игровые билеты, друзей, гардероб и сценарии ручного запуска и автозапуска. Перед первым запуском владелец подтверждает Minecraft EULA. Для подключения из интернета настройте отдельные маршруты аккаунтов и Minecraft по инструкции.
+Комплект включает NeoForge, Java 21, службу VoidWatch, регистрацию, игровые билеты, друзей, гардероб и сценарии ручного запуска и автозапуска. Перед первым запуском владелец подтверждает Minecraft EULA. Для подключения из интернета настройте отдельные маршруты аккаунтов и Minecraft по инструкции.
 
 woidwatch.jar — подписанное автообновление лаунчера 1.10.0. Существующая установка получит его через стабильный канал. Проверки на рабочем сервере, после перезагрузки и из двух разных сетей выполняются на ПК развёртывания."""
 if not release:release=api('/releases',details or {'tag_name':tag,'target_commitish':'main','name':'Frontier of God · '+tag,'draft':True,'body':'Распакуйте один архив для вашей платформы. Windows — WoidWatch.exe, macOS — WoidWatch Launcher.app, выделенный сервер Windows — Prepare-server.cmd для подготовки и Start-server.cmd для запуска.'})

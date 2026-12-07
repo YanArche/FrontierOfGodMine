@@ -3,7 +3,7 @@ import javax.swing.*;
 
 final class LauncherManager {
     static void open(JFrame owner,JButton settings,Runnable importPack){
-        var dialog=new JDialog(owner,"Менеджер WoidWatch",true);
+        var dialog=new JDialog(owner,"Менеджер VoidWatch",true);
         var panel=Look.dialog(dialog,"Менеджер","Настройки, файлы сборки и сервер сообщества.");
         var status=Look.label(" ",13,Look.GOLD,false);
         var configure=Look.button("Настройки лаунчера",false);

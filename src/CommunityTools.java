@@ -23,7 +23,7 @@ final class CommunityTools {
     }
 
     private CommunityTools(JFrame owner,boolean wallet){
-        dialog=new JDialog(owner,wallet?"Кошелёк · WoidWatch":"Багрепорты · WoidWatch",true);
+        dialog=new JDialog(owner,wallet?"Кошелёк · VoidWatch":"Багрепорты · VoidWatch",true);
         var tabs=new JTabbedPane();
         if(wallet)tabs.addTab("Баланс и операции",coins());
         else{
@@ -133,7 +133,7 @@ final class CommunityTools {
                 var index=Library.location().resolve(".frontier/index.json");
                 if(!Files.isRegularFile(index))index=Frontier.resources.resolve("index.json");
                 String version=Files.isRegularFile(index)?Pack.read(index).get("packVersion").getAsString():"не определена";
-                body.addProperty("version",version+" · WoidWatch "+LauncherUpdates.VERSION);
+                body.addProperty("version",version+" · VoidWatch "+LauncherUpdates.VERSION);
                 var images=new JsonArray();
                 for(var file:copy){
                     try(var input=Files.newInputStream(file.toPath())){

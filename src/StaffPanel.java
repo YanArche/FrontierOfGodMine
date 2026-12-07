@@ -13,7 +13,7 @@ final class StaffPanel {
     }
 
     static void open(JDialog owner){
-        var dialog=new JDialog(owner,"Управление аккаунтами WoidWatch",true);
+        var dialog=new JDialog(owner,"Управление аккаунтами VoidWatch",true);
         var panel=Look.dialog(dialog,"Управление аккаунтами","Роли, баланс и сохранённая игровая статистика");
         var status=Look.label("Загрузка…",13,Look.GOLD,false);
         var model=new DefaultTableModel(new String[]{"Игрок","Роль","Монеты","Активность","В игре","PvP"},0){

@@ -1,4 +1,4 @@
-"""Minecraft login proof backed by WoidWatch sessions."""
+"""Minecraft login proof backed by VoidWatch sessions."""
 import re
 import secrets
 import time
@@ -43,7 +43,7 @@ def install(app, database, digest):
                 WHERE game_tickets.token=? AND profile=? AND game_tickets.expires>? AND sessions.expires>?""",
                 (key,profile,now,now)).fetchone()
             if not row:
-                return jsonify(error="ForbiddenOperationException",errorMessage="WoidWatch session invalid"),403
+                return jsonify(error="ForbiddenOperationException",errorMessage="VoidWatch session invalid"),403
             db.execute("DELETE FROM game_joins WHERE expires<=?",(now,))
             db.execute("INSERT OR REPLACE INTO game_joins VALUES(?,?,?,?)",(challenge,row[0],key,now+45))
         return "",204

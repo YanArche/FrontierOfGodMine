@@ -5,7 +5,7 @@ license="All Rights Reserved"
 modId="frontier_economy"
 version="1.0.0"
 displayName="Frontier Economy Bridge"
-description="Server-authoritative play time and advancement rewards for WoidWatch"
+description="Server-authoritative play time and advancement rewards for VoidWatch"
 
 [[dependencies.frontier_economy]]
 modId="ftbquests"

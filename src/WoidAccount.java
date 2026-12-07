@@ -67,8 +67,8 @@ final class WoidAccount {
                 }
                 if(me==null)throw new IOException("Срок подтверждения истёк.");
             }
-            String name=me.get("name").getAsString();SwingUtilities.invokeLater(()->status.setText("Аккаунт WoidWatch: "+name));
-        }catch(Exception ex){SwingUtilities.invokeLater(()->JOptionPane.showMessageDialog(frame,"Вход недоступен. Проверьте подключение к "+ORIGIN+"\n"+ex.getClass().getSimpleName(),"WoidWatch",JOptionPane.INFORMATION_MESSAGE));}
+            String name=me.get("name").getAsString();SwingUtilities.invokeLater(()->status.setText("Аккаунт VoidWatch: "+name));
+        }catch(Exception ex){SwingUtilities.invokeLater(()->JOptionPane.showMessageDialog(frame,"Вход недоступен. Проверьте подключение к "+ORIGIN+"\n"+ex.getClass().getSimpleName(),"VoidWatch",JOptionPane.INFORMATION_MESSAGE));}
         finally{SwingUtilities.invokeLater(()->button.setEnabled(true));}}).start();
     }
 }

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="woid_brand" translatable="false">WoidWatch</string>
-  <string name="woid_wordmark" translatable="false">WOIDWATCH</string>
+  <string name="woid_brand" translatable="false">VoidWatch</string>
+  <string name="woid_wordmark" translatable="false">VOIDWATCH</string>
   <string name="woid_subtitle" translatable="false">Frontier of God · Minecraft Java 1.21.1</string>
   <string name="woid_hero_title" translatable="false">Frontier\nof God</string>
-  <string name="woid_home_eyebrow">МИР СООБЩЕСТВА WOIDWATCH</string>
+  <string name="woid_home_eyebrow">МИР СООБЩЕСТВА VOIDWATCH</string>
   <string name="woid_home_tagline">Свой сервер. Твой персонаж. Твои люди.</string>
   <string name="woid_play">Играть на Frontier</string>
   <string name="woid_home_play">Играть на Frontier →</string>

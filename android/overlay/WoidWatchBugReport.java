@@ -36,7 +36,7 @@ public final class WoidWatchBugReport {
     public static void open(LauncherActivity activity) {
         if(!WoidWatchApi.hasSession(activity)) {
             new AlertDialog.Builder(activity).setTitle("Багрепорт")
-                .setMessage("Войди в профиль WoidWatch, чтобы отправить отчёт и получить ответ.")
+                .setMessage("Войди в профиль VoidWatch, чтобы отправить отчёт и получить ответ.")
                 .setNegativeButton(android.R.string.cancel,null)
                 .setPositiveButton("Открыть профиль",(d,w)->activity.woidCommunity()).show();
             return;
@@ -211,7 +211,7 @@ public final class WoidWatchBugReport {
                 if(id>0){
                     dialog.dismiss();
                     new AlertDialog.Builder(activity).setTitle("Багрепорт #"+id+" отправлен")
-                        .setMessage("Команда WoidWatch увидит его в общей очереди.")
+                        .setMessage("Команда VoidWatch увидит его в общей очереди.")
                         .setPositiveButton(android.R.string.ok,null).show();
                 }else status.setText(message);
             });

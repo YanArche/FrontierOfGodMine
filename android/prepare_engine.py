@@ -1,4 +1,4 @@
-"""Prepare the pinned Amethyst source checkout for WoidWatch Android."""
+"""Prepare the pinned Amethyst source checkout for VoidWatch Android."""
 import argparse
 import json
 import shutil
@@ -68,7 +68,7 @@ def prepare(target, pack):
         android:id="@+id/woidwatch_library"
         android:layout_width="0dp"
         android:layout_height="48dp"
-        android:text="WoidWatch · Frontier of God"
+        android:text="VoidWatch · Frontier of God"
         android:textAllCaps="false"
         android:textColor="#92F0D2"
         android:backgroundTint="#243D43"
@@ -87,34 +87,34 @@ def prepare(target, pack):
         shutil.copyfile(brand/"fragment_launcher.xml",source/f"res/{mode}/fragment_launcher.xml")
     shutil.copyfile(brand/"woidwatch.xml",source/"res/values/woidwatch.xml")
     layout_text=layout.read_text(encoding="utf-8")
-    if 'android:visibility="gone"\n        android:text="WoidWatch' not in layout_text:
-        layout.write_text(layout_text.replace('android:text="WoidWatch', 'android:visibility="gone"\n        android:text="WoidWatch'),encoding="utf-8")
+    if 'android:visibility="gone"\n        android:text="VoidWatch' not in layout_text:
+        layout.write_text(layout_text.replace('android:text="VoidWatch', 'android:visibility="gone"\n        android:text="VoidWatch'),encoding="utf-8")
     import re
     for strings in (source/"res").glob("values*/strings.xml"):
         current=strings.read_text(encoding="utf-8")
         updated=re.sub(r'https://discord[.]gg/[^<"\s]+',"https://discord.gg/zsQffdzPwP",current)
         # Keep upstream identities in the embedded credits, not user-facing crashes and banners.
-        updated=updated.replace("Amethyst Foreground Service","WoidWatch Foreground Service").replace("Amethyst has unexpectedly crashed","WoidWatch has unexpectedly crashed")
-        updated=re.sub(r"(?i)pojav(?:launcher|lancher|luancher)","WoidWatch",updated)
+        updated=updated.replace("Amethyst Foreground Service","VoidWatch Foreground Service").replace("Amethyst has unexpectedly crashed","VoidWatch has unexpectedly crashed")
+        updated=re.sub(r"(?i)pojav(?:launcher|lancher|luancher)","VoidWatch",updated)
         for key in ("app_name","app_short_name","error_fatal","lazy_service_default_title"):
             updated=re.sub(r'(<string name="'+key+r'"[^>]*>)([^<]*)(</string>)',
-                lambda m:m.group(1)+m.group(2).replace("Amethyst","WoidWatch")+m.group(3),updated)
+                lambda m:m.group(1)+m.group(2).replace("Amethyst","VoidWatch")+m.group(3),updated)
         if current!=updated:strings.write_text(updated,encoding="utf-8")
     tools=package/"Tools.java"
     body=tools.read_text(encoding="utf-8")
-    body=body.replace('public static String APP_NAME = "Amethyst";','public static String APP_NAME = "WoidWatch";')
+    body=body.replace('public static String APP_NAME = "Amethyst";','public static String APP_NAME = "VoidWatch";')
     body=body.replace('public static final String URL_HOME = "https://wiki.angelauramc.dev";','public static final String URL_HOME = "https://discord.gg/zsQffdzPwP";')
     tools.write_text(body,encoding="utf-8")
     for rel in ("PojavApplication.java","MainActivity.java"):
         f=package/rel
         data=f.read_text(encoding="utf-8")
-        f.write_text(data.replace("Amethyst crash report","WoidWatch crash report")
-            .replace("Amethyst-Android does NOT support this mod","WoidWatch's Android runtime does not support this mod"),encoding="utf-8")
-    notices=["WoidWatch / Frontier of God — Android runtime notices",
+        f.write_text(data.replace("Amethyst crash report","VoidWatch crash report")
+            .replace("Amethyst-Android does NOT support this mod","VoidWatch's Android runtime does not support this mod"),encoding="utf-8")
+    notices=["VoidWatch / Frontier of God — Android runtime notices",
              "Amethyst Android, modified at source revision "+REV,
              "https://github.com/AngelAuraMC/Amethyst-Android",
              "PojavLauncher contributors and inherited runtime work, as credited by Amethyst.",
-             "WoidWatch changes provide a branded launcher, Frontier installer and project UI.",
+             "VoidWatch changes provide a branded launcher, Frontier installer and project UI.",
              "The bundled engine is not an affiliation or endorsement. Licenses follow.", ""]
     for part in ("", "MioLibPatcher","androidnsbypass"):
         where=target/part
@@ -148,8 +148,8 @@ def prepare(target, pack):
         .replace('versionName "1.1.8-android"', 'versionName "1.1.11-android"')
         .replace('versionName "1.1.10-android"', 'versionName "1.1.11-android"')
         .replace("versionName getVersionName()", 'versionName "1.1.11-android"')
-        .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')
-        .replace('resValue "string", "app_short_name", "Amethyst (Debug)"','resValue "string", "app_short_name", "WoidWatch"'),encoding="utf-8")
+        .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "VoidWatch Launcher"')
+        .replace('resValue "string", "app_short_name", "Amethyst (Debug)"','resValue "string", "app_short_name", "VoidWatch"'),encoding="utf-8")
     icons=source/"res/drawable-nodpi"
     icons.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(HERE.parent/"launcher/art/eye.png",icons/"woidwatch_icon.png")
@@ -178,13 +178,13 @@ def prepare(target, pack):
         'android:roundIcon="@mipmap/ic_launcher_round"','android:roundIcon="@drawable/woidwatch_icon"')
     edit(app/"build.gradle","abiFilters 'arm64-v8a'",
         '        minSdkVersion 26',"        minSdkVersion 26\n        ndk { abiFilters 'arm64-v8a' }")
-    edit(app/"build.gradle","WoidWatch 4G only",
+    edit(app/"build.gradle","VoidWatch 4G only",
         "            useLegacyPackaging = true",
         "            useLegacyPackaging = true\n"
-        "            // WoidWatch 4G only: AARs can still supply non-ARM64 libraries.\n"
+        "            // VoidWatch 4G only: AARs can still supply non-ARM64 libraries.\n"
         "            excludes += ['lib/armeabi/**', 'lib/armeabi-v7a/**', 'lib/x86/**', 'lib/x86_64/**', 'lib/mips/**', 'lib/mips64/**']")
-    edit(source/"AndroidManifest.xml",'android:label="WoidWatch Launcher"',
-        'android:label="@string/app_name"','android:label="WoidWatch Launcher"')
+    edit(source/"AndroidManifest.xml",'android:label="VoidWatch Launcher"',
+        'android:label="@string/app_name"','android:label="VoidWatch Launcher"')
     # The hidden legacy launcher button isn't present in landscape. The visible
     # play action already calls prepareOnly(), so remove the redundant mount
     # including from engine worktrees prepared with older overlays.
@@ -260,9 +260,9 @@ def prepare(target, pack):
     edit(package/"LauncherActivity.java","private boolean woidResolving;",
         '    public void woidPrimary() {\n        if(WoidWatchSetup.selectReadyProfile(this))woidwatchLaunchServer(null);\n        else WoidWatchSetup.prepareOnly(this);\n    }\n\n',
         '    private boolean woidResolving;\n    public void woidPrimary() {\n        if (woidResolving) return;\n        if (!WoidWatchApi.hasSession(this)) {\n            woidCommunity();\n            return;\n        }\n        if (!WoidWatchSetup.selectReadyProfile(this)) {\n            WoidWatchSetup.prepareOnly(this);\n            return;\n        }\n        woidResolving = true;\n        new Thread(() -> {\n            String address = null;\n            try { address = WoidWatchApi.community(this); }\n            catch (Exception unavailable) { /* No fallback to a different server. */ }\n            final String result = address;\n            runOnUiThread(() -> {\n                woidResolving = false;\n                if (isFinishing() || isDestroyed()) return;\n                if (result == null || result.isEmpty()) {\n                    android.widget.Toast.makeText(this, "Не удалось подключиться к Frontier. Попробуй ещё раз.", android.widget.Toast.LENGTH_LONG).show();\n                    return;\n                }\n                woidwatchLaunchServer(result);\n            });\n        }, "woid-community-launch").start();\n    }\n\n')
-    edit(package/"utils/JREUtils.java",'WoidWatch: start the heap small',
+    edit(package/"utils/JREUtils.java",'VoidWatch: start the heap small',
         '        userArgs.add("-Xms" + LauncherPreferences.PREF_RAM_ALLOCATION + "M");',
-        '        // WoidWatch: start the heap small on phones.\n        userArgs.add("-Xms512M");')
+        '        // VoidWatch: start the heap small on phones.\n        userArgs.add("-Xms512M");')
     edit(package/"LauncherActivity.java","boolean woidwatchAccount",
         "        if(mAccountSpinner.getSelectedAccount() == null){",
         "        boolean woidwatchAccount = WoidWatchSetup.handlesProfile(this, selectedProfile);\n"
@@ -333,7 +333,7 @@ def prepare(target, pack):
     edit(package / "prefs/LauncherPreferences.java", "WoidWatchDisplayDefaults.RENDER_PERCENT",
          'DEFAULT_PREF.getInt("resolutionRatio", findBestResolution(ctx, isDevicePowerful))/100f;',
          'DEFAULT_PREF.getInt("resolutionRatio", net.kdt.pojavlaunch.WoidWatchDisplayDefaults.RENDER_PERCENT)/100f;')
-    print(f"WoidWatch overlay applied to {rev}")
+    print(f"VoidWatch overlay applied to {rev}")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

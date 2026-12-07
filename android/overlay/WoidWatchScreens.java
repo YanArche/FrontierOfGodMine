@@ -41,7 +41,7 @@ public final class WoidWatchScreens {
         int inset=sizes.dialogInset();
         LinearLayout root=column();root.setPadding(dp(inset),dp(inset),dp(inset),dp(inset));
         root.setBackground(surface(BASE,LINE,22));
-        TextView heading=label("WOIDWATCH",14,MINT,true);
+        TextView heading=label("VOIDWATCH",14,MINT,true);
         heading.setLetterSpacing(.11f);root.addView(heading);
         HorizontalScrollView strip=new HorizontalScrollView(activity);strip.setHorizontalScrollBarEnabled(false);
         tabs=new LinearLayout(activity);strip.addView(tabs);root.addView(strip);
@@ -168,10 +168,10 @@ public final class WoidWatchScreens {
     private void account(){
         body.addView(label("Один аккаунт для игры, друзей и гардероба.",15,MUTED,false));
         TextView identity=label("",15,MINT,true);body.addView(identity);
-        EditText nick=field("Ник WoidWatch",false), password=field("Пароль",true), invite=field("Приглашение для регистрации",false);
+        EditText nick=field("Ник VoidWatch",false), password=field("Пароль",true), invite=field("Приглашение для регистрации",false);
         button(body,"Войти",true,()->authenticate(nick,password,invite,false));
         button(body,"Зарегистрироваться",false,()->authenticate(nick,password,invite,true));
-        button(body,"Проверить обновление WoidWatch",false,this::update);
+        button(body,"Проверить обновление VoidWatch",false,this::update);
         button(body,"Выйти",false,()->perform(()->{
             String token=WoidWatchApi.token(activity);
             try{if(!token.isEmpty())WoidWatchApi.request("/desktop/logout",new JSONObject(),token);}
@@ -201,7 +201,7 @@ public final class WoidWatchScreens {
             if(apk.isEmpty()){setStatus("Новых обновлений нет.");return;}
             button(body,"Установить проверенное обновление",true,()->{
                 if(!WoidWatchUpdates.install(activity,new java.io.File(apk)))
-                    setStatus("Разрешите установку из WoidWatch и нажмите кнопку ещё раз.");
+                    setStatus("Разрешите установку из VoidWatch и нажмите кнопку ещё раз.");
             });
             setStatus("Обновление готово к установке.");
         });
@@ -313,7 +313,7 @@ public final class WoidWatchScreens {
             panel.addView(row);
         }
         body.addView(label("Добавить друга",17,PAPER,true));
-        EditText nick=field("Ник WoidWatch",false);
+        EditText nick=field("Ник VoidWatch",false);
         LinearLayout row=new LinearLayout(activity);
         fillAction(row,"Отправить заявку",true,()->social("request",nick.getText().toString().trim()));
         fillAction(row,"Обновить",false,()->show(FRIENDS));
@@ -325,7 +325,7 @@ public final class WoidWatchScreens {
         groups(data,"blocked","Блокировки","Разблокировать","unblock",null,null);
     }
     private void social(String op,String target){
-        if(!WoidWatchSocial.validName(target)){setStatus("Введите ник WoidWatch из 3–16 символов.");return;}
+        if(!WoidWatchSocial.validName(target)){setStatus("Введите ник VoidWatch из 3–16 символов.");return;}
         load(WoidWatchSocial.ROUTE,action(op,"target",target),data->showFriends(data));
     }
     private void showFriends(JSONObject data)throws Exception{
@@ -386,7 +386,7 @@ public final class WoidWatchScreens {
         load(WoidWatchSocial.profilePath(name),null,data->{
             android.graphics.Bitmap bitmap=head(data.optString("skin"));
             if(bitmap!=null){face.setImageBitmap(bitmap);face.setVisibility(View.VISIBLE);}
-            detail.setText(bitmap!=null?"Скин WoidWatch":data.optBoolean("member")?"Свой скин ещё не загружен.":"Скин недоступен.");
+            detail.setText(bitmap!=null?"Скин VoidWatch":data.optBoolean("member")?"Свой скин ещё не загружен.":"Скин недоступен.");
         },()->detail.setText("Скин недоступен."));
     }
     private void confirmSocial(String title,String label,String op,String name){

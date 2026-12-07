@@ -8,7 +8,7 @@ final class WoidWatchSocial {
     private WoidWatchSocial(){}
     static boolean validName(String name){return name!=null&&name.matches("[A-Za-z0-9_]{3,16}");}
     static String profilePath(String name){
-        if(!validName(name))throw new IllegalArgumentException("Invalid WoidWatch name");
+        if(!validName(name))throw new IllegalArgumentException("Invalid VoidWatch name");
         return "/wardrobe/player/"+name;
     }
     private static boolean whitespace(int c){

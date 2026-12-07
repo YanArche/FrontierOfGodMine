@@ -4,7 +4,7 @@ license="All Rights Reserved"
 [[mods]]
 modId="woidwatch_android_controls"
 version="1.0.2"
-displayName="WoidWatch Android Controls"
+displayName="VoidWatch Android Controls"
 displayTest="IGNORE_ALL_VERSION"
 [[mixins]]
 config="woidwatch_android_controls.mixins.json"

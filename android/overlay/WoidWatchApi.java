@@ -58,7 +58,7 @@ public final class WoidWatchApi {
             int status=connection.getResponseCode();
             if(url.equals(ORIGIN+WoidWatchSocial.ROUTE)&&status==403)throw new IOException("Чат доступен только между друзьями.");
             if(url.equals(ORIGIN+WoidWatchSocial.ROUTE)&&status==404)throw new IOException("Игрок не найден.");
-            if(status!=200)throw new IOException(status==401?"Сессия недействительна или неверный пароль.":status==503?"Служба WoidWatch ещё не запущена.":"WoidWatch вернул HTTP "+status+".");
+            if(status!=200)throw new IOException(status==401?"Сессия недействительна или неверный пароль.":status==503?"Служба VoidWatch ещё не запущена.":"VoidWatch вернул HTTP "+status+".");
             try(InputStream in=connection.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
                 int limit=url.equals(ORIGIN+WoidWatchSocial.ROUTE)&&body!=null&&
                     ("messages".equals(body.optString("op"))||"message".equals(body.optString("op")))
@@ -96,7 +96,7 @@ public final class WoidWatchApi {
         if(!previous.isEmpty())jvm.add("-Dwoidwatch.community.previous="+previous);
         String token=token(context);
         if(token.isEmpty()){
-            if(upstream==null)throw new IOException("Войдите в WoidWatch или выберите аккаунт лаунчера.");
+            if(upstream==null)throw new IOException("Войдите в VoidWatch или выберите аккаунт лаунчера.");
             return upstream;
         }
         JSONObject grant=request("/desktop/game-ticket",new JSONObject(),token);

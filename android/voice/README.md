@@ -8,4 +8,4 @@ Build with a Java 21+ JDK, the pack's Sponge Mixin jar and an engine LWJGL OpenA
 
     python android/voice/build.py --jdk-bin <bin> --mixin <mixin-jar> --lwjgl-openal <lwjgl-openal-jar> --out <woidwatch-android-voice-1.0.0.jar>
 
-The Android pack lists the resulting sidecar only for the matching voicechat-neoforge-1.21.1-2.6.22.jar. Before release, use the actual phone to confirm the permission request, real microphone test level, push-to-talk, and receive audio with a consenting second player. Check the phone's global microphone toggle and unmute only WoidWatch if playback was muted for testing.
+The Android pack lists the resulting sidecar only for the matching voicechat-neoforge-1.21.1-2.6.22.jar. Before release, use the actual phone to confirm the permission request, real microphone test level, push-to-talk, and receive audio with a consenting second player. Check the phone's global microphone toggle and unmute only VoidWatch if playback was muted for testing.

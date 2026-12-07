@@ -32,7 +32,7 @@ def build(base, jar, expected, ptt_mixin, out):
         raise ValueError('Unexpected PTT-sidecar hash or size')
     with zipfile.ZipFile(jar) as c:
         config=json.loads(c.read('woidwatch_android_controls.mixins.json'))
-        required=CONTROLS|{ptt_mixin}
+        required=CONTROLS|{ptt_mixin,'FitAndroidContainerWindowMixin','FitAndroidContainerTransitionMixin','ContainerDimensionsAccessor'}
         if not required<=set(config['client']) or c.testzip() is not None:
             raise ValueError('Existing controls or PTT mixin is absent/corrupt')
         for cls in required:
@@ -57,6 +57,7 @@ def build(base, jar, expected, ptt_mixin, out):
             }
             mark.update(baseRevision=BASE_REV,sourceRevision=rev,managedUpdates=recent,upgradePlans={
                 BASE_REV:recent,
+                '4f80062b1e5fe27b5e5acbb5bb65ec1d66c5758e':{KEY:{'old':'b80788bc51def4c6024c2bf7187eefdb76c71874291a19f2123eebff962e6e6f','new':expected}},
                 'd8743d24aed3fed3aad614c1261f6ad18ee2cabd':previous,
                 '95f4caf86f17e74e18ffd61d3470443d7e3b9fa6':integrated,
                 '043ab5808bd3af52ba68f61185bdc7bc0cac92f7':early,

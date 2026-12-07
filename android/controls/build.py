@@ -30,8 +30,8 @@ def build(jdk_bin, libraries, output):
         args = ["-proc:none", "--release", "21", "-encoding", "UTF-8", "-cp",
                 os.pathsep.join(map(str,lib)), "-d", str(classes),
                 *map(str, sorted((HERE/"src").rglob("*.java"))),
-                str(HERE.parent/"gui/ww/android/gui/GameGuiScale.java"),
-                str(HERE.parent/"gui/mixin/MinecraftGuiScaleMixin.java")]
+                *map(str, sorted((HERE.parent/"gui/ww/android/gui").glob("*.java"))),
+                *map(str, sorted((HERE.parent/"gui/mixin").glob("*.java")))]
         argv = tmp/"javac.args"
         argv.write_text("\n".join('"'+arg.replace("\\","/")+'"' for arg in args),encoding="utf-8")
         subprocess.run([str(javac),"@"+str(argv)],check=True)

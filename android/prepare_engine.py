@@ -141,6 +141,7 @@ def prepare(target, pack):
         .replace("versionCode 10000011\n","versionCode 10000012\n")
         .replace("versionCode 10000012\n","versionCode 10000013\n")
         .replace("versionCode 10000013\n","versionCode 10000014\n")
+        .replace("versionCode 10000014\n","versionCode 10000015\n")
         .replace('versionName "1.1.8-android"', 'versionName "1.1.9-android"')
         .replace("versionName getVersionName()", 'versionName "1.1.9-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')

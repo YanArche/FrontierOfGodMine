@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.*;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -26,10 +27,13 @@ final class WoidWatchAvatarView extends View {
     private final Bitmap skin;
     private Bitmap cape;
     private final boolean slim;
-    private float yaw=-24,lastX,centerX,centerY,scale;
+    private float yaw=-24,lastX,downX,downY,centerX,centerY,scale;
+    private final int touchSlop;
+    private boolean rotating;
     WoidWatchAvatarView(Context context,Bitmap skin) {
         super(context);
         slim=isSlim(skin);
+        touchSlop=ViewConfiguration.get(context).getScaledTouchSlop();
         // Keep the 64x64 atlas pixel art crisp on hardware canvases that
         // interpolate transformed bitmaps regardless of the native filter flag.
         this.skin=Bitmap.createScaledBitmap(skin,64*TEXEL_SCALE,64*TEXEL_SCALE,false);
@@ -51,12 +55,23 @@ final class WoidWatchAvatarView extends View {
     @Override public boolean onTouchEvent(MotionEvent event) {
         switch(event.getActionMasked()){
             case MotionEvent.ACTION_DOWN:
-                lastX=event.getX();getParent().requestDisallowInterceptTouchEvent(true);return true;
+                rotating=false;downX=lastX=event.getX();downY=event.getY();return true;
             case MotionEvent.ACTION_MOVE:
-                yaw=(yaw+(event.getX()-lastX)*.55f)%360;lastX=event.getX();postInvalidateOnAnimation();return true;
+                float x=event.getX();
+                float dx=Math.abs(x-downX),dy=Math.abs(event.getY()-downY);
+                if(!rotating&&dx>=touchSlop&&dx>dy){
+                    rotating=true;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                if(rotating){
+                    yaw=(yaw+(x-lastX)*.55f)%360;
+                    lastX=x;postInvalidateOnAnimation();
+                }
+                return true;
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
-                getParent().requestDisallowInterceptTouchEvent(false);return true;
+                if(rotating)getParent().requestDisallowInterceptTouchEvent(false);
+                rotating=false;return true;
             default:return true;
         }
     }

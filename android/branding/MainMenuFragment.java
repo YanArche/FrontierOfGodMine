@@ -9,9 +9,12 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.ScrollView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,6 +27,7 @@ import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.WoidWatchScreens;
+import net.kdt.pojavlaunch.WoidWatchUiMetrics;
 
 public final class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
@@ -44,11 +48,12 @@ public final class MainMenuFragment extends Fragment {
         return shape;
     }
 
-    private void style(Button button,int fill,int edge,int color,float size,boolean primary,float radius){
+    private void style(Button button,int fill,int edge,int color,float size,int minHeight,boolean primary,float radius){
         button.setAllCaps(false);
         button.setLetterSpacing(0);
         button.setTextColor(color);
         button.setTextSize(size);
+        button.setMinHeight(dp(minHeight));button.setMinimumHeight(dp(minHeight));
         button.setTypeface(Typeface.create("sans-serif-medium",primary?Typeface.BOLD:Typeface.NORMAL));
         button.setBackgroundTintList(null);
         button.setStateListAnimator(null);
@@ -85,6 +90,9 @@ public final class MainMenuFragment extends Fragment {
             art.setImageDrawable(Drawable.createFromStream(in,null));
         }catch(IOException ignored){}
         View column=view.findViewById(R.id.woid_home_column);
+        Button play=view.findViewById(R.id.play_button);
+        WoidWatchUiMetrics[] current={WoidWatchUiMetrics.forWindowHeight(getResources().getConfiguration().screenHeightDp)};
+        applyMetrics(view,play,current[0]);
         view.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             if(r-l<=0||b-t<=0)return;
             int width=Math.min(r-l,dp(520));
@@ -92,19 +100,15 @@ public final class MainMenuFragment extends Fragment {
                 column.getLayoutParams().width=width;
                 column.requestLayout();
             }
-            // In short landscape windows content stays usable by scrolling.
-            int min=b-t<dp(410)?260:320;
-            int height=Math.max(dp(min),Math.min(dp(430),Math.round((b-t)*.62f)));
-            if(hero.getMinimumHeight()!=height)hero.setMinimumHeight(height);
+            int heightDp=Math.round((b-t)/getResources().getDisplayMetrics().density);
+            WoidWatchUiMetrics next=WoidWatchUiMetrics.forWindowHeight(heightDp);
+            int minHeight=dp(next.heroMinimum(heightDp));
+            if(hero.getMinimumHeight()!=minHeight)hero.setMinimumHeight(minHeight);
+            if(next!=current[0]){
+                current[0]=next;
+                v.post(()->{if(v.isAttachedToWindow()&&next==current[0])applyMetrics(v,play,next);});
+            }
         });
-        style(view.findViewById(R.id.woid_profile),PANEL,LINE,INK,14,false,22);
-        style(view.findViewById(R.id.play_button),MINT,0,0xff152019,15,true,14);
-        style(view.findViewById(R.id.woid_controls),0xff231b30,LINE,INK,14,false,13);
-        style(view.findViewById(R.id.woid_discord),BASE,LINE,SUB,12,false,13);
-        style(view.findViewById(R.id.woid_licenses),BASE,LINE,SUB,12,false,13);
-        style(view.findViewById(R.id.woid_nav_home),0xff292134,0,MINT,12,false,13);
-        style(view.findViewById(R.id.woid_nav_wardrobe),0xff15101e,0,SUB,12,false,13);
-        style(view.findViewById(R.id.woid_nav_friends),0xff15101e,0,SUB,12,false,13);
         view.findViewById(R.id.woid_nav_home).setSelected(true);
         view.findViewById(R.id.woid_controls_card).setBackground(rounded(PANEL,LINE,17));
 
@@ -140,6 +144,36 @@ public final class MainMenuFragment extends Fragment {
             new AlertDialog.Builder(app).setTitle(R.string.woid_licenses).setView(scroll)
                 .setPositiveButton(android.R.string.ok,null).show();
         });
+    }
+
+    private void applyMetrics(View root,Button play,WoidWatchUiMetrics sizes){
+        FrameLayout heroSlot=root.findViewById(R.id.woid_hero_play_slot);
+        FrameLayout compactSlot=root.findViewById(R.id.woid_compact_play_slot);
+        FrameLayout destination=sizes.compact()?compactSlot:heroSlot;
+        if(play.getParent()!=destination){
+            ((ViewGroup)play.getParent()).removeView(play);
+            destination.addView(play,new FrameLayout.LayoutParams(-1,-2));
+        }
+        heroSlot.setVisibility(sizes.compact()?View.GONE:View.VISIBLE);
+        compactSlot.setVisibility(sizes.compact()?View.VISIBLE:View.GONE);
+
+        View icon=root.findViewById(R.id.woid_brand_icon);
+        ViewGroup.LayoutParams iconSize=icon.getLayoutParams();
+        iconSize.width=iconSize.height=dp(sizes.brandIcon);icon.setLayoutParams(iconSize);
+        ((TextView)root.findViewById(R.id.woid_wordmark_text)).setTextSize(sizes.brandText);
+        ((TextView)root.findViewById(R.id.woid_hero_title)).setTextSize(sizes.heroTitle);
+        ((TextView)root.findViewById(R.id.woid_eyebrow)).setTextSize(sizes.eyebrowText);
+        ((TextView)root.findViewById(R.id.woid_tagline)).setTextSize(sizes.taglineText);
+        ((TextView)root.findViewById(R.id.woid_controls_title)).setTextSize(sizes.controlsTitle);
+        ((TextView)root.findViewById(R.id.woid_controls_description)).setTextSize(sizes.controlsDescription);
+        style(root.findViewById(R.id.woid_profile),PANEL,LINE,INK,sizes.secondaryText,sizes.secondaryHeight,false,22);
+        style(play,MINT,0,0xff152019,sizes.playText,sizes.playHeight,true,14);
+        style(root.findViewById(R.id.woid_controls),0xff231b30,LINE,INK,sizes.secondaryText,sizes.secondaryHeight,false,13);
+        style(root.findViewById(R.id.woid_discord),BASE,LINE,SUB,sizes.footText,sizes.footHeight,false,13);
+        style(root.findViewById(R.id.woid_licenses),BASE,LINE,SUB,sizes.footText,sizes.footHeight,false,13);
+        style(root.findViewById(R.id.woid_nav_home),0xff292134,0,MINT,sizes.navText,sizes.navHeight,false,13);
+        style(root.findViewById(R.id.woid_nav_wardrobe),0xff15101e,0,SUB,sizes.navText,sizes.navHeight,false,13);
+        style(root.findViewById(R.id.woid_nav_friends),0xff15101e,0,SUB,sizes.navText,sizes.navHeight,false,13);
     }
 
     @Override public void onDestroyView(){

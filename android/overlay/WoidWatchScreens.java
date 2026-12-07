@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
+import android.view.View;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.text.InputType;
@@ -20,6 +21,7 @@ public final class WoidWatchScreens {
     private static final int ACCOUNT=0, WARDROBE=1, FRIENDS=2;
     private final LauncherActivity activity;
     private final Dialog dialog;
+    private final WoidWatchUiMetrics sizes;
     private final LinearLayout body, tabs;
     private final TextView status;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
@@ -31,7 +33,10 @@ public final class WoidWatchScreens {
     public static void openFriends(LauncherActivity activity){new WoidWatchScreens(activity,FRIENDS);}
     private WoidWatchScreens(LauncherActivity activity,int initialPage){
         this.activity=activity;dialog=new Dialog(activity);
-        LinearLayout root=column();root.setPadding(dp(16),dp(16),dp(16),dp(14));
+        android.content.res.Configuration config=activity.getResources().getConfiguration();
+        sizes=WoidWatchUiMetrics.forWindowHeight(config.screenHeightDp);
+        int inset=sizes.dialogInset();
+        LinearLayout root=column();root.setPadding(dp(inset),dp(inset),dp(inset),dp(inset));
         root.setBackground(surface(BASE,LINE,22));
         TextView heading=label("WOIDWATCH",14,MINT,true);
         heading.setLetterSpacing(.11f);root.addView(heading);
@@ -40,19 +45,23 @@ public final class WoidWatchScreens {
         ScrollView scroll=new ScrollView(activity);body=column();
         scroll.setFillViewport(true);body.setPadding(0,dp(6),0,dp(8));scroll.addView(body);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
-        status=label("",13,MUTED,false);root.addView(status);
+        status=label("",13,MUTED,false);status.setVisibility(View.GONE);
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        root.addView(status);
         button(root,"Закрыть",false,dialog::dismiss);
         dialog.setContentView(root);dialog.setOnDismissListener(d->worker.shutdown());
         dialog.show();
-        int screen=activity.getResources().getDisplayMetrics().heightPixels;
+        android.util.DisplayMetrics display=activity.getResources().getDisplayMetrics();
+        int width=config.screenWidthDp>0?dp(config.screenWidthDp):display.widthPixels;
+        int height=config.screenHeightDp>0?dp(config.screenHeightDp):display.heightPixels;
         dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        dialog.getWindow().setLayout(Math.min(dp(520),activity.getResources().getDisplayMetrics().widthPixels-dp(16)),Math.min(dp(700),screen-dp(36)));
+        dialog.getWindow().setLayout(Math.min(dp(520),width-dp(16)),Math.min(dp(sizes.dialogMaxHeight),height-dp(12)));
         show(initialPage);
     }
     private int dp(int n){return Math.round(n*activity.getResources().getDisplayMetrics().density);}
     private LinearLayout column(){LinearLayout layout=new LinearLayout(activity);layout.setOrientation(1);return layout;}
     private TextView label(String text,int size,int color,boolean bold){
-        TextView view=new TextView(activity);view.setText(text);view.setTextSize(size);view.setTextColor(color);
+        TextView view=new TextView(activity);view.setText(text);view.setTextSize(sizes.detailText(size));view.setTextColor(color);
         if(bold)view.setTypeface(Typeface.DEFAULT_BOLD);
         view.setPadding(0,dp(8),0,dp(6));return view;
     }
@@ -62,8 +71,8 @@ public final class WoidWatchScreens {
     }
     private void button(LinearLayout target,String text,boolean selected,Runnable action){
         Button button=new Button(activity);button.setAllCaps(false);button.setText(text);
-        button.setTextColor(selected?0xff152019:PAPER);button.setTextSize(14);
-        button.setMinHeight(dp(48));button.setMinimumHeight(dp(48));button.setMinWidth(0);
+        button.setTextColor(selected?0xff152019:PAPER);button.setTextSize(sizes.secondaryText);
+        button.setMinHeight(dp(sizes.secondaryHeight));button.setMinimumHeight(dp(sizes.secondaryHeight));button.setMinWidth(0);
         button.setStateListAnimator(null);button.setBackgroundTintList(null);
         button.setPadding(dp(9),dp(8),dp(9),dp(8));
         button.setBackground(new RippleDrawable(ColorStateList.valueOf(selected?0x2a132219:0x26bdffd9),
@@ -76,12 +85,17 @@ public final class WoidWatchScreens {
     }
     private EditText field(String hint,boolean password){
         EditText field=new EditText(activity);field.setSingleLine(true);field.setHint(hint);
+        field.setTextSize(sizes.detailText(16));field.setMinHeight(dp(sizes.secondaryHeight));
         field.setTextColor(PAPER);field.setHintTextColor(MUTED);field.setBackgroundTintList(ColorStateList.valueOf(MINT));
         if(password)field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
         body.addView(field);return field;
     }
+    private void setStatus(CharSequence message){
+        status.setText(message);
+        status.setVisibility(message==null||message.length()==0?View.GONE:View.VISIBLE);
+    }
     private void show(int page){
-        generation++;tabs.removeAllViews();body.removeAllViews();status.setText("");
+        generation++;tabs.removeAllViews();body.removeAllViews();setStatus("");
         String[] names={"Аккаунт","Гардероб","Друзья"};
         for(int i=0;i<names.length;i++){int next=i;button(tabs,names[i],i==page,()->show(next));}
         body.addView(label(names[page],26,PAPER,true));
@@ -117,16 +131,16 @@ public final class WoidWatchScreens {
         },this::wardrobe);
     }
     private void perform(Work task,Done callback){
-        int expected=generation;status.setText("Синхронизация…");
+        int expected=generation;setStatus("Синхронизация…");
         worker.execute(()->{
             try{
                 JSONObject data=task.run();
                 activity.runOnUiThread(()->{
                     if(!dialog.isShowing()||generation!=expected)return;
-                    try{status.setText("");callback.result(data);}catch(Exception error){status.setText(error.getMessage());}
+                    try{setStatus("");callback.result(data);}catch(Exception error){setStatus(error.getMessage());}
                 });
             }catch(Exception error){
-                activity.runOnUiThread(()->{if(dialog.isShowing()&&generation==expected)status.setText(error.getMessage()==null?"Служба недоступна.":error.getMessage());});
+                activity.runOnUiThread(()->{if(dialog.isShowing()&&generation==expected)setStatus(error.getMessage()==null?"Служба недоступна.":error.getMessage());});
             }
         });
     }
@@ -173,12 +187,12 @@ public final class WoidWatchScreens {
             return new JSONObject().put("apk",file==null?"":file.getAbsolutePath());
         },result->{
             String apk=result.getString("apk");
-            if(apk.isEmpty()){status.setText("Новых обновлений нет.");return;}
+            if(apk.isEmpty()){setStatus("Новых обновлений нет.");return;}
             button(body,"Установить проверенное обновление",true,()->{
                 if(!WoidWatchUpdates.install(activity,new java.io.File(apk)))
-                    status.setText("Разрешите установку из WoidWatch и нажмите кнопку ещё раз.");
+                    setStatus("Разрешите установку из WoidWatch и нажмите кнопку ещё раз.");
             });
-            status.setText("Обновление готово к установке.");
+            setStatus("Обновление готово к установке.");
         });
     }
     private void wardrobe(JSONObject data)throws Exception{
@@ -198,7 +212,7 @@ public final class WoidWatchScreens {
         final TextView previewBanner=label("Надетый образ",13,MINT,true);
         if(model!=null){
             body.addView(label("Поверни модель, чтобы осмотреть образ со всех сторон.",14,MUTED,false));
-            body.addView(model,new LinearLayout.LayoutParams(-1,dp(245)));
+            body.addView(model,new LinearLayout.LayoutParams(-1,dp(sizes.previewHeight)));
             model.showCape(equippedCape,false);
             LinearLayout angles=new LinearLayout(activity);
             angles.setGravity(Gravity.CENTER_HORIZONTAL);

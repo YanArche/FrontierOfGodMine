@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import zipfile
 from pathlib import Path
+from prepare_voice import apply_voice
 
 HERE=Path(__file__).resolve().parent
 UPSTREAM="https://github.com/AngelAuraMC/Amethyst-Android.git"
@@ -290,6 +291,7 @@ def prepare(target, pack):
         edit(bypass,'ndkVersion = "27.3.13750724"',
             "    compileSdk {\n        version = release(36) {\n            minorApiLevel = 1\n        }\n    }",
             '    compileSdk = 37\n    ndkVersion = "27.3.13750724"')
+    apply_voice(source, edit)
     print(f"WoidWatch overlay applied to {rev}")
 
 if __name__=="__main__":

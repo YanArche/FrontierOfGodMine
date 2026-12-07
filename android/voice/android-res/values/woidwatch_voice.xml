@@ -1,0 +1,11 @@
+<resources>
+    <string name="woid_voice_title">Voice chat and microphone</string>
+    <string name="woid_voice_explanation">Allow the microphone to talk through Simple Voice Chat in Minecraft. It is optional. We recommend push-to-talk so that your voice is sent only while you hold the talk key.</string>
+    <string name="woid_voice_opt_in">Allow microphone</string>
+    <string name="woid_voice_minecraft">Voice chat menu (V)</string>
+    <string name="woid_voice_android_settings">Android permissions</string>
+    <string name="woid_voice_ready">Microphone permission is on. Open Simple Voice Chat to select the default microphone and test it. If Minecraft tried to open the microphone before permission was given, restart the game.</string>
+    <string name="woid_voice_granted">Microphone allowed. Restart Minecraft if the mod has already tried to open the microphone.</string>
+    <string name="woid_voice_denied">Microphone not allowed. You can enable it later under Android app permissions.</string>
+    <string name="woid_voice_launcher_summary">Optional microphone permission for Simple Voice Chat in Minecraft.</string>
+</resources>

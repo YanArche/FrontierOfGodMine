@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ww.android.voice.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["AndroidOpenALCaptureMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

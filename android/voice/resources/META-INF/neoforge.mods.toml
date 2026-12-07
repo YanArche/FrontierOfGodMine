@@ -1,0 +1,16 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="woidwatch_android_voice"
+version="1.0.0"
+displayName="WoidWatch Android Voice"
+displayTest="IGNORE_ALL_VERSION"
+[[mixins]]
+config="woidwatch_android_voice.mixins.json"
+[[dependencies.woidwatch_android_voice]]
+modId="voicechat"
+type="required"
+versionRange="[1.21.1-2.6.22]"
+ordering="AFTER"
+side="CLIENT"

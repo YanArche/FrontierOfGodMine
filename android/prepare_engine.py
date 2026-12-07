@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 from prepare_voice import apply_voice
 from prepare_controls import apply_controls
+from prepare_gui import apply_gui
 
 HERE=Path(__file__).resolve().parent
 UPSTREAM="https://github.com/AngelAuraMC/Amethyst-Android.git"
@@ -131,6 +132,7 @@ def prepare(target, pack):
         .replace("versionCode 10000007\n","versionCode 10000008\n")
         .replace("versionCode 10000008\n","versionCode 10000009\n")
         .replace("versionCode 10000009\n","versionCode 10000010\n")
+        .replace("versionCode 10000010\n","versionCode 10000011\n")
         .replace('versionName "1.1.8-android"', 'versionName "1.1.9-android"')
         .replace("versionName getVersionName()", 'versionName "1.1.9-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')
@@ -297,6 +299,7 @@ def prepare(target, pack):
             '    compileSdk = 37\n    ndkVersion = "27.3.13750724"')
     apply_voice(source, edit)
     apply_controls(source, edit)
+    apply_gui(source, edit)
     print(f"WoidWatch overlay applied to {rev}")
 
 if __name__=="__main__":

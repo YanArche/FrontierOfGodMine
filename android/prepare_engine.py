@@ -178,14 +178,41 @@ def prepare(target, pack):
     private final ExtraListener<Boolean> mLaunchGameListener""")
     edit(package/"LauncherActivity.java","public void woidPrimary()",
         "    private WoidWatchScreens woidwatchSkinTarget;",
-        """    public void woidPrimary() {
-        if(WoidWatchSetup.selectReadyProfile(this))woidwatchLaunchServer(null);
-        else WoidWatchSetup.prepareOnly(this);
+        """    private boolean woidResolving;
+    public void woidPrimary() {
+        if (woidResolving) return;
+        if (!WoidWatchApi.hasSession(this)) {
+            woidCommunity();
+            return;
+        }
+        if (!WoidWatchSetup.selectReadyProfile(this)) {
+            WoidWatchSetup.prepareOnly(this);
+            return;
+        }
+        woidResolving = true;
+        new Thread(() -> {
+            String address = null;
+            try { address = WoidWatchApi.community(this); }
+            catch (Exception unavailable) { /* No fallback to a different server. */ }
+            final String result = address;
+            runOnUiThread(() -> {
+                woidResolving = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (result == null || result.isEmpty()) {
+                    android.widget.Toast.makeText(this, "Не удалось подключиться к Frontier. Попробуй ещё раз.", android.widget.Toast.LENGTH_LONG).show();
+                    return;
+                }
+                woidwatchLaunchServer(result);
+            });
+        }, "woid-community-launch").start();
     }
 
     public void woidCommunity() { WoidWatchScreens.open(this); }
 
     private WoidWatchScreens woidwatchSkinTarget;""")
+    edit(package/"LauncherActivity.java","private boolean woidResolving;",
+        '    public void woidPrimary() {\n        if(WoidWatchSetup.selectReadyProfile(this))woidwatchLaunchServer(null);\n        else WoidWatchSetup.prepareOnly(this);\n    }\n\n',
+        '    private boolean woidResolving;\n    public void woidPrimary() {\n        if (woidResolving) return;\n        if (!WoidWatchApi.hasSession(this)) {\n            woidCommunity();\n            return;\n        }\n        if (!WoidWatchSetup.selectReadyProfile(this)) {\n            WoidWatchSetup.prepareOnly(this);\n            return;\n        }\n        woidResolving = true;\n        new Thread(() -> {\n            String address = null;\n            try { address = WoidWatchApi.community(this); }\n            catch (Exception unavailable) { /* No fallback to a different server. */ }\n            final String result = address;\n            runOnUiThread(() -> {\n                woidResolving = false;\n                if (isFinishing() || isDestroyed()) return;\n                if (result == null || result.isEmpty()) {\n                    android.widget.Toast.makeText(this, "Не удалось подключиться к Frontier. Попробуй ещё раз.", android.widget.Toast.LENGTH_LONG).show();\n                    return;\n                }\n                woidwatchLaunchServer(result);\n            });\n        }, "woid-community-launch").start();\n    }\n\n')
     edit(package/"utils/JREUtils.java",'WoidWatch: start the heap small',
         '        userArgs.add("-Xms" + LauncherPreferences.PREF_RAM_ALLOCATION + "M");',
         '        // WoidWatch: start the heap small on phones.\n        userArgs.add("-Xms512M");')

@@ -1,9 +1,6 @@
 package net.kdt.pojavlaunch;
 
 import android.app.Dialog;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -23,7 +20,6 @@ final class WoidWatchScreens {
     private final TextView status;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private int generation;
-    private String address="";
 
     static void open(LauncherActivity activity){new WoidWatchScreens(activity);}
     private WoidWatchScreens(LauncherActivity activity){
@@ -65,13 +61,12 @@ final class WoidWatchScreens {
     }
     private void show(int page){
         generation++;tabs.removeAllViews();body.removeAllViews();status.setText("");
-        String[] names={"Аккаунт","Гардероб","Друзья","Сервер"};
+        String[] names={"Аккаунт","Гардероб","Друзья"};
         for(int i=0;i<names.length;i++){int next=i;button(tabs,names[i],i==page,()->show(next));}
         body.addView(label(names[page],21,PAPER,true));
         if(page==0)account();
         else if(page==1)load("/desktop/wardrobe",new JSONObject(),this::wardrobe);
         else if(page==2)load("/desktop/social",new JSONObject(),this::friends);
-        else server();
     }
     private interface Work {JSONObject run()throws Exception;}
     private interface Done {void result(JSONObject data)throws Exception;}
@@ -226,7 +221,7 @@ final class WoidWatchScreens {
         groups(data,"friends","Друзья","Пригласить","invite","Удалить","remove");
         groups(data,"incoming","Входящие","Принять","accept","Отклонить","decline");
         groups(data,"outgoing","Исходящие","Отменить","cancel",null,null);
-        groups(data,"invites","Приглашения","Открыть сервер","server","Скрыть","dismiss");
+        groups(data,"invites","Приглашения","Играть на Frontier","join","Скрыть","dismiss");
         groups(data,"sent","Отправленные","Отозвать","revoke",null,null);
         groups(data,"blocked","Блокировки","Разблокировать","unblock",null,null);
     }
@@ -236,29 +231,8 @@ final class WoidWatchScreens {
         body.addView(label(title,15,MINT,true));
         for(int i=0;i<list.length();i++){
             String name=list.getString(i);body.addView(label(name,15,PAPER,true));
-            button(body,action,false,()->{if(op.equals("server"))show(3);else social(op,name);});
+            button(body,action,false,()->{if(op.equals("join")){dialog.dismiss();activity.woidPrimary();}else social(op,name);});
             if(extra!=null)button(body,extra,false,()->social(other,name));
         }
-    }
-    private void server(){
-        address="";
-        TextView info=label("Проверяем адрес Frontier of God…",15,MUTED,false);body.addView(info);
-        button(body,"Обновить адрес",false,()->show(3));
-        button(body,"Скопировать адрес",false,()->{
-            if(address.isEmpty()){status.setText("Адрес ещё не задан.");return;}
-            ClipboardManager clipboard=(ClipboardManager)activity.getSystemService(Context.CLIPBOARD_SERVICE);
-            clipboard.setPrimaryClip(ClipData.newPlainText("Frontier of God",address));status.setText("Адрес скопирован.");
-        });
-        perform(()->new JSONObject().put("address",WoidWatchApi.community(activity)),result->{
-            address=result.getString("address");
-            info.setText(address.isEmpty()?"Адрес сервера сообщества ещё не задан.":address);
-            if(!address.isEmpty())button(body,"Войти на сервер Frontier",true,()->{
-                if(!WoidWatchApi.hasSession(activity)){status.setText("Сначала войдите в WoidWatch.");return;}
-                if(!WoidWatchSetup.selectReadyProfile(activity)){status.setText("Сначала подготовьте сборку Frontier.");return;}
-                String server=address;
-                dialog.dismiss();
-                activity.woidwatchLaunchServer(server);
-            });
-        });
     }
 }

@@ -1,0 +1,408 @@
+{
+  "mControlDataList": [
+    {
+      "name": "Меню",
+      "keycodes": [
+        -9,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 1 - (px(8) * ${preferred_scale} / 100) * 0",
+      "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+      "width": 67,
+      "height": 45,
+      "displayInGame": true,
+      "displayInMenu": true,
+      "bgColor": -1139334090,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    },
+    {
+      "name": "Пауза",
+      "keycodes": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 2 - (px(8) * ${preferred_scale} / 100) * 1",
+      "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+      "width": 67,
+      "height": 45,
+      "displayInGame": true,
+      "displayInMenu": true,
+      "bgColor": -1139334090,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    },
+    {
+      "name": "Вещи",
+      "keycodes": [
+        69,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 3 - (px(8) * ${preferred_scale} / 100) * 2",
+      "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+      "width": 67,
+      "height": 45,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "bgColor": -1139334090,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    },
+    {
+      "name": "Удар",
+      "keycodes": [
+        -3,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 2 - (px(8) * ${preferred_scale} / 100) * 1",
+      "dynamicY": "${screen_height} - px(8) * ${preferred_scale} / 100 - ${height} * 1 - (px(8) * ${preferred_scale} / 100) * 0",
+      "width": 70,
+      "height": 60,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "bgColor": -952491994,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    },
+    {
+      "name": "Действие",
+      "keycodes": [
+        -4,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 1 - (px(8) * ${preferred_scale} / 100) * 0",
+      "dynamicY": "${screen_height} - px(8) * ${preferred_scale} / 100 - ${height} * 1 - (px(8) * ${preferred_scale} / 100) * 0",
+      "width": 70,
+      "height": 60,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "bgColor": -953795756,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    },
+    {
+      "name": "Красться",
+      "keycodes": [
+        340,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 2 - (px(8) * ${preferred_scale} / 100) * 1",
+      "dynamicY": "${screen_height} - px(8) * ${preferred_scale} / 100 - ${height} * 2 - (px(8) * ${preferred_scale} / 100) * 1",
+      "width": 70,
+      "height": 60,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "bgColor": -1139334090,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    },
+    {
+      "name": "Прыжок",
+      "keycodes": [
+        32,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 1 - (px(8) * ${preferred_scale} / 100) * 0",
+      "dynamicY": "${screen_height} - px(8) * ${preferred_scale} / 100 - ${height} * 2 - (px(8) * ${preferred_scale} / 100) * 1",
+      "width": 70,
+      "height": 60,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "bgColor": -1139334090,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    },
+    {
+      "name": "Колесо",
+      "keycodes": [
+        -12,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "${screen_width} - px(8) * ${preferred_scale} / 100 - ${width} * 1 - (px(8) * ${preferred_scale} / 100) * 0",
+      "dynamicY": "${screen_height} - px(8) * ${preferred_scale} / 100 - ${height} * 3 - (px(8) * ${preferred_scale} / 100) * 2",
+      "width": 70,
+      "height": 60,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "bgColor": -568243642,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 26,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false
+    }
+  ],
+  "mDrawerDataList": [
+    {
+      "properties": {
+        "name": "Ещё",
+        "keycodes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+        "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+        "width": 63,
+        "height": 45,
+        "displayInGame": true,
+        "displayInMenu": true,
+        "bgColor": -1139334090,
+        "strokeColor": -9471107,
+        "strokeWidth": 1.0,
+        "opacity": 1.0,
+        "cornerRadius": 26,
+        "isSwipeable": false,
+        "isToggle": false,
+        "passThruEnabled": false
+      },
+      "buttonProperties": [
+        {
+          "name": "Вид",
+          "keycodes": [
+            294,
+            0,
+            0,
+            0
+          ],
+          "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 1 + (px(8) * ${preferred_scale} / 100) * 1",
+          "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+          "width": 63,
+          "height": 45,
+          "displayInGame": true,
+          "displayInMenu": false,
+          "bgColor": -1139334090,
+          "strokeColor": -9471107,
+          "strokeWidth": 1.0,
+          "opacity": 1.0,
+          "cornerRadius": 26,
+          "isSwipeable": false,
+          "isToggle": false,
+          "passThruEnabled": false
+        },
+        {
+          "name": "Игроки",
+          "keycodes": [
+            258,
+            0,
+            0,
+            0
+          ],
+          "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 2 + (px(8) * ${preferred_scale} / 100) * 2",
+          "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+          "width": 63,
+          "height": 45,
+          "displayInGame": true,
+          "displayInMenu": false,
+          "bgColor": -1139334090,
+          "strokeColor": -9471107,
+          "strokeWidth": 1.0,
+          "opacity": 1.0,
+          "cornerRadius": 26,
+          "isSwipeable": false,
+          "isToggle": false,
+          "passThruEnabled": false
+        },
+        {
+          "name": "Другая рука",
+          "keycodes": [
+            70,
+            0,
+            0,
+            0
+          ],
+          "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+          "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 1 + (px(8) * ${preferred_scale} / 100) * 1",
+          "width": 63,
+          "height": 45,
+          "displayInGame": true,
+          "displayInMenu": false,
+          "bgColor": -1139334090,
+          "strokeColor": -9471107,
+          "strokeWidth": 1.0,
+          "opacity": 1.0,
+          "cornerRadius": 26,
+          "isSwipeable": false,
+          "isToggle": false,
+          "passThruEnabled": false
+        },
+        {
+          "name": "Блок",
+          "keycodes": [
+            -6,
+            0,
+            0,
+            0
+          ],
+          "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 1 + (px(8) * ${preferred_scale} / 100) * 1",
+          "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 1 + (px(8) * ${preferred_scale} / 100) * 1",
+          "width": 63,
+          "height": 45,
+          "displayInGame": true,
+          "displayInMenu": false,
+          "bgColor": -1139334090,
+          "strokeColor": -9471107,
+          "strokeWidth": 1.0,
+          "opacity": 1.0,
+          "cornerRadius": 26,
+          "isSwipeable": false,
+          "isToggle": false,
+          "passThruEnabled": false
+        },
+        {
+          "name": "Чат",
+          "keycodes": [
+            84,
+            0,
+            0,
+            0
+          ],
+          "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 2 + (px(8) * ${preferred_scale} / 100) * 2",
+          "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 1 + (px(8) * ${preferred_scale} / 100) * 1",
+          "width": 63,
+          "height": 45,
+          "displayInGame": true,
+          "displayInMenu": false,
+          "bgColor": -1139334090,
+          "strokeColor": -9471107,
+          "strokeWidth": 1.0,
+          "opacity": 1.0,
+          "cornerRadius": 26,
+          "isSwipeable": false,
+          "isToggle": false,
+          "passThruEnabled": false
+        },
+        {
+          "name": "Клавиши",
+          "keycodes": [
+            -1,
+            0,
+            0,
+            0
+          ],
+          "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 3 + (px(8) * ${preferred_scale} / 100) * 3",
+          "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+          "width": 63,
+          "height": 45,
+          "displayInGame": true,
+          "displayInMenu": true,
+          "bgColor": -1139334090,
+          "strokeColor": -9471107,
+          "strokeWidth": 1.0,
+          "opacity": 1.0,
+          "cornerRadius": 26,
+          "isSwipeable": false,
+          "isToggle": false,
+          "passThruEnabled": false
+        },
+        {
+          "name": "Бег",
+          "keycodes": [
+            341,
+            0,
+            0,
+            0
+          ],
+          "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 3 + (px(8) * ${preferred_scale} / 100) * 3",
+          "dynamicY": "px(8) * ${preferred_scale} / 100 + ${height} * 1 + (px(8) * ${preferred_scale} / 100) * 1",
+          "width": 63,
+          "height": 45,
+          "displayInGame": true,
+          "displayInMenu": false,
+          "bgColor": -1139334090,
+          "strokeColor": -9471107,
+          "strokeWidth": 1.0,
+          "opacity": 1.0,
+          "cornerRadius": 26,
+          "isSwipeable": false,
+          "isToggle": false,
+          "passThruEnabled": false
+        }
+      ],
+      "orientation": "FREE"
+    }
+  ],
+  "mJoystickDataList": [
+    {
+      "name": "Движение",
+      "keycodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dynamicX": "px(8) * ${preferred_scale} / 100 + ${width} * 0 + (px(8) * ${preferred_scale} / 100) * 0",
+      "dynamicY": "${screen_height} - px(8) * ${preferred_scale} / 100 - ${height} * 1 - (px(8) * ${preferred_scale} / 100) * 0",
+      "width": 134,
+      "height": 134,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "bgColor": -2145637830,
+      "strokeColor": -9471107,
+      "strokeWidth": 1.0,
+      "opacity": 1.0,
+      "cornerRadius": 100,
+      "isSwipeable": false,
+      "isToggle": false,
+      "passThruEnabled": false,
+      "absolute": false,
+      "forwardLock": false
+    }
+  ],
+  "scaledAt": 100,
+  "version": 8
+}

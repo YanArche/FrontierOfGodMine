@@ -1,0 +1,16 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="woidwatch_android_controls"
+version="1.0.0"
+displayName="WoidWatch Android Controls"
+displayTest="IGNORE_ALL_VERSION"
+[[mixins]]
+config="woidwatch_android_controls.mixins.json"
+[[dependencies.woidwatch_android_controls]]
+modId="simplerkeybinds"
+type="required"
+versionRange="[1.0.1-frontier.1+1.21.1]"
+ordering="AFTER"
+side="CLIENT"

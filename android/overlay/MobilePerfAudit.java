@@ -19,6 +19,16 @@ final class MobilePerfAudit {
             Path command=context.getFilesDir().toPath().resolve("woidwatch-bench-mode");
             String mode=Files.isRegularFile(command, LinkOption.NOFOLLOW_LINKS) && Files.size(command)<=24
                 ? new String(Files.readAllBytes(command), StandardCharsets.US_ASCII).trim() : "audit";
+            Path graphics=context.getFilesDir().toPath().resolve("woidwatch-graphics-mode");
+            if (Files.isRegularFile(graphics, LinkOption.NOFOLLOW_LINKS) && Files.size(graphics)<=24) {
+                String preset=new String(Files.readAllBytes(graphics), StandardCharsets.US_ASCII).trim();
+                if (preset.equals("lights")) preset="light";
+                if (preset.equals("light") || preset.equals("geometry") || preset.equals("light+geometry") || preset.equals("restore")) {
+                    int changes=MobileGraphicsProbe.run(game,context.getFilesDir().toPath(),preset);
+                    Files.delete(graphics);
+                    Log.i(TAG,"graphics test mode="+preset+" changedKeys="+changes);
+                }
+            }
             Path mods=game.resolve("mods");
             if (!Files.isDirectory(mods,LinkOption.NOFOLLOW_LINKS) || Files.isSymbolicLink(game)) return;
             Path sodium=mods.resolve(SODIUM);

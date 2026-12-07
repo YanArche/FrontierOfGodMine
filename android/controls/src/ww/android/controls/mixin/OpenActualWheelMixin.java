@@ -16,7 +16,7 @@ import xyz.cahbyben.simplerkeybinds.Simplerkeybinds;
 abstract class OpenActualWheelMixin {
     @Shadow private RadialMenuHud hud;
 
-    @Inject(method = "onClientTick", at = @At("TAIL"), require = 1, remap = false)
+    @Inject(method = "onClientTick", at = @At("RETURN"), require = 1, remap = false)
     private void woidwatchOpenActualWheel(ClientTickEvent.Post event, CallbackInfo ci) {
         if (!TouchWheel.consume()) return;
         Minecraft mc = Minecraft.getInstance();

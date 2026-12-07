@@ -20,6 +20,7 @@ final class WoidWatchScreens {
     private final TextView status;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private int generation;
+    private WoidWatchAvatarView avatar;
 
     static void open(LauncherActivity activity){new WoidWatchScreens(activity);}
     private WoidWatchScreens(LauncherActivity activity){
@@ -163,30 +164,18 @@ final class WoidWatchScreens {
     private void wardrobe(JSONObject data)throws Exception{
         body.removeAllViews();body.addView(label("Образ персонажа",21,PAPER,true));
         body.addView(label(data.optString("skin").isEmpty()?"Базовый скин · Стив":"Базовый скин · пользовательский",15,MUTED,false));
+        avatar=null;
         if(!data.optString("skin").isEmpty()){
             byte[] png=android.util.Base64.decode(data.getString("skin"),android.util.Base64.DEFAULT);
             android.graphics.Bitmap skin=android.graphics.BitmapFactory.decodeByteArray(png,0,png.length);
             if(skin!=null&&skin.getWidth()==64&&skin.getHeight()==64){
-                android.graphics.Bitmap preview=android.graphics.Bitmap.createBitmap(16,32,android.graphics.Bitmap.Config.ARGB_8888);
-                android.graphics.Canvas canvas=new android.graphics.Canvas(preview);
-                drawSkin(canvas,skin,8,8,8,8,4,0);
-                drawSkin(canvas,skin,20,20,8,12,4,8);
-                drawSkin(canvas,skin,44,20,4,12,0,8);
-                drawSkin(canvas,skin,36,52,4,12,12,8);
-                drawSkin(canvas,skin,4,20,4,12,4,20);
-                drawSkin(canvas,skin,20,52,4,12,8,20);
-                drawSkin(canvas,skin,40,8,8,8,4,0);
-                drawSkin(canvas,skin,20,36,8,12,4,8);
-                drawSkin(canvas,skin,44,36,4,12,0,8);
-                drawSkin(canvas,skin,52,52,4,12,12,8);
-                drawSkin(canvas,skin,4,36,4,12,4,20);
-                drawSkin(canvas,skin,4,52,4,12,8,20);
-                ImageView portrait=new ImageView(activity);
-                portrait.setContentDescription("Примерка базового скина спереди");
-                portrait.setImageBitmap(android.graphics.Bitmap.createScaledBitmap(preview,dp(72),dp(144),false));
-                body.addView(portrait,new LinearLayout.LayoutParams(dp(72),dp(144)));
-                skin.recycle();
-                preview.recycle();
+                avatar=new WoidWatchAvatarView(activity,skin);
+                body.addView(avatar,new LinearLayout.LayoutParams(-1,dp(232)));
+                avatar.showCape(capeArt(data.optString("cape")),false);
+                LinearLayout angles=new LinearLayout(activity);
+                button(angles,"Спереди",false,()->avatar.turn(false));
+                button(angles,"Со спины",false,()->avatar.turn(true));
+                body.addView(angles);
             }
         }
         button(body,"Загрузить базовый скин PNG",false,()->activity.woidwatchPickSkin(this));
@@ -198,7 +187,11 @@ final class WoidWatchScreens {
             boolean equipped=id.equals(data.optString(slot)),have=false;
             for(int i=0;i<owned.length();i++)if(id.equals(owned.getString(i)))have=true;
             String op=equipped?"remove":have?"equip":"claim";
-            button(body,item.getString(1)+" · "+(equipped?"Снять":have?"Надеть":"Получить"),equipped,
+            if(slot.equals("cape")&&avatar!=null){
+                android.graphics.Bitmap image=capeArt(id);
+                if(image!=null)button(body,"Примерить · "+item.getString(1),false,()->avatar.showCape(image,true));
+            }
+            if(have)button(body,item.getString(1)+" · "+(equipped?"Надето · снять":"Надеть"),equipped,
                 ()->load("/desktop/wardrobe",action(op,"item",equipped?slot:id),this::wardrobe));
         }
         JSONArray sets=data.getJSONArray("sets");
@@ -208,10 +201,11 @@ final class WoidWatchScreens {
                 button(body,"Надеть комплект "+slot,false,()->load("/desktop/wardrobe",action("load","item",slot),this::wardrobe));
         }
     }
-    private static void drawSkin(android.graphics.Canvas canvas,android.graphics.Bitmap skin,
-        int x,int y,int width,int height,int left,int top){
-        canvas.drawBitmap(skin,new android.graphics.Rect(x,y,x+width,y+height),
-            new android.graphics.Rect(left,top,left+width,top+height),null);
+    private android.graphics.Bitmap capeArt(String id){
+        if(!id.matches("cape_[1-4]"))return null;
+        try(java.io.InputStream in=activity.getAssets().open("woidwatch/"+id+".png")){
+            return android.graphics.BitmapFactory.decodeStream(in);
+        }catch(IOException unavailable){return null;}
     }
     private void friends(JSONObject data)throws Exception{
         body.removeAllViews();body.addView(label("Друзья и приглашения",21,PAPER,true));

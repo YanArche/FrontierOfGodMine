@@ -33,6 +33,9 @@ def prepare(target, pack):
     assets=source/"assets/woidwatch"
     assets.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(HERE.parent/"launcher/art/frontier.jpg",assets/"frontier.jpg")
+    for n in range(1, 5):
+        name=f"cape_{n}.png"
+        shutil.copyfile(HERE.parent/"launcher/art/wardrobe"/name,assets/name)
     shutil.copyfile(HERE.parent/"launcher/release.cer",assets/"release.cer")
     shutil.copyfile(HERE.parent/"launcher/woidwatch-wardrobe.jar",assets/"woidwatch-wardrobe.jar")
     if pack is not None:
@@ -114,6 +117,7 @@ def prepare(target, pack):
         .replace("versionCode 10000002\n","versionCode 10000003\n")
         .replace("versionCode 10000003\n","versionCode 10000004\n")
         .replace("versionCode 10000004\n","versionCode 10000005\n")
+        .replace("versionCode 10000005\n","versionCode 10000006\n")
         .replace('versionName "1.1.8-android"', 'versionName "1.1.9-android"')
         .replace("versionName getVersionName()", 'versionName "1.1.9-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')

@@ -1,0 +1,1 @@
+{"required":false,"minVersion":"0.8.7","package":"ww.frontier.zombieskin.mixin","compatibilityLevel":"JAVA_21","client":["ZombifiedOwnerSkinMixin"],"injectors":{"defaultRequire":0}}

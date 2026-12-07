@@ -5,6 +5,11 @@
   "neoforge": "21.1.267",
   "overrides": "016dba7ded34db5586e52d4205ea2061d285b779506ebdc06d0723994a1eeab0",
   "files": {
+    "mods/frontier-zombie-skin-1.0.0.jar": {
+      "sha256": "e6b5a36742d796863fec5c245c5b40f551bbb0ead6e4735df210122b983a7eb4",
+      "server": false,
+      "repo": "pack/vendor/frontier-zombie-skin-1.0.0.jar"
+    },
     "CustomSkinLoader/CustomSkinLoader.json": {
       "sha256": "0ef19e13211b3557ec052186f57bd210822507a5e0e6a679ffd62b266c9f9e98",
       "server": false

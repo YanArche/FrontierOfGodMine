@@ -20,27 +20,33 @@ final class WoidWatchControls {
     private WoidWatchControls() {}
 
     static String resolve(Context context, String profileMap, String configuredMap) {
-        if (profileMap != null) return new File(Tools.CTRLMAP_PATH, profileMap).getPath();
+        File selected = profileMap == null ? new File(configuredMap) : new File(Tools.CTRLMAP_PATH, profileMap);
         try {
             File stock = new File(Tools.CTRLDEF_FILE);
-            if (!new File(configuredMap).getCanonicalFile().equals(stock.getCanonicalFile())) return configuredMap;
-            // Do not reinterpret a user's modified legacy default.json as unmodified starter controls.
-            if (stock.exists() && !isStock(context, stock.toPath())) return configuredMap;
-            Path target = new File(Tools.CTRLMAP_PATH, FRONTIER_FILE).toPath();
-            if (!Files.isRegularFile(target)) {
-                Files.createDirectories(target.getParent());
-                try (InputStream asset = context.getAssets().open(FRONTIER_ASSET)) {
-                    // Nothing here overwrites a file saved by the player's layout editor.
-                    try { Files.copy(asset, target); }
-                    catch (FileAlreadyExistsException concurrentCreation) {
-                        if (!Files.isRegularFile(target)) return configuredMap;
-                    }
-                }
-            }
-            return target.toString();
+            File bundled = new File(Tools.CTRLMAP_PATH, FRONTIER_FILE);
+            File selectedCanonical = selected.getCanonicalFile();
+            boolean eligible = profileMap == null && selectedCanonical.equals(stock.getCanonicalFile());
+            Path target = bundled.toPath();
+            // Always make the alternative visible in the editor's file selector, unless a
+            // pre-existing personal selection reserves that name even when its file is missing.
+            if (!selectedCanonical.equals(bundled.getCanonicalFile())) makeAvailable(context, target);
+            if (!eligible) return selected.getPath();
+            // A user-modified legacy default is personal too; never reinterpret or overwrite it.
+            if (stock.exists() && !isStock(context, stock.toPath())) return selected.getPath();
+            return Files.isRegularFile(target) ? target.toString() : selected.getPath();
         } catch (IOException | RuntimeException unavailable) {
             Log.w("WoidWatchControls", "Using the selected layout without migration", unavailable);
-            return configuredMap;
+            return selected.getPath();
+        }
+    }
+
+    private static void makeAvailable(Context context, Path target) throws IOException {
+        if (Files.exists(target, java.nio.file.LinkOption.NOFOLLOW_LINKS)) return;
+        Files.createDirectories(target.getParent());
+        try (InputStream asset = context.getAssets().open(FRONTIER_ASSET)) {
+            // With no replace option, a concurrently saved edit always wins.
+            try { Files.copy(asset, target); }
+            catch (FileAlreadyExistsException concurrentCreation) { /* Another activity seeded it first. */ }
         }
     }
 

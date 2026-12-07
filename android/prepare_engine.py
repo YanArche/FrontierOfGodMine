@@ -45,6 +45,13 @@ def prepare(target, pack):
             if manifest.get("format") != 2 or len(pack_rev)!=40 or any(c not in "0123456789abcdef" for c in pack_rev):
                 raise ValueError("Expected the validated current mobile pack with an exact sourceRevision")
             (assets/"pack-revision.txt").write_text(pack_rev+"\n",encoding="ascii")
+            import hashlib
+            sodium="sodium-neoforge-0.8.13+mc1.21.1.jar"
+            performance_blob=archive.read("mods/"+sodium)
+            if hashlib.sha256(performance_blob).hexdigest() != "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d":
+                raise ValueError("Unexpected Sodium artifact in performance probe")
+            (assets/"perf").mkdir(exist_ok=True)
+            (assets/"perf"/sodium).write_bytes(performance_blob)
         shutil.copyfile(pack,assets/"Frontier-Android.zip")
     layout=source/"res/layout/activity_pojav_launcher.xml"
     edit(layout,'@+id/woidwatch_library',
@@ -118,6 +125,7 @@ def prepare(target, pack):
         .replace("versionCode 10000003\n","versionCode 10000004\n")
         .replace("versionCode 10000004\n","versionCode 10000005\n")
         .replace("versionCode 10000005\n","versionCode 10000006\n")
+        .replace("versionCode 10000006\n","versionCode 10000007\n")
         .replace('versionName "1.1.8-android"', 'versionName "1.1.9-android"')
         .replace("versionName getVersionName()", 'versionName "1.1.9-android"')
         .replace('resValue "string", "app_name", "Amethyst (Debug)"','resValue "string", "app_name", "WoidWatch Launcher"')

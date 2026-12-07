@@ -44,6 +44,7 @@ final class WoidWatchSetup {
             if(!embeddedRevision(activity).equals(MobilePackUpdate.revision(MobilePackUpdate.json(
                 new File(Tools.DIR_GAME_HOME,"WoidWatch/frontier-of-god/frontier-mobile.json").toPath()))))return false;
         }catch(IOException|RuntimeException invalid){return false;}
+        MobilePerfAudit.beforeLaunch(activity,new File(Tools.DIR_GAME_HOME,"WoidWatch/frontier-of-god").toPath());
         selectProfile(activity);
         return true;
     }

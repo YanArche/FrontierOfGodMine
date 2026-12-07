@@ -32,7 +32,7 @@ $ly=((A shell dumpsys SurfaceFlinger --list)|ForEach-Object{
 if(!$ly){throw 'Minecraft BLAST layer unavailable'}
 if($RotateCamera){
     $w,$h=OrientationSize
-    $x1=[int]($w*.504);$x2=[int]($w*.533);$y=[int]($h*.565)
+    $x1=[int]($w*1210/2400);$x2=[int]($w*1280/2400);$y=[int]($h*610/1080)
 }
 $points=[Collections.Generic.HashSet[Int64]]::new()
 $start=[DateTime]::UtcNow; $end=$start.AddSeconds($Seconds); $i=0

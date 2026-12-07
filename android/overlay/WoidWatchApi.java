@@ -56,10 +56,15 @@ public final class WoidWatchApi {
                 try(OutputStream out=connection.getOutputStream()){out.write(body.toString().getBytes(StandardCharsets.UTF_8));}
             }
             int status=connection.getResponseCode();
+            if(url.equals(ORIGIN+WoidWatchSocial.ROUTE)&&status==403)throw new IOException("Чат доступен только между друзьями.");
+            if(url.equals(ORIGIN+WoidWatchSocial.ROUTE)&&status==404)throw new IOException("Игрок не найден.");
             if(status!=200)throw new IOException(status==401?"Сессия недействительна или неверный пароль.":status==503?"Служба WoidWatch ещё не запущена.":"WoidWatch вернул HTTP "+status+".");
             try(InputStream in=connection.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                int limit=url.equals(ORIGIN+WoidWatchSocial.ROUTE)&&body!=null&&
+                    ("messages".equals(body.optString("op"))||"message".equals(body.optString("op")))
+                    ?WoidWatchSocial.HISTORY_BYTES:131072;
                 byte[] buffer=new byte[4096];
-                for(int n;(n=in.read(buffer))!=-1;){if(out.size()+n>131072)throw new IOException("Слишком большой ответ.");out.write(buffer,0,n);}
+                for(int n;(n=in.read(buffer))!=-1;){if(out.size()+n>limit)throw new IOException("Слишком большой ответ.");out.write(buffer,0,n);}
                 return new JSONObject(out.toString("UTF-8"));
             }
         }finally{connection.disconnect();}

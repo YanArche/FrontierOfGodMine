@@ -22,9 +22,12 @@ public final class WoidWatchScreens {
     private final LauncherActivity activity;
     private final Dialog dialog;
     private final WoidWatchUiMetrics sizes;
-    private final LinearLayout body, tabs;
+    private final LinearLayout body, tabs, subhead, footer;
+    private final ScrollView scroll;
+    private final java.util.Map<String,String> chatDrafts=new java.util.HashMap<>();
     private final TextView status;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private final java.util.Set<String> chatSends=new java.util.HashSet<>();
     private int generation;
     private WoidWatchAvatarView avatar;
 
@@ -42,9 +45,11 @@ public final class WoidWatchScreens {
         heading.setLetterSpacing(.11f);root.addView(heading);
         HorizontalScrollView strip=new HorizontalScrollView(activity);strip.setHorizontalScrollBarEnabled(false);
         tabs=new LinearLayout(activity);strip.addView(tabs);root.addView(strip);
-        ScrollView scroll=new ScrollView(activity);body=column();
+        subhead=column();root.addView(subhead);
+        scroll=new ScrollView(activity);body=column();
         scroll.setFillViewport(true);body.setPadding(0,dp(6),0,dp(8));scroll.addView(body);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        footer=column();root.addView(footer);
         status=label("",13,MUTED,false);status.setVisibility(View.GONE);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         root.addView(status);
@@ -54,6 +59,7 @@ public final class WoidWatchScreens {
         android.util.DisplayMetrics display=activity.getResources().getDisplayMetrics();
         int width=config.screenWidthDp>0?dp(config.screenWidthDp):display.widthPixels;
         int height=config.screenHeightDp>0?dp(config.screenHeightDp):display.heightPixels;
+        dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         dialog.getWindow().setLayout(Math.min(dp(520),width-dp(16)),Math.min(dp(sizes.dialogMaxHeight),height-dp(12)));
         show(initialPage);
@@ -69,7 +75,7 @@ public final class WoidWatchScreens {
         GradientDrawable shape=new GradientDrawable();shape.setColor(fill);shape.setCornerRadius(dp(radius));
         if(outline!=0)shape.setStroke(dp(1),outline);return shape;
     }
-    private void button(LinearLayout target,String text,boolean selected,Runnable action){
+    private Button button(LinearLayout target,String text,boolean selected,Runnable action){
         Button button=new Button(activity);button.setAllCaps(false);button.setText(text);
         button.setTextColor(selected?0xff152019:PAPER);button.setTextSize(sizes.secondaryText);
         button.setMinHeight(dp(sizes.secondaryHeight));button.setMinimumHeight(dp(sizes.secondaryHeight));button.setMinWidth(0);
@@ -81,27 +87,30 @@ public final class WoidWatchScreens {
         boolean row=target.getOrientation()==LinearLayout.HORIZONTAL;
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(row?-2:-1,-2);
         if(row)lp.setMarginEnd(dp(6));else lp.bottomMargin=dp(6);
-        target.addView(button,lp);
+        target.addView(button,lp);return button;
     }
-    private EditText field(String hint,boolean password){
+    private EditText newField(String hint,boolean password){
         EditText field=new EditText(activity);field.setSingleLine(true);field.setHint(hint);
         field.setTextSize(sizes.detailText(16));field.setMinHeight(dp(sizes.secondaryHeight));
         field.setTextColor(PAPER);field.setHintTextColor(MUTED);field.setBackgroundTintList(ColorStateList.valueOf(MINT));
         if(password)field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        body.addView(field);return field;
+        return field;
+    }
+    private EditText field(String hint,boolean password){EditText field=newField(hint,password);body.addView(field);return field;
     }
     private void setStatus(CharSequence message){
         status.setText(message);
         status.setVisibility(message==null||message.length()==0?View.GONE:View.VISIBLE);
     }
     private void show(int page){
-        generation++;tabs.removeAllViews();body.removeAllViews();setStatus("");
+        generation++;tabs.removeAllViews();tabs.setVisibility(View.VISIBLE);body.removeAllViews();
+        footer.removeAllViews();subhead.removeAllViews();scroll.scrollTo(0,0);setStatus("");
         String[] names={"Аккаунт","Гардероб","Друзья"};
         for(int i=0;i<names.length;i++){int next=i;button(tabs,names[i],i==page,()->show(next));}
         body.addView(label(names[page],26,PAPER,true));
         if(page==ACCOUNT)account();
         else if(page==WARDROBE)load("/desktop/wardrobe",new JSONObject(),this::wardrobe);
-        else if(page==FRIENDS)load("/desktop/social",new JSONObject(),this::friends);
+        else if(page==FRIENDS)load(WoidWatchSocial.ROUTE,new JSONObject(),this::friends);
     }
     private interface Work {JSONObject run()throws Exception;}
     private interface Done {void result(JSONObject data)throws Exception;}
@@ -130,29 +139,31 @@ public final class WoidWatchScreens {
             return WoidWatchApi.request("/desktop/wardrobe",action("skin","skin",skin),token);
         },this::wardrobe);
     }
-    private void perform(Work task,Done callback){
+    private void perform(Work task,Done callback){perform(task,callback,()->{});}
+    private void perform(Work task,Done callback,Runnable failed){
         int expected=generation;setStatus("Синхронизация…");
         worker.execute(()->{
             try{
                 JSONObject data=task.run();
                 activity.runOnUiThread(()->{
                     if(!dialog.isShowing()||generation!=expected)return;
-                    try{setStatus("");callback.result(data);}catch(Exception error){setStatus(error.getMessage());}
+                    try{setStatus("");callback.result(data);}catch(Exception error){failed.run();setStatus(error.getMessage());}
                 });
             }catch(Exception error){
-                activity.runOnUiThread(()->{if(dialog.isShowing()&&generation==expected)setStatus(error.getMessage()==null?"Служба недоступна.":error.getMessage());});
+                activity.runOnUiThread(()->{if(dialog.isShowing()&&generation==expected){failed.run();setStatus(error.getMessage()==null?"Служба недоступна.":error.getMessage());}});
             }
         });
     }
     private JSONObject action(String op,String key,String value){
         try{return new JSONObject().put("op",op).put(key,value);}catch(JSONException error){throw new IllegalStateException(error);}
     }
-    private void load(String path,JSONObject body,Done callback){
+    private void load(String path,JSONObject body,Done callback){load(path,body,callback,()->{});}
+    private void load(String path,JSONObject body,Done callback,Runnable failed){
         perform(()->{
             String token=WoidWatchApi.token(activity);
             if(token.isEmpty())throw new IOException("Сначала войдите в аккаунт WoidWatch.");
             return WoidWatchApi.request(path,body,token);
-        },callback);
+        },callback,failed);
     }
     private void account(){
         body.addView(label("Один аккаунт для игры, друзей и гардероба.",15,MUTED,false));
@@ -289,18 +300,182 @@ public final class WoidWatchScreens {
         body.removeAllViews();
         body.addView(label("СООБЩЕСТВО",11,MINT,true));
         body.addView(label("Друзья",28,PAPER,true));
-        body.addView(label("Друзья и приглашения Frontier.",14,MUTED,false));
-        EditText nick=field("Ник игрока",false);
-        button(body,"Отправить заявку",true,()->social("request",nick.getText().toString().trim()));
-        button(body,"Заблокировать",false,()->social("block",nick.getText().toString().trim()));
-        groups(data,"friends","Друзья","Пригласить","invite","Удалить","remove");
+        JSONArray list=data.getJSONArray("friends");
+        if(list.length()==0)body.addView(label("Друзей пока нет. Добавь по нику WoidWatch.",14,MUTED,false));
+        for(int i=0;i<list.length();i++){
+            String name=list.getString(i);
+            if(!WoidWatchSocial.validName(name))continue;
+            LinearLayout panel=socialCard();body.addView(panel,socialCardParams());
+            panel.addView(label(name,19,PAPER,true));
+            LinearLayout row=new LinearLayout(activity);
+            fillAction(row,"Профиль",false,()->friendProfile(name));
+            fillAction(row,"Чат",true,()->chat(name));
+            panel.addView(row);
+        }
+        body.addView(label("Добавить друга",17,PAPER,true));
+        EditText nick=field("Ник WoidWatch",false);
+        LinearLayout row=new LinearLayout(activity);
+        fillAction(row,"Отправить заявку",true,()->social("request",nick.getText().toString().trim()));
+        fillAction(row,"Обновить",false,()->show(FRIENDS));
+        body.addView(row);
         groups(data,"incoming","Входящие","Принять","accept","Отклонить","decline");
         groups(data,"outgoing","Исходящие","Отменить","cancel",null,null);
         groups(data,"invites","Приглашения","Играть на Frontier","join","Скрыть","dismiss");
         groups(data,"sent","Отправленные","Отозвать","revoke",null,null);
         groups(data,"blocked","Блокировки","Разблокировать","unblock",null,null);
     }
-    private void social(String op,String target){load("/desktop/social",action(op,"target",target),this::friends);}
+    private void social(String op,String target){
+        if(!WoidWatchSocial.validName(target)){setStatus("Введите ник WoidWatch из 3–16 символов.");return;}
+        load(WoidWatchSocial.ROUTE,action(op,"target",target),data->showFriends(data));
+    }
+    private void showFriends(JSONObject data)throws Exception{
+        generation++;footer.removeAllViews();subhead.removeAllViews();tabs.setVisibility(View.VISIBLE);
+        setStatus("");friends(data);scroll.scrollTo(0,0);
+    }
+    private void socialSubpage(String name,String title,Runnable back){
+        generation++;footer.removeAllViews();subhead.removeAllViews();body.removeAllViews();tabs.setVisibility(View.GONE);
+        setStatus("");scroll.scrollTo(0,0);
+        LinearLayout top=new LinearLayout(activity);
+        button(top,"← Друзья",false,back);
+        TextView heading=label(title+" · "+name,18,PAPER,true);
+        top.addView(heading,new LinearLayout.LayoutParams(0,-2,1));
+        subhead.addView(top);
+    }
+    private LinearLayout.LayoutParams socialCardParams(){
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(8);return lp;
+    }
+    private LinearLayout socialCard(){
+        LinearLayout card=column();card.setPadding(dp(12),dp(6),dp(8),dp(6));card.setBackground(surface(PANEL,LINE,14));
+        return card;
+    }
+    private Button fillAction(LinearLayout row,String text,boolean primary,Runnable action){
+        Button b=button(row,text,primary,action);
+        LinearLayout.LayoutParams lp=(LinearLayout.LayoutParams)b.getLayoutParams();lp.width=0;lp.weight=1;b.setLayoutParams(lp);
+        return b;
+    }
+    private static android.graphics.Bitmap head(String encoded){
+        if(encoded.isEmpty()||encoded.length()>48000)return null;
+        try{
+            byte[] png=android.util.Base64.decode(encoded,android.util.Base64.DEFAULT);
+            android.graphics.BitmapFactory.Options bounds=new android.graphics.BitmapFactory.Options();
+            bounds.inJustDecodeBounds=true;android.graphics.BitmapFactory.decodeByteArray(png,0,png.length,bounds);
+            if(bounds.outWidth!=64||bounds.outHeight!=64||!"image/png".equals(bounds.outMimeType))return null;
+            android.graphics.Bitmap skin=android.graphics.BitmapFactory.decodeByteArray(png,0,png.length);
+            if(skin==null)return null;
+            android.graphics.Bitmap result=android.graphics.Bitmap.createBitmap(64,64,android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas image=new android.graphics.Canvas(result);
+            android.graphics.Rect target=new android.graphics.Rect(0,0,64,64);
+            android.graphics.Paint nearest=new android.graphics.Paint();nearest.setFilterBitmap(false);
+            image.drawBitmap(skin,new android.graphics.Rect(8,8,16,16),target,nearest);
+            image.drawBitmap(skin,new android.graphics.Rect(40,8,48,16),target,nearest);
+            return result;
+        }catch(IllegalArgumentException invalid){return null;}
+    }
+    private void friendProfile(String name){
+        hideKeyboard();
+        socialSubpage(name,"Профиль",()->show(FRIENDS));
+        LinearLayout card=socialCard();body.addView(card,socialCardParams());
+        ImageView face=new ImageView(activity);face.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        face.setVisibility(View.GONE);face.setContentDescription("Голова скина "+name);
+        card.addView(face,new LinearLayout.LayoutParams(dp(96),dp(96)));
+        TextView detail=label("Загрузка скина…",14,MUTED,false);card.addView(detail);
+        button(card,"Открыть чат",true,()->chat(name));
+        button(card,"Пригласить на сервер",false,()->social("invite",name));
+        button(card,"Удалить из друзей",false,()->confirmSocial("Удалить "+name+" из друзей?","Удалить","remove",name));
+        button(card,"Заблокировать",false,()->confirmSocial("Заблокировать "+name+"? Дружба будет удалена.","Заблокировать","block",name));
+        load(WoidWatchSocial.profilePath(name),null,data->{
+            android.graphics.Bitmap bitmap=head(data.optString("skin"));
+            if(bitmap!=null){face.setImageBitmap(bitmap);face.setVisibility(View.VISIBLE);}
+            detail.setText(bitmap!=null?"Скин WoidWatch":data.optBoolean("member")?"Свой скин ещё не загружен.":"Скин недоступен.");
+        },()->detail.setText("Скин недоступен."));
+    }
+    private void confirmSocial(String title,String label,String op,String name){
+        new android.app.AlertDialog.Builder(activity).setTitle(title).setNegativeButton("Отмена",null)
+            .setPositiveButton(label,(d,w)->social(op,name)).show();
+    }
+    private void hideKeyboard(){
+        android.view.inputmethod.InputMethodManager keyboard=(android.view.inputmethod.InputMethodManager)
+            activity.getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
+        View focus=dialog.getCurrentFocus();
+        if(keyboard!=null&&focus!=null)keyboard.hideSoftInputFromWindow(focus.getWindowToken(),0);
+    }
+    private void chat(String name){
+        socialSubpage(name,"Чат",()->{hideKeyboard();show(FRIENDS);});
+        EditText input=newField("Сообщение",false);
+        input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_NONE);
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(1000)});
+        input.setText(chatDrafts.getOrDefault(name,""));
+        footer.addView(input);
+        input.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+            public void onTextChanged(CharSequence s,int start,int before,int count){
+                if(s.length()==0)chatDrafts.remove(name);
+                else chatDrafts.put(name,s.toString());
+            }
+            public void afterTextChanged(android.text.Editable s){}
+        });
+        LinearLayout actions=new LinearLayout(activity);
+        Button refresh=fillAction(actions,"Обновить",false,()->{});
+        Button send=fillAction(actions,"Отправить",true,()->{});
+        footer.addView(actions);
+        java.util.function.Consumer<Boolean> refreshHistory=posting->{
+            if(!send.isEnabled()||(posting&&chatSends.contains(name)))return;
+            JSONObject payload=action(posting?"message":"messages","target",name);
+            String original=input.getText().toString();
+            if(posting){
+                try{payload.put("body",WoidWatchSocial.message(original));}
+                catch(IllegalArgumentException error){setStatus(error.getMessage());return;}
+                catch(JSONException error){throw new IllegalStateException(error);}
+            }
+            send.setEnabled(false);refresh.setEnabled(false);
+            if(posting)chatSends.add(name);
+            perform(()->{
+                boolean accepted=false;
+                try{
+                    String token=WoidWatchApi.token(activity);
+                    if(token.isEmpty())throw new IOException("Сначала войдите в аккаунт WoidWatch.");
+                    JSONObject data=WoidWatchApi.request(WoidWatchSocial.ROUTE,payload,token);
+                    accepted=true;return data;
+                }catch(java.net.SocketTimeoutException timeout){
+                    if(posting)throw new IOException("Нет подтверждения доставки. Обновите чат перед повторной отправкой.");
+                    throw timeout;
+                }finally{
+                    final boolean success=accepted;
+                    if(posting)activity.runOnUiThread(()->{
+                        chatSends.remove(name);
+                        if(success&&original.equals(chatDrafts.get(name)))chatDrafts.remove(name);
+                    });
+                }
+            },data->{
+                send.setEnabled(true);refresh.setEnabled(true);
+                if(posting){
+                    if(input.getText().toString().equals(original))input.setText("");
+                    hideKeyboard();
+                }
+                chatHistory(data);
+            },()->{send.setEnabled(true);refresh.setEnabled(true);});
+        };
+        refresh.setOnClickListener(v->refreshHistory.accept(false));
+        send.setOnClickListener(v->refreshHistory.accept(true));
+        refreshHistory.accept(false);
+    }
+    private void chatHistory(JSONObject data)throws Exception{
+        body.removeAllViews();
+        JSONArray rows=data.getJSONArray("messages");
+        if(rows.length()==0)body.addView(label("Переписка пока пуста.",14,MUTED,false));
+        java.text.DateFormat clock=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT);
+        for(int i=0;i<rows.length();i++){
+            JSONObject row=rows.getJSONObject(i);
+            LinearLayout card=socialCard();
+            String date=clock.format(new java.util.Date(row.getLong("sent")*1000L));
+            card.addView(label(row.getString("sender")+" · "+date,13,MINT,true));
+            TextView message=label(row.getString("body"),15,PAPER,false);message.setTextIsSelectable(true);
+            card.addView(message);
+            body.addView(card,socialCardParams());
+        }
+        final int page=generation;
+        scroll.post(()->{if(generation==page)scroll.scrollTo(0,Math.max(0,body.getHeight()-scroll.getHeight()));});
+    }
     private void groups(JSONObject data,String key,String title,String action,String op,String extra,String other)throws Exception{
         JSONArray list=data.getJSONArray(key);if(list.length()==0)return;
         body.addView(label(title,15,MINT,true));

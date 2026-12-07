@@ -3,7 +3,7 @@ import java.awt.*;
 import java.io.IOException;
 import javax.swing.*;
 
-final class FriendsPanel extends JDialog {
+final class FriendsPanel extends JPanel {
     final JPanel shell=Look.clear(new BorderLayout());
     JPanel listPage;
     final JPanel entries=Look.clear(new GridLayout(0,1,0,5));
@@ -20,8 +20,19 @@ final class FriendsPanel extends JDialog {
         new Section("Блокировки","blocked","Разблокировать","unblock",null,null), new Section("В игру","invites","Позже","dismiss",null,null));
 
     FriendsPanel(JFrame owner){
-        super(owner,"Друзья VoidWatch",true);
-        var scene=new Look.Scene();scene.setBorder(Look.pad(19,20));setContentPane(scene);
+        this();
+        var dialog=new JDialog(owner,"Друзья VoidWatch",true);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        dialog.setContentPane(this);
+        dialog.setSize(710,645);
+        dialog.setMinimumSize(new Dimension(620,435));
+        dialog.setLocationRelativeTo(owner);
+        dialog.setVisible(true);
+    }
+
+    FriendsPanel(){
+        super(new BorderLayout());
+        var scene=new Look.Scene();scene.setBorder(Look.pad(19,20));add(scene);
         var panel=Wardrobe.glass(new BorderLayout(0,12),235);listPage=panel;shell.add(panel);scene.add(shell);
         var header=Look.clear(new BorderLayout(0,8));panel.add(header,BorderLayout.NORTH);
         header.add(Look.label("Друзья",27,Look.PAPER,true),BorderLayout.NORTH);
@@ -34,21 +45,40 @@ final class FriendsPanel extends JDialog {
         var scroll=Look.scroll(list);scroll.setOpaque(false);scroll.getViewport().setOpaque(false);scroll.setBorder(null);
         scroll.getVerticalScrollBar().setUnitIncrement(16);content.add(scroll);
         panel.add(status,BorderLayout.SOUTH);
-        setSize(660,645);setMinimumSize(new Dimension(600,435));setLocationRelativeTo(owner);
         final var watch=new Timer(9000,e->{
-            if(isActive()&&listPage.isShowing()&&!busy)send("poll","");
+            var window=SwingUtilities.getWindowAncestor(this);
+            if(window!=null&&window.isActive()&&listPage.isShowing()&&!busy)send("poll","");
         });
-        addWindowListener(new java.awt.event.WindowAdapter(){
-            public void windowOpened(java.awt.event.WindowEvent e){watch.start();}
-            public void windowClosing(java.awt.event.WindowEvent e){watch.stop();dispose();}
-            public void windowClosed(java.awt.event.WindowEvent e){watch.stop();}
+        addHierarchyListener(e->{
+            if((e.getChangeFlags()&java.awt.event.HierarchyEvent.SHOWING_CHANGED)!=0){
+                if(isShowing())watch.start();else watch.stop();
+            }
         });
-        send("view","");setVisible(true);
+        send("view","");
     }
 
     void openConversation(String name){
-        var page=Wardrobe.glass(new BorderLayout(),235);
-        page.add(Conversation.page(name,()->display(listPage)));
+        var page=Wardrobe.glass(new BorderLayout(13,0),235);
+        var sidebar=Look.clear(new BorderLayout(0,8));
+        sidebar.setPreferredSize(new Dimension(165,250));
+        sidebar.add(Look.label("Переписки",19,Look.PAPER,true),BorderLayout.NORTH);
+        var dialogs=Look.clear(new GridLayout(0,1,0,4));
+        var wrap=Look.clear(new BorderLayout());wrap.add(dialogs,BorderLayout.NORTH);
+        var scroller=Look.scroll(wrap);scroller.setOpaque(false);scroller.getViewport().setOpaque(false);scroller.setBorder(null);
+        sidebar.add(scroller);
+        Runnable redraw=()->{
+            dialogs.removeAll();
+            if(snapshot!=null)for(var value:snapshot.getAsJsonArray("friends")){
+                String friend=value.getAsString();int unread=unread(friend);
+                button(dialogs,friend+(unread>0?" · "+(unread>99?"99+":unread):""),friend.equals(name),
+                    ()->{if(!friend.equals(name))openConversation(friend);});
+            }
+            dialogs.revalidate();dialogs.repaint();
+        };
+        redraw.run();
+        page.add(sidebar,BorderLayout.WEST);
+        page.add(Conversation.page(name,()->{display(listPage);send("view","");},
+            state->{snapshot=state;redraw.run();draw();}));
         display(page);
     }
 
@@ -86,7 +116,7 @@ final class FriendsPanel extends JDialog {
         entries.removeAll();
         tabs.removeAll();
         for(int i=0;i<SECTIONS.size();i++){
-            int index=i;var tab=SECTIONS.get(i);int count=snapshot.getAsJsonArray(tab.key()).size();
+            int index=i;var tab=SECTIONS.get(i);int count=tab.key().equals("friends")?unreadTotal():snapshot.getAsJsonArray(tab.key()).size();
             button(tabs,tab.label()+(count==0?"":" · "+count),selected==i,()->{selected=index;draw();});
         }
         var tab=SECTIONS.get(selected);
@@ -109,7 +139,7 @@ final class FriendsPanel extends JDialog {
             var actions=Look.clear(new FlowLayout(FlowLayout.RIGHT,6,0));row.add(actions,BorderLayout.EAST);
             if(key.equals("friends")){
                 button(actions,"Профиль",false,()->openProfile(name));
-                button(actions,"Чат",true,()->openConversation(name));
+                int count=unread(name);button(actions,"Чат"+(count>0?" · "+(count>99?"99+":count):""),true,()->openConversation(name));
             }else{
                 button(actions,primary,false,()->send(first,name));
                 if(secondary!=null)button(actions,secondary,false,()->send(second,name));
@@ -142,6 +172,17 @@ final class FriendsPanel extends JDialog {
         page.add(options,BorderLayout.SOUTH);
         display(page);
         icon.load();
+    }
+
+    private int unread(String name){
+        if(snapshot==null||!snapshot.has("unread"))return 0;
+        var counts=snapshot.getAsJsonObject("unread");
+        return counts.has(name)?counts.get(name).getAsInt():0;
+    }
+
+    private int unreadTotal(){
+        if(snapshot==null||!snapshot.has("unread"))return 0;
+        return snapshot.getAsJsonObject("unread").entrySet().stream().mapToInt(e->e.getValue().getAsInt()).sum();
     }
 
     private boolean contains(String key,String name){

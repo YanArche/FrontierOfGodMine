@@ -19,15 +19,16 @@ GAP = "px(8) * ${preferred_scale} / 100"
 right = lambda col: "${screen_width} - " + EDGE + f" - ${{width}} * {col + 1} - ({GAP}) * {col}"
 bottom = lambda row: "${screen_height} - " + EDGE + f" - ${{height}} * {row + 1} - ({GAP}) * {row}"
 left = lambda col: EDGE + f" + ${{width}} * {col} + ({GAP}) * {col}"
+drawer_x = lambda col: "${screen_width} * 0.22 + " + left(col)
 top = lambda row: EDGE + f" + ${{height}} * {row} + ({GAP}) * {row}"
 
 
 def build():
     combat = [
         button("Удар", -3, 70, 60, right(1), bottom(0), color=0xC73A2026),
-        button("Действие", -4, 70, 60, right(0), bottom(0), color=0xC7263B54),
-        button("Красться", 340, 70, 60, right(1), bottom(1)),
-        button("Прыжок", 32, 70, 60, right(0), bottom(1)),
+        button("Исп.", -4, 70, 60, right(0), bottom(0), color=0xC7263B54),
+        button("Тихо", 340, 70, 60, right(1), bottom(1)),
+        button("Прыг", 32, 70, 60, right(0), bottom(1)),
         button("Колесо", -12, 70, 60, right(0), bottom(2), color=0xDE214A46),
     ]
     system = [
@@ -35,21 +36,21 @@ def build():
         button("Пауза", 256, 67, 45, right(1), top(0), menu=True),
         button("Вещи", 69, 67, 45, right(2), top(0)),
     ]
-    secondary = [button(label,key,63,45,left(col),top(row),menu=(key == -1))
+    secondary = [button(label,key,63,45,drawer_x(col),top(row),menu=(key == -1))
                  for label,key,col,row in (
-                   ("Вид", 294, 1, 0), ("Игроки", 258, 2, 0),
-                   ("Другая рука", 70, 0, 1), ("Блок", -6, 1, 1),
-                   ("Чат", 84, 2, 1), ("Клавиши", -1, 3, 0),
+                   ("Вид", 294, 4, 1), ("Список", 258, 2, 0),
+                   ("Руки ↔", -13, 0, 1), ("Блок", -6, 1, 1),
+                   ("Чат", 84, 2, 1), ("Ввод", -1, 1, 0),
                    ("Бег", 341, 3, 1),
                  )]
     # The game world's movement joystick remains in the left thumb zone.
     stick = button("Движение", 0, 134, 134, left(0), bottom(0), color=0x801C2A3A)
     stick.update(absolute=False, forwardLock=False, cornerRadius=100)
-    more = button("Ещё", 0, 63, 45, left(0), top(0), menu=True)
+    more = button("Ещё", 0, 63, 45, drawer_x(0), top(0), menu=True)
     return dict(mControlDataList=system+combat, mDrawerDataList=[
         dict(properties=more, buttonProperties=secondary, orientation="FREE")
     ], mJoystickDataList=[stick], scaledAt=100, version=8)
 
 
 if __name__ == "__main__":
-    (HERE/"frontier-touch-v1.json").write_text(json.dumps(build(), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    (HERE/"frontier-touch-v2.json").write_text(json.dumps(build(), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

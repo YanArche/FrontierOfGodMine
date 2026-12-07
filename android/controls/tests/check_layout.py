@@ -16,7 +16,7 @@ from prepare_voice import apply_voice
 from prepare_engine import edit
 from layout import build
 
-NAME = "frontier-touch-v1.json"
+NAME = "frontier-touch-v2.json"
 STOCK_FILES = {
     "java/net/kdt/pojavlaunch/MainActivity.java",
     "java/net/kdt/pojavlaunch/LauncherActivity.java",
@@ -55,6 +55,13 @@ def check_layout():
                 assert 0 <= x < x2 <= w and 0 <= y < y2 <= h, (name,rect,w,h,s)
                 for other,b in boxes[:i]:
                     assert min(x2,b[2]) <= max(x,b[0]) or min(y2,b[3]) <= max(y,b[1]), (name,other,w,h,s)
+        # Actual Redmi frame puts Xaero and coordinates inside the left 20% of the game viewport.
+        assert rectangle(drawer["properties"],w,h,s)[0] >= w * 0.22
+    swap = [b for b in drawer["buttonProperties"] if b["keycodes"][0]==-13]
+    assert len(swap)==1 and swap[0]["displayInGame"] and not swap[0]["displayInMenu"] and not swap[0]["isToggle"]
+    assert all(70 not in b["keycodes"] for b in buttons+drawer["buttonProperties"])
+    for label in ("Тихо", "Исп.", "Ввод", "Руки ↔"):
+        assert any(b["name"]==label for b in buttons+drawer["buttonProperties"])
     wheel = [b for b in buttons if b["keycodes"][0]==-12]
     assert len(wheel)==1 and wheel[0]["displayInGame"] and not wheel[0]["isToggle"]
     assert all(342 not in b["keycodes"] for b in buttons+drawer["buttonProperties"])
@@ -82,6 +89,11 @@ def check_engine(engine):
         assert "if(isDown && CallbackBridge.isGrabbing()) CallbackBridge.sendFrontierWheelTouch()" in control
         bridge = (target/"java/org/lwjgl/glfw/CallbackBridge.java").read_text(encoding="utf-8")
         assert "nativeSendKey(-1, 0x574F49, 1, 0)" in bridge and "nativeSendKey(-1, 0x574F49, 0, 0)" in bridge
+        assert "if(isDown && CallbackBridge.isGrabbing()) CallbackBridge.sendFrontierSwapHandsTouch()" in control
+        assert "nativeSendKey(-1, 0x574F4A, 1, 0)" in bridge and "nativeSendKey(-1, 0x574F4A, 0, 0)" in bridge
+        for layout in ("frontier-touch-v1.json", NAME):
+            assert (target/"assets/woidwatch"/layout).read_bytes() == (TOP/"controls"/layout).read_bytes()
+
 
 
 if __name__=="__main__":

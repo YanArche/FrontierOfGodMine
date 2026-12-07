@@ -9,8 +9,8 @@ def apply_controls(source, edit):
     package = source / "java/net/kdt/pojavlaunch"
     assets = source / "assets/woidwatch"
     assets.mkdir(parents=True, exist_ok=True)
-    name = "frontier-touch-v1.json"
-    shutil.copyfile(HERE / "controls" / name, assets / name)
+    for name in ("frontier-touch-v1.json", "frontier-touch-v2.json"):
+        shutil.copyfile(HERE / "controls" / name, assets / name)
 
     main = package / "MainActivity.java"
     tag = "WoidWatchControls.resolve(this, minecraftProfile.controlFile"
@@ -56,6 +56,27 @@ def apply_controls(source, edit):
          "        // GLFW_UNKNOWN on a WoidWatch-only scan marker; never occupies a real key.\n"
          "        nativeSendKey(-1, 0x574F49, 1, 0);\n"
          "        nativeSendKey(-1, 0x574F49, 0, 0);\n"
+         "    }\n\n"
+         "    public static void sendMouseButton(int button, boolean status) {")
+
+    edit(control, "SPECIALBTN_FRONTIER_SWAP_HANDS = -13",
+         "    private static ControlData[] SPECIAL_BUTTONS;",
+         "    public static final int SPECIALBTN_FRONTIER_SWAP_HANDS = -13;\n\n    private static ControlData[] SPECIAL_BUTTONS;")
+    edit(control, 'new ControlData("Сменить руку"',
+         'new ControlData("Колесо Frontier", new int[]{SPECIALBTN_FRONTIER_WHEEL}, "${margin}", "${margin}"),',
+         'new ControlData("Колесо Frontier", new int[]{SPECIALBTN_FRONTIER_WHEEL}, "${margin}", "${margin}"),\n'
+         '                    new ControlData("Сменить руку", new int[]{SPECIALBTN_FRONTIER_SWAP_HANDS}, "${margin}", "${margin}"),')
+    edit(package / "customcontrols/buttons/ControlButton.java", "case ControlData.SPECIALBTN_FRONTIER_SWAP_HANDS:",
+         "            case ControlData.SPECIALBTN_FRONTIER_WHEEL:",
+         "            case ControlData.SPECIALBTN_FRONTIER_SWAP_HANDS:\n"
+         "                if(isDown && CallbackBridge.isGrabbing()) CallbackBridge.sendFrontierSwapHandsTouch();\n"
+         "                break;\n\n"
+         "            case ControlData.SPECIALBTN_FRONTIER_WHEEL:")
+    edit(callback, "public static void sendFrontierSwapHandsTouch()",
+         "    public static void sendMouseButton(int button, boolean status) {",
+         "    public static void sendFrontierSwapHandsTouch() {\n"
+         "        nativeSendKey(-1, 0x574F4A, 1, 0);\n"
+         "        nativeSendKey(-1, 0x574F4A, 0, 0);\n"
          "    }\n\n"
          "    public static void sendMouseButton(int button, boolean status) {")
 

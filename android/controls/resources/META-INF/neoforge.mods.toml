@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="All Rights Reserved"
 [[mods]]
 modId="woidwatch_android_controls"
-version="1.0.0"
+version="1.0.1"
 displayName="WoidWatch Android Controls"
 displayTest="IGNORE_ALL_VERSION"
 [[mixins]]

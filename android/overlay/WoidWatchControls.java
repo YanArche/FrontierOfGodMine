@@ -14,7 +14,8 @@ import java.util.Arrays;
 
 final class WoidWatchControls {
     private static final String STOCK_ASSET = "default.json";
-    private static final String FRONTIER_FILE = "frontier-touch-v1.json";
+    private static final String PREVIOUS_FILE = "frontier-touch-v1.json";
+    private static final String FRONTIER_FILE = "frontier-touch-v2.json";
     private static final String FRONTIER_ASSET = "woidwatch/" + FRONTIER_FILE;
 
     private WoidWatchControls() {}
@@ -32,7 +33,14 @@ final class WoidWatchControls {
             if (!selectedCanonical.equals(bundled.getCanonicalFile())) makeAvailable(context, target);
             if (!eligible) return selected.getPath();
             // A user-modified legacy default is personal too; never reinterpret or overwrite it.
-            if (stock.exists() && !isStock(context, stock.toPath())) return selected.getPath();
+            if (stock.exists() && !matchesAsset(context, stock.toPath(), STOCK_ASSET)) return selected.getPath();
+            Path previous = new File(Tools.CTRLMAP_PATH, PREVIOUS_FILE).toPath();
+            // The former auto-selected layout can be a user's edited map. Retain it unless
+            // it is the unchanged packaged v1. A symlink is always personal.
+            if (Files.exists(previous, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    && (Files.isSymbolicLink(previous) || !matchesAsset(context, previous, "woidwatch/" + PREVIOUS_FILE))) {
+                return previous.toString();
+            }
             return Files.isRegularFile(target) ? target.toString() : selected.getPath();
         } catch (IOException | RuntimeException unavailable) {
             Log.w("WoidWatchControls", "Using the selected layout without migration", unavailable);
@@ -50,8 +58,8 @@ final class WoidWatchControls {
         }
     }
 
-    private static boolean isStock(Context context, Path local) throws IOException {
-        try (InputStream a = Files.newInputStream(local); InputStream b = context.getAssets().open(STOCK_ASSET)) {
+    private static boolean matchesAsset(Context context, Path local, String asset) throws IOException {
+        try (InputStream a = Files.newInputStream(local); InputStream b = context.getAssets().open(asset)) {
             return Arrays.equals(digest(a), digest(b));
         }
     }

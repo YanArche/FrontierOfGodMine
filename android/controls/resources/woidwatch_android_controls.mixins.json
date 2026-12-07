@@ -1,1 +1,1 @@
-{"required":true,"minVersion":"0.8","package":"ww.android.controls.mixin","compatibilityLevel":"JAVA_21","client":["WheelSignalMixin","OpenActualWheelMixin","ActualWheelTouchMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"minVersion":"0.8","package":"ww.android.controls.mixin","compatibilityLevel":"JAVA_21","client":["OffhandSignalMixin","WheelSignalMixin","OpenActualWheelMixin","ActualWheelTouchMixin"],"injectors":{"defaultRequire":1}}

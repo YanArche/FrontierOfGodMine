@@ -49,8 +49,14 @@ final class Conversation {
         long[] acknowledged={0};
         var bar=scroll.getVerticalScrollBar();
         java.util.function.BooleanSupplier bottom=()->bar.getValue()+bar.getVisibleAmount()>=bar.getMaximum()-18;
-        java.util.function.Consumer<String> request=operation->{
-            if(busy[0])return;
+        class Controller {
+          private String queued;
+          private boolean background;
+          void request(String operation){
+            if(busy[0]){
+                if(background&&!operation.equals("poll")&&(queued==null||operation.equals("send")))queued=operation;
+                return;
+            }
             boolean posting=operation.equals("send"), loadingOlder=operation.equals("older"), silent=operation.equals("poll");
             var body=new JsonObject();String text=input.getText().strip();
             if(posting&&(text.isEmpty()||text.length()>500)){status.setText("Сообщение должно содержать от 1 до 500 символов.");return;}
@@ -59,6 +65,7 @@ final class Conversation {
             if(posting)body.addProperty("body",text);
             if(loadingOlder)body.addProperty("before",messages.firstKey());
             busy[0]=true;
+            background=silent;
             older.setEnabled(false);
             if(!silent){send.setEnabled(false);refresh.setEnabled(false);}
             new SwingWorker<JsonObject,Void>(){
@@ -127,19 +134,25 @@ final class Conversation {
                     }catch(Exception e){
                         String cause=e.getCause()==null?e.getMessage():e.getCause().getMessage();
                         status.setText(cause==null?"Переписка недоступна.":cause);
+                    }finally{
+                        String next=queued;
+                        queued=null;
+                        if(next!=null&&panel.isShowing())Controller.this.request(next);
                     }
                 }
             }.execute();
-        };
-        send.addActionListener(e->request.accept("send"));refresh.addActionListener(e->request.accept("open"));
-        input.addActionListener(e->request.accept("send"));older.addActionListener(e->request.accept("older"));
-        var poll=new Timer(6500,e->request.accept("poll"));
+          }
+        }
+        var controller=new Controller();
+        send.addActionListener(e->controller.request("send"));refresh.addActionListener(e->controller.request("open"));
+        input.addActionListener(e->controller.request("send"));older.addActionListener(e->controller.request("older"));
+        var poll=new Timer(6500,e->controller.request("poll"));
         panel.addHierarchyListener(e->{
             if((e.getChangeFlags()&HierarchyEvent.SHOWING_CHANGED)!=0){
                 if(panel.isShowing())poll.start();else poll.stop();
             }
         });
-        request.accept("open");
+        controller.request("open");
         return panel;
     }
 }

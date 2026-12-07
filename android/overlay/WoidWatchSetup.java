@@ -227,12 +227,12 @@ final class WoidWatchSetup {
             LauncherProfiles.write();
             android.app.ActivityManager memory=(android.app.ActivityManager)activity.getSystemService(android.content.Context.ACTIVITY_SERVICE);
             android.app.ActivityManager.MemoryInfo info=new android.app.ActivityManager.MemoryInfo();
-            memory.getMemoryInfo(info);
-            int heap=info.totalMem>=7L*1024*1024*1024?3584:3072;
+            if(memory!=null)memory.getMemoryInfo(info);
             android.content.SharedPreferences settings=LauncherPreferences.DEFAULT_PREF;
             android.content.SharedPreferences.Editor edits=settings.edit();
             if(!settings.contains("allocation")){
-                edits.putInt("allocation",heap);LauncherPreferences.PREF_RAM_ALLOCATION=heap;
+                int heap=WoidWatchMemoryBudget.freshDefault(info.totalMem,LauncherPreferences.PREF_RAM_ALLOCATION);
+                if(heap>0){edits.putInt("allocation",heap);LauncherPreferences.PREF_RAM_ALLOCATION=heap;}
             }
             if(!settings.contains("resolutionRatio")){
                 edits.putInt("resolutionRatio",60);LauncherPreferences.PREF_SCALE_FACTOR=.60f;

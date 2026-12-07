@@ -21,4 +21,19 @@
   <string name="woid_gamepad">Настроить геймпад</string>
   <string name="woid_licenses">Лицензии открытого ПО</string>
   <string name="woid_licenses_unavailable">Не удалось загрузить список лицензий.</string>
+  <string name="woid_discord_short">Discord</string>
+  <string name="woid_memory">Память для Minecraft</string>
+  <string name="woid_memory_short">Память</string>
+  <string name="woid_memory_saved">Сейчас сохранено: %1$d МиБ</string>
+  <string name="woid_memory_live">Физическая ОЗУ: %1$d МиБ. Доступно сейчас: %2$d МиБ.</string>
+  <string name="woid_memory_guide">Ориентир на сейчас: не больше %1$d МиБ Java.</string>
+  <string name="woid_memory_busy">Сейчас мало свободной памяти. Закрой тяжёлые приложения и открой настройки снова. Прежнее значение сохранено.</string>
+  <string name="woid_memory_warning">Java-память не равна всему расходу игры. Android, графике и загрузке мира тоже нужна ОЗУ. Больше памяти не обязательно даёт больше FPS; ориентир не гарантирует отсутствие вылетов.</string>
+  <string name="woid_memory_amount">Выделить памяти Java</string>
+  <string name="woid_memory_selection">Выбрано: %1$d МиБ</string>
+  <string name="woid_memory_save">Сохранить</string>
+  <string name="woid_memory_changed">Свободной памяти стало меньше. Значение не изменено; открой настройки заново.</string>
+  <string name="woid_memory_above">Сохранённое значение выше ориентира. Лаунчер сам его не меняет.</string>
+  <string name="woid_memory_choose_guide">Выбрать ориентир</string>
+  <string name="woid_memory_higher">Больше 2560 МиБ выбирай вручную только при необходимости: это верхний расчётный предел, а не проверенная настройка для твоего телефона.</string>
 </resources>

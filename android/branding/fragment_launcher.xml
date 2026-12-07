@@ -24,7 +24,8 @@
         </LinearLayout>
         <ScrollView android:id="@+id/woid_home_scroll"
             android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-            android:fillViewport="true" android:clipToPadding="false" android:scrollbarStyle="outsideOverlay">
+            android:fillViewport="true" android:clipToPadding="false" android:scrollbarStyle="insideInset"
+            android:scrollbars="vertical" android:fadeScrollbars="false">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:paddingStart="18dp" android:paddingEnd="18dp"
                 android:paddingBottom="12dp">
@@ -55,55 +56,42 @@
                             android:layout_width="match_parent" android:layout_height="wrap_content"
                             android:layout_marginTop="10dp" android:text="@string/woid_home_tagline"
                             android:textColor="#E4D9EB" android:textSize="15sp"/>
-                        <FrameLayout android:id="@+id/woid_hero_play_slot"
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp">
-                            <Button android:id="@+id/play_button"
-                                android:layout_width="match_parent" android:layout_height="wrap_content"
-                                android:minHeight="64dp" android:text="@string/woid_home_play" />
-                        </FrameLayout>
                     </LinearLayout>
                 </FrameLayout>
-                <LinearLayout android:id="@+id/woid_controls_card"
+                <Button android:id="@+id/woid_licenses"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp" android:gravity="center_vertical"
-                    android:orientation="horizontal" android:padding="14dp">
-                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                        <TextView android:id="@+id/woid_controls_title"
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
-                            android:text="@string/woid_controls" android:fontFamily="sans-serif-medium"
-                            android:textColor="#F7EFFC" android:textSize="17sp"/>
-                        <TextView android:id="@+id/woid_controls_description"
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp" android:text="@string/woid_home_controls_description"
-                            android:textColor="#C0B5CA" android:textSize="13sp"/>
-                    </LinearLayout>
-                    <Button android:id="@+id/woid_controls"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:minHeight="48dp" android:text="@string/woid_home_open"/>
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp" android:orientation="horizontal">
-                    <Button android:id="@+id/woid_discord"
-                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                        android:layout_marginEnd="5dp" android:minHeight="48dp"
-                        android:text="@string/woid_discord" />
-                    <Button android:id="@+id/woid_licenses"
-                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                        android:layout_marginStart="5dp" android:minHeight="48dp"
-                        android:text="@string/woid_licenses" />
-                </LinearLayout>
+                    android:layout_marginTop="10dp" android:minHeight="48dp"
+                    android:text="@string/woid_licenses" />
                 <com.kdt.mcgui.mcVersionSpinner android:id="@+id/mc_version_spinner" android:layout_width="1dp"
                     android:layout_height="1dp" android:importantForAccessibility="no" android:visibility="gone" />
                 <ImageButton android:id="@+id/edit_profile_button" android:layout_width="1dp"
                     android:layout_height="1dp" android:importantForAccessibility="no" android:visibility="gone" />
             </LinearLayout>
         </ScrollView>
-        <FrameLayout android:id="@+id/woid_compact_play_slot"
+        <LinearLayout android:id="@+id/woid_quick_panel"
             android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="vertical"
             android:paddingStart="18dp" android:paddingEnd="18dp"
-            android:paddingTop="4dp" android:paddingBottom="4dp" android:visibility="gone" />
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <LinearLayout android:id="@+id/woid_quick_links"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <Button android:id="@+id/woid_discord"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="5dp" android:minHeight="54dp"
+                    android:text="@string/woid_discord_short" android:contentDescription="@string/woid_discord" />
+                <Button android:id="@+id/woid_controls"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.25"
+                    android:layout_marginEnd="5dp" android:minHeight="54dp" android:text="@string/woid_controls"/>
+                <Button android:id="@+id/woid_memory"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:minHeight="54dp" android:text="@string/woid_memory_short"
+                    android:contentDescription="@string/woid_memory" />
+            </LinearLayout>
+            <Button android:id="@+id/play_button"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:minHeight="68dp" android:text="@string/woid_home_play" />
+        </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp"
             android:importantForAccessibility="no" android:background="#393047" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"

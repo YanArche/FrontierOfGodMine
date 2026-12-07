@@ -26,11 +26,13 @@ public enum WoidWatchUiMetrics {
     }
 
     public boolean compact(){return this==COMPACT;}
+    public int quickText(){return compact()?13:15;}
+    public boolean inlineActions(int usableWidthDp){return compact()&&usableWidthDp>=460;}
     public int dialogInset(){return compact()?12:18;}
     public int detailText(int baseSp){return compact()?baseSp:baseSp+(baseSp>=20?3:2);}
     public int heroMinimum(int contentHeightDp){
-        int minimum=compact()?168:320;
-        int maximum=compact()?224:430;
-        return Math.max(minimum,Math.min(maximum,Math.round(contentHeightDp*.62f)));
+        int minimum=compact()?136:286;
+        int maximum=compact()?172:380;
+        return Math.max(minimum,Math.min(maximum,Math.round(contentHeightDp*.49f)));
     }
 }

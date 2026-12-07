@@ -13,7 +13,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.ScrollView;
 import androidx.annotation.NonNull;
@@ -27,6 +27,7 @@ import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.WoidWatchScreens;
+import net.kdt.pojavlaunch.WoidWatchMemorySettings;
 import net.kdt.pojavlaunch.WoidWatchUiMetrics;
 
 public final class MainMenuFragment extends Fragment {
@@ -92,7 +93,8 @@ public final class MainMenuFragment extends Fragment {
         View column=view.findViewById(R.id.woid_home_column);
         Button play=view.findViewById(R.id.play_button);
         WoidWatchUiMetrics[] current={WoidWatchUiMetrics.forWindowHeight(getResources().getConfiguration().screenHeightDp)};
-        applyMetrics(view,play,current[0]);
+        boolean[] inline={current[0].inlineActions(getResources().getConfiguration().screenWidthDp)};
+        applyMetrics(view,play,current[0],inline[0]);
         view.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             if(r-l<=0||b-t<=0)return;
             int width=Math.min(r-l,dp(520));
@@ -104,13 +106,14 @@ public final class MainMenuFragment extends Fragment {
             WoidWatchUiMetrics next=WoidWatchUiMetrics.forWindowHeight(heightDp);
             int minHeight=dp(next.heroMinimum(heightDp));
             if(hero.getMinimumHeight()!=minHeight)hero.setMinimumHeight(minHeight);
-            if(next!=current[0]){
-                current[0]=next;
-                v.post(()->{if(v.isAttachedToWindow()&&next==current[0])applyMetrics(v,play,next);});
+            boolean sideBySide=next.inlineActions(Math.round(width/getResources().getDisplayMetrics().density));
+            if(next!=current[0]||sideBySide!=inline[0]){
+                current[0]=next;inline[0]=sideBySide;
+                v.post(()->{if(v.isAttachedToWindow()&&next==current[0]&&sideBySide==inline[0])
+                    applyMetrics(v,play,next,sideBySide);});
             }
         });
         view.findViewById(R.id.woid_nav_home).setSelected(true);
-        view.findViewById(R.id.woid_controls_card).setBackground(rounded(PANEL,LINE,17));
 
         view.findViewById(R.id.play_button).setOnClickListener(v->app.woidPrimary());
         view.findViewById(R.id.woid_profile).setOnClickListener(v->app.woidCommunity());
@@ -126,6 +129,7 @@ public final class MainMenuFragment extends Fragment {
                 else if(which==1)Tools.swapFragment(app,GamepadMapperFragment.class,GamepadMapperFragment.TAG,null);
                 else if(oldSettings!=null)oldSettings.performClick();
             }).show());
+        view.findViewById(R.id.woid_memory).setOnClickListener(v->WoidWatchMemorySettings.open(app));
         view.findViewById(R.id.woid_discord).setOnClickListener(v->
             Tools.openURL(app,getString(R.string.discord_invite)));
         view.findViewById(R.id.woid_licenses).setOnClickListener(v->{
@@ -146,16 +150,14 @@ public final class MainMenuFragment extends Fragment {
         });
     }
 
-    private void applyMetrics(View root,Button play,WoidWatchUiMetrics sizes){
-        FrameLayout heroSlot=root.findViewById(R.id.woid_hero_play_slot);
-        FrameLayout compactSlot=root.findViewById(R.id.woid_compact_play_slot);
-        FrameLayout destination=sizes.compact()?compactSlot:heroSlot;
-        if(play.getParent()!=destination){
-            ((ViewGroup)play.getParent()).removeView(play);
-            destination.addView(play,new FrameLayout.LayoutParams(-1,-2));
-        }
-        heroSlot.setVisibility(sizes.compact()?View.GONE:View.VISIBLE);
-        compactSlot.setVisibility(sizes.compact()?View.VISIBLE:View.GONE);
+    private void applyMetrics(View root,Button play,WoidWatchUiMetrics sizes,boolean inline){
+        LinearLayout panel=root.findViewById(R.id.woid_quick_panel);
+        View links=root.findViewById(R.id.woid_quick_links);
+        panel.setOrientation(inline?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);
+        links.setLayoutParams(new LinearLayout.LayoutParams(inline?0:-1,-2,inline?1.42f:0f));
+        LinearLayout.LayoutParams launch=new LinearLayout.LayoutParams(inline?0:-1,-2,inline?1f:0f);
+        if(inline)launch.setMarginStart(dp(6));else launch.topMargin=dp(6);
+        play.setLayoutParams(launch);
 
         View icon=root.findViewById(R.id.woid_brand_icon);
         ViewGroup.LayoutParams iconSize=icon.getLayoutParams();
@@ -164,12 +166,11 @@ public final class MainMenuFragment extends Fragment {
         ((TextView)root.findViewById(R.id.woid_hero_title)).setTextSize(sizes.heroTitle);
         ((TextView)root.findViewById(R.id.woid_eyebrow)).setTextSize(sizes.eyebrowText);
         ((TextView)root.findViewById(R.id.woid_tagline)).setTextSize(sizes.taglineText);
-        ((TextView)root.findViewById(R.id.woid_controls_title)).setTextSize(sizes.controlsTitle);
-        ((TextView)root.findViewById(R.id.woid_controls_description)).setTextSize(sizes.controlsDescription);
         style(root.findViewById(R.id.woid_profile),PANEL,LINE,INK,sizes.secondaryText,sizes.secondaryHeight,false,22);
         style(play,MINT,0,0xff152019,sizes.playText,sizes.playHeight,true,14);
-        style(root.findViewById(R.id.woid_controls),0xff231b30,LINE,INK,sizes.secondaryText,sizes.secondaryHeight,false,13);
-        style(root.findViewById(R.id.woid_discord),BASE,LINE,SUB,sizes.footText,sizes.footHeight,false,13);
+        style(root.findViewById(R.id.woid_controls),0xff231b30,LINE,INK,sizes.quickText(),sizes.secondaryHeight,false,13);
+        style(root.findViewById(R.id.woid_discord),0xff231b30,LINE,INK,sizes.quickText(),sizes.secondaryHeight,false,13);
+        style(root.findViewById(R.id.woid_memory),0xff231b30,LINE,INK,sizes.quickText(),sizes.secondaryHeight,false,13);
         style(root.findViewById(R.id.woid_licenses),BASE,LINE,SUB,sizes.footText,sizes.footHeight,false,13);
         style(root.findViewById(R.id.woid_nav_home),0xff292134,0,MINT,sizes.navText,sizes.navHeight,false,13);
         style(root.findViewById(R.id.woid_nav_wardrobe),0xff15101e,0,SUB,sizes.navText,sizes.navHeight,false,13);

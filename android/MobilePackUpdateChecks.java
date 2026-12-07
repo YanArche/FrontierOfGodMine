@@ -12,10 +12,15 @@ public final class MobilePackUpdateChecks {
     static final String REV="043ab5808bd3af52ba68f61185bdc7bc0cac92f7";
     public static void main(String[] args)throws Exception{
         Path parent=Paths.get(args[0]);
-        for(String scenario:new String[]{"normal","modified_option_preserved","interrupted","staged_damage","modified_managed","other_version","path_escape"}){
+        for(String scenario:new String[]{"normal","modified_option_preserved","interrupted","staged_damage","modified_managed","other_version","path_escape","pinned_revision","other_revision"}){
             Path game=parent.resolve(scenario+"/live");
             Path stage=parent.resolve(scenario+"/stage");
-            write(game,"frontier-mobile.json",OLD);
+            JsonObject before=JsonParser.parseString(OLD).getAsJsonObject();
+            String oldRev="1111111111111111111111111111111111111111";
+            if(scenario.equals("pinned_revision"))before.addProperty("sourceRevision",oldRev);
+            if(scenario.equals("other_revision"))before.addProperty("sourceRevision","2222222222222222222222222222222222222222");
+            String oldMarker=before.toString();
+            write(game,"frontier-mobile.json",oldMarker);
             write(game,JAR,scenario.equals("interrupted")?"client2":"client1");
             write(game,"saves/Test/level.dat","test-world");
             write(game,"options.txt","guiScale:5");
@@ -38,9 +43,10 @@ public final class MobilePackUpdateChecks {
             marker.addProperty("format",2);
             marker.addProperty("id","frontier-of-god");
             marker.addProperty("sourceRevision",REV);
+            if(scenario.endsWith("_revision"))marker.addProperty("baseRevision",oldRev);
             marker.add("managedUpdates",delta);
             write(stage,"frontier-mobile.json",marker.toString());
-            boolean pass=scenario.equals("normal")||scenario.equals("modified_option_preserved")||scenario.equals("interrupted");
+            boolean pass=scenario.equals("normal")||scenario.equals("modified_option_preserved")||scenario.equals("interrupted")||scenario.equals("pinned_revision");
             try{MobilePackUpdate.update(game,stage); if(!pass)throw new AssertionError("Unexpected update: "+scenario);}
             catch(IOException expected){if(pass)throw expected;}
             if(pass){
@@ -49,7 +55,7 @@ public final class MobilePackUpdateChecks {
                 if(!MobilePackUpdate.revision(MobilePackUpdate.json(game.resolve("frontier-mobile.json"))).equals(REV))
                     throw new AssertionError("Missing new revision");
             }else{
-                eq(game,"frontier-mobile.json",OLD);
+                eq(game,"frontier-mobile.json",oldMarker);
                 eq(game,REMOVE,"known old mod");
                 eq(game,JAR,scenario.equals("modified_managed")?"user-edited":"client1");
                 if(Files.exists(game.resolve(NEW))||Files.exists(game.resolve(CFG)))

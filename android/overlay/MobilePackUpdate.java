@@ -70,7 +70,12 @@ final class MobilePackUpdate {
            next.get("format").getAsInt()!=2||!revision(next).matches("[a-f0-9]{40}"))
             throw new IOException("Unknown Frontier profile version");
         if(revision(prior).equals(revision(next)))return;
-        if(!revision(prior).isEmpty())throw new IOException("No safe upgrade from installed pack revision");
+        String installedRevision=revision(prior);
+        if(!installedRevision.isEmpty()){
+            String base=next.has("baseRevision")?next.get("baseRevision").getAsString():"";
+            if(!base.matches("[a-f0-9]{40}")||!installedRevision.equals(base))
+                throw new IOException("No safe upgrade from installed pack revision");
+        }
         JsonObject updates=next.getAsJsonObject("managedUpdates");
         if(updates==null||updates.size()<1||updates.size()>160)throw new IOException("Invalid pack update list");
         if(Files.isSymbolicLink(game))throw new IOException("Invalid profile folder");

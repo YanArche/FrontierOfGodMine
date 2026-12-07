@@ -91,7 +91,7 @@ final class WoidWatchSetup {
             java.util.concurrent.ExecutorService executor = Executors.newSingleThreadExecutor();
             executor.execute(() -> {
                 try {
-                    installPack(activity);
+                    installPack(activity,status);
                     File loader = new File(Tools.DIR_HOME_VERSION,VERSION+"/"+VERSION+".json");
                     if(MultiRTUtils.getNearestJreName(21)==null){
                         activity.runOnUiThread(() -> status.setText("Загрузка Java 21 для ARM64…"));
@@ -149,7 +149,7 @@ final class WoidWatchSetup {
         }
     }
 
-    private static File installPack(LauncherActivity activity)throws IOException {
+    private static File installPack(LauncherActivity activity,TextView status)throws IOException {
         java.nio.file.Path parent = new File(Tools.DIR_GAME_HOME,"WoidWatch").getCanonicalFile().toPath();
         Files.createDirectories(parent);
         java.nio.file.Path game = parent.resolve("frontier-of-god");
@@ -182,6 +182,9 @@ final class WoidWatchSetup {
             }
             if(!Files.isRegularFile(staging.resolve("frontier-mobile.json"))||!Files.isDirectory(staging.resolve("mods")))
                 throw new IOException("Неполный пакет Frontier.");
+            String oldRevision=installed?MobilePackUpdate.revision(MobilePackUpdate.json(game.resolve(MobilePackUpdate.MANIFEST))):null;
+            MobileRemotePack.install(staging,oldRevision,percent->activity.runOnUiThread(
+              () -> status.setText("Загрузка модов Frontier: "+percent+"%")));
             if(installed)MobilePackUpdate.update(game,staging);
             else Files.move(staging,game);
             return game.toFile();

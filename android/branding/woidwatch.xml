@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="woid_brand" translatable="false">WoidWatch</string>
+  <string name="woid_wordmark" translatable="false">WOIDWATCH</string>
   <string name="woid_subtitle" translatable="false">Frontier of God · Minecraft Java 1.21.1</string>
+  <string name="woid_hero_title" translatable="false">Frontier\nof God</string>
+  <string name="woid_home_eyebrow">МИР СООБЩЕСТВА WOIDWATCH</string>
+  <string name="woid_home_tagline">Свой сервер. Твой персонаж. Твои люди.</string>
   <string name="woid_play">Играть на Frontier</string>
-  <string name="woid_profile">Профиль, гардероб и друзья</string>
+  <string name="woid_home_play">Играть на Frontier →</string>
+  <string name="woid_profile">Профиль</string>
+  <string name="woid_home_nav">⌂\nГлавная</string>
+  <string name="woid_wardrobe_nav">◇\nГардероб</string>
+  <string name="woid_friends_nav">☷\nДрузья</string>
   <string name="woid_discord">Discord Фронтира</string>
   <string name="woid_controls">Управление</string>
+  <string name="woid_home_controls_description">Профили для телефона и геймпада</string>
+  <string name="woid_home_open">Открыть</string>
+  <string name="woid_launcher_settings">Настройки лаунчера</string>
   <string name="woid_touch_editor">Редактор сенсорных кнопок</string>
   <string name="woid_gamepad">Настроить геймпад</string>
   <string name="woid_licenses">Лицензии открытого ПО</string>

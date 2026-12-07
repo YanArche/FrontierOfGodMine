@@ -3,6 +3,8 @@ package net.kdt.pojavlaunch;
 import android.app.Dialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.RippleDrawable;
+import android.view.Gravity;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.text.InputType;
@@ -12,8 +14,10 @@ import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-final class WoidWatchScreens {
-    private static final int MINT=0xff85edcc, PAPER=0xffedf5f1, MUTED=0xffb8d2cc;
+public final class WoidWatchScreens {
+    private static final int MINT=0xffbdffd9, PAPER=0xfff7effc, MUTED=0xffc0b5ca,
+        BASE=0xff0d0b14, PANEL=0xff1a1626, LINE=0xff393047;
+    private static final int ACCOUNT=0, WARDROBE=1, FRIENDS=2;
     private final LauncherActivity activity;
     private final Dialog dialog;
     private final LinearLayout body, tabs;
@@ -22,16 +26,19 @@ final class WoidWatchScreens {
     private int generation;
     private WoidWatchAvatarView avatar;
 
-    static void open(LauncherActivity activity){new WoidWatchScreens(activity);}
-    private WoidWatchScreens(LauncherActivity activity){
+    static void open(LauncherActivity activity){new WoidWatchScreens(activity,ACCOUNT);}
+    public static void openWardrobe(LauncherActivity activity){new WoidWatchScreens(activity,WARDROBE);}
+    public static void openFriends(LauncherActivity activity){new WoidWatchScreens(activity,FRIENDS);}
+    private WoidWatchScreens(LauncherActivity activity,int initialPage){
         this.activity=activity;dialog=new Dialog(activity);
         LinearLayout root=column();root.setPadding(dp(16),dp(16),dp(16),dp(14));
-        GradientDrawable surface=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xff1b343a,0xff0c161d});
-        surface.setCornerRadius(dp(18));root.setBackground(surface);
-        root.addView(label("WoidWatch",24,MINT,true));
+        root.setBackground(surface(BASE,LINE,22));
+        TextView heading=label("WOIDWATCH",14,MINT,true);
+        heading.setLetterSpacing(.11f);root.addView(heading);
         HorizontalScrollView strip=new HorizontalScrollView(activity);strip.setHorizontalScrollBarEnabled(false);
         tabs=new LinearLayout(activity);strip.addView(tabs);root.addView(strip);
-        ScrollView scroll=new ScrollView(activity);body=column();scroll.addView(body);
+        ScrollView scroll=new ScrollView(activity);body=column();
+        scroll.setFillViewport(true);body.setPadding(0,dp(6),0,dp(8));scroll.addView(body);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         status=label("",13,MUTED,false);root.addView(status);
         button(root,"Закрыть",false,dialog::dismiss);
@@ -39,8 +46,8 @@ final class WoidWatchScreens {
         dialog.show();
         int screen=activity.getResources().getDisplayMetrics().heightPixels;
         dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        dialog.getWindow().setLayout(Math.min(dp(570),activity.getResources().getDisplayMetrics().widthPixels-dp(20)),Math.min(dp(670),screen-dp(36)));
-        show(0);
+        dialog.getWindow().setLayout(Math.min(dp(520),activity.getResources().getDisplayMetrics().widthPixels-dp(16)),Math.min(dp(700),screen-dp(36)));
+        show(initialPage);
     }
     private int dp(int n){return Math.round(n*activity.getResources().getDisplayMetrics().density);}
     private LinearLayout column(){LinearLayout layout=new LinearLayout(activity);layout.setOrientation(1);return layout;}
@@ -49,10 +56,23 @@ final class WoidWatchScreens {
         if(bold)view.setTypeface(Typeface.DEFAULT_BOLD);
         view.setPadding(0,dp(8),0,dp(6));return view;
     }
+    private GradientDrawable surface(int fill,int outline,int radius){
+        GradientDrawable shape=new GradientDrawable();shape.setColor(fill);shape.setCornerRadius(dp(radius));
+        if(outline!=0)shape.setStroke(dp(1),outline);return shape;
+    }
     private void button(LinearLayout target,String text,boolean selected,Runnable action){
-        Button button=new Button(activity);button.setAllCaps(false);button.setText(text);button.setTextColor(selected?0xff0a2019:PAPER);
-        button.setBackgroundTintList(ColorStateList.valueOf(selected?MINT:0xff27434a));
-        button.setOnClickListener(v->action.run());target.addView(button);
+        Button button=new Button(activity);button.setAllCaps(false);button.setText(text);
+        button.setTextColor(selected?0xff152019:PAPER);button.setTextSize(14);
+        button.setMinHeight(dp(48));button.setMinimumHeight(dp(48));button.setMinWidth(0);
+        button.setStateListAnimator(null);button.setBackgroundTintList(null);
+        button.setPadding(dp(9),dp(8),dp(9),dp(8));
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(selected?0x2a132219:0x26bdffd9),
+            surface(selected?MINT:PANEL,selected?0:LINE,13),surface(Color.WHITE,0,13)));
+        button.setOnClickListener(v->action.run());
+        boolean row=target.getOrientation()==LinearLayout.HORIZONTAL;
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(row?-2:-1,-2);
+        if(row)lp.setMarginEnd(dp(6));else lp.bottomMargin=dp(6);
+        target.addView(button,lp);
     }
     private EditText field(String hint,boolean password){
         EditText field=new EditText(activity);field.setSingleLine(true);field.setHint(hint);
@@ -64,10 +84,10 @@ final class WoidWatchScreens {
         generation++;tabs.removeAllViews();body.removeAllViews();status.setText("");
         String[] names={"Аккаунт","Гардероб","Друзья"};
         for(int i=0;i<names.length;i++){int next=i;button(tabs,names[i],i==page,()->show(next));}
-        body.addView(label(names[page],21,PAPER,true));
-        if(page==0)account();
-        else if(page==1)load("/desktop/wardrobe",new JSONObject(),this::wardrobe);
-        else if(page==2)load("/desktop/social",new JSONObject(),this::friends);
+        body.addView(label(names[page],26,PAPER,true));
+        if(page==ACCOUNT)account();
+        else if(page==WARDROBE)load("/desktop/wardrobe",new JSONObject(),this::wardrobe);
+        else if(page==FRIENDS)load("/desktop/social",new JSONObject(),this::friends);
     }
     private interface Work {JSONObject run()throws Exception;}
     private interface Done {void result(JSONObject data)throws Exception;}
@@ -162,39 +182,83 @@ final class WoidWatchScreens {
         });
     }
     private void wardrobe(JSONObject data)throws Exception{
-        body.removeAllViews();body.addView(label("Образ персонажа",21,PAPER,true));
-        body.addView(label(data.optString("skin").isEmpty()?"Базовый скин · Стив":"Базовый скин · пользовательский",15,MUTED,false));
+        body.removeAllViews();
+        body.addView(label("ПЕРСОНАЖ",11,MINT,true));
+        body.addView(label("Гардероб",28,PAPER,true));
+        boolean custom=!data.optString("skin").isEmpty();
         avatar=null;
-        if(!data.optString("skin").isEmpty()){
+        if(custom){
             byte[] png=android.util.Base64.decode(data.getString("skin"),android.util.Base64.DEFAULT);
             android.graphics.Bitmap skin=android.graphics.BitmapFactory.decodeByteArray(png,0,png.length);
-            if(skin!=null&&skin.getWidth()==64&&skin.getHeight()==64){
+            if(skin!=null&&skin.getWidth()==64&&skin.getHeight()==64)
                 avatar=new WoidWatchAvatarView(activity,skin);
-                body.addView(avatar,new LinearLayout.LayoutParams(-1,dp(232)));
-                avatar.showCape(capeArt(data.optString("cape")),false);
-                LinearLayout angles=new LinearLayout(activity);
-                button(angles,"Спереди",false,()->avatar.turn(false));
-                button(angles,"Со спины",false,()->avatar.turn(true));
-                body.addView(angles);
-            }
         }
-        button(body,"Загрузить базовый скин PNG",false,()->activity.woidwatchPickSkin(this));
-        if(!data.optString("skin").isEmpty())
-            button(body,"Вернуть Стива",false,()->load("/desktop/wardrobe",action("skin","skin",""),this::wardrobe));
+        final WoidWatchAvatarView model=avatar;
+        final android.graphics.Bitmap equippedCape=capeArt(data.optString("cape"));
+        final TextView previewBanner=label("Надетый образ",13,MINT,true);
+        if(model!=null){
+            body.addView(label("Поверни модель, чтобы осмотреть образ со всех сторон.",14,MUTED,false));
+            body.addView(model,new LinearLayout.LayoutParams(-1,dp(245)));
+            model.showCape(equippedCape,false);
+            LinearLayout angles=new LinearLayout(activity);
+            angles.setGravity(Gravity.CENTER_HORIZONTAL);
+            button(angles,"Спереди",false,()->model.turn(false));
+            button(angles,"Со спины",false,()->model.turn(true));
+            body.addView(angles);
+            body.addView(previewBanner);
+        }else{
+            body.addView(label(custom?"Не удалось открыть скин.":"Базовый скин · Стив",14,MUTED,false));
+        }
+        LinearLayout skinCard=column();
+        skinCard.setPadding(dp(12),dp(8),dp(12),dp(6));
+        skinCard.setBackground(surface(PANEL,LINE,17));
+        if(model!=null)skinCard.addView(label("Модель · "+(model.hasSlimArms()?"Slim":"Classic"),13,MUTED,false));
+        button(skinCard,"Загрузить свой скин PNG",false,()->activity.woidwatchPickSkin(this));
+        if(custom)button(skinCard,"Вернуть Стива",false,
+            ()->load("/desktop/wardrobe",action("skin","skin",""),this::wardrobe));
+        body.addView(skinCard);
+        body.addView(label("Мои вещи",20,PAPER,true));
         JSONObject catalog=data.getJSONObject("catalog");JSONArray owned=data.getJSONArray("owned");
+        java.util.List<String> ownedIds=new java.util.ArrayList<>();
+        java.util.List<String> capePreviews=new java.util.ArrayList<>();
         for(java.util.Iterator<String> keys=catalog.keys();keys.hasNext();){
             String id=keys.next();JSONArray item=catalog.getJSONArray(id);String slot=item.getString(0);
-            boolean equipped=id.equals(data.optString(slot)),have=false;
+            boolean have=false;
             for(int i=0;i<owned.length();i++)if(id.equals(owned.getString(i)))have=true;
-            String op=equipped?"remove":have?"equip":"claim";
-            if(slot.equals("cape")&&avatar!=null){
-                android.graphics.Bitmap image=capeArt(id);
-                if(image!=null)button(body,"Примерить · "+item.getString(1),false,()->avatar.showCape(image,true));
+            if(have)ownedIds.add(id);
+            if("cape".equals(slot)&&model!=null&&id.matches("cape_[1-4]"))capePreviews.add(id);
+        }
+        if(ownedIds.isEmpty())body.addView(label("В гардеробе пока нет предметов.",14,MUTED,false));
+        java.util.Collections.sort(ownedIds);
+        java.util.Collections.sort(capePreviews);
+        for(String id:ownedIds){
+            JSONArray item=catalog.getJSONArray(id);String slot=item.getString(0);
+            boolean equipped=id.equals(data.optString(slot));
+            button(body,item.getString(1)+" · "+(equipped?"Надето · снять":"Надеть"),equipped,
+                ()->load("/desktop/wardrobe",action(equipped?"remove":"equip","item",equipped?slot:id),this::wardrobe));
+        }
+        if(!capePreviews.isEmpty()){
+            body.addView(label("Примерка плащей",18,PAPER,true));
+            body.addView(label("Примерка не меняет снаряжение и не списывает монеты.",13,MUTED,false));
+            for(String id:capePreviews){
+                String name=catalog.getJSONArray(id).getString(1);
+                button(body,name,false,()->{
+                    android.graphics.Bitmap image=capeArt(id);
+                    if(image!=null){
+                        model.showCape(image,true);
+                        previewBanner.setText("Примерка · "+name);
+                        model.requestRectangleOnScreen(new android.graphics.Rect(0,0,model.getWidth(),model.getHeight()),false);
+                    }
+                });
             }
-            if(have)button(body,item.getString(1)+" · "+(equipped?"Надето · снять":"Надеть"),equipped,
-                ()->load("/desktop/wardrobe",action(op,"item",equipped?slot:id),this::wardrobe));
+            button(body,"Вернуть надетый образ",false,()->{
+                model.showCape(equippedCape,true);
+                previewBanner.setText("Надетый образ");
+                model.requestRectangleOnScreen(new android.graphics.Rect(0,0,model.getWidth(),model.getHeight()),false);
+            });
         }
         JSONArray sets=data.getJSONArray("sets");
+        body.addView(label("Комплекты",18,PAPER,true));
         for(String slot:new String[]{"1","2"}){
             button(body,"Сохранить комплект "+slot,false,()->load("/desktop/wardrobe",action("save","item",slot),this::wardrobe));
             for(int i=0;i<sets.length();i++)if(slot.equals(sets.getString(i)))
@@ -208,7 +272,10 @@ final class WoidWatchScreens {
         }catch(IOException unavailable){return null;}
     }
     private void friends(JSONObject data)throws Exception{
-        body.removeAllViews();body.addView(label("Друзья и приглашения",21,PAPER,true));
+        body.removeAllViews();
+        body.addView(label("СООБЩЕСТВО",11,MINT,true));
+        body.addView(label("Друзья",28,PAPER,true));
+        body.addView(label("Друзья и приглашения Frontier.",14,MUTED,false));
         EditText nick=field("Ник игрока",false);
         button(body,"Отправить заявку",true,()->social("request",nick.getText().toString().trim()));
         button(body,"Заблокировать",false,()->social("block",nick.getText().toString().trim()));

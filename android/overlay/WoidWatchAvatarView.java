@@ -17,7 +17,10 @@ final class WoidWatchAvatarView extends View {
     }
     private final ArrayList<Face> faces=new ArrayList<>(40);
     private final Paint pixels=new Paint();
-    private final Paint background=new Paint();
+    private static final int TEXEL_SCALE=4;
+    private final Paint background=new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint accent=new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF stageBounds=new RectF();
     private final Matrix transform=new Matrix();
     private final Path clip=new Path();
     private final Bitmap skin;
@@ -26,8 +29,12 @@ final class WoidWatchAvatarView extends View {
     private float yaw=-24,lastX,centerX,centerY,scale;
     WoidWatchAvatarView(Context context,Bitmap skin) {
         super(context);
-        this.skin=skin;
         slim=isSlim(skin);
+        // Keep the 64x64 atlas pixel art crisp on hardware canvases that
+        // interpolate transformed bitmaps regardless of the native filter flag.
+        this.skin=Bitmap.createScaledBitmap(skin,64*TEXEL_SCALE,64*TEXEL_SCALE,false);
+        pixels.setFilterBitmap(false);
+        pixels.setAntiAlias(false);
         setContentDescription("Трёхмерная примерка скина. Проведи пальцем, чтобы повернуть.");
     }
     private static boolean isSlim(Bitmap skin) {
@@ -36,6 +43,7 @@ final class WoidWatchAvatarView extends View {
            Color.alpha(skin.getPixel(47,52+y))!=0) return false;
         return true;
     }
+    boolean hasSlimArms(){return slim;}
     void showCape(Bitmap value, boolean lookBack) {
         cape=value;if(lookBack)yaw=180;invalidate();
     }
@@ -52,11 +60,26 @@ final class WoidWatchAvatarView extends View {
             default:return true;
         }
     }
+    @Override protected void onSizeChanged(int width,int height,int oldWidth,int oldHeight){
+        super.onSizeChanged(width,height,oldWidth,oldHeight);
+        float edge=getResources().getDisplayMetrics().density;
+        stageBounds.set(edge*.5f,edge*.5f,width-edge*.5f,height-edge*.5f);
+        if(width>0&&height>0)background.setShader(new RadialGradient(width*.5f,height*.69f,
+            Math.max(width,height)*.58f,new int[]{0xff5a3f77,0xff211732,0xff15101e},
+            new float[]{0f,.65f,1f},Shader.TileMode.CLAMP));
+    }
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         centerX=getWidth()*.5f;centerY=getHeight()*.49f;
         scale=Math.min(getWidth()/24f,getHeight()/41f);
-        background.setColor(0xff261b35);canvas.drawRoundRect(0,0,getWidth(),getHeight(),20,20,background);
+        float dp=getResources().getDisplayMetrics().density;
+        float corner=20*dp;
+        canvas.drawRoundRect(stageBounds,corner,corner,background);
+        accent.setStyle(Paint.Style.STROKE);accent.setColor(0xff493961);accent.setStrokeWidth(dp);
+        canvas.drawRoundRect(stageBounds,corner,corner,accent);
+        accent.setStyle(Paint.Style.FILL);accent.setColor(0x44110b16);
+        float ground=centerY+16.9f*scale;
+        canvas.drawOval(centerX-8.5f*scale,ground-1.6f*scale,centerX+8.5f*scale,ground+1.6f*scale,accent);
         faces.clear();
         int arm=slim?3:4;
         body(-4,-16,8,8,8,0,0,32,0);body(-4,-8,8,12,4,16,16,16,32);
@@ -100,6 +123,10 @@ final class WoidWatchAvatarView extends View {
             sum+=rz*.989f-y*.148f;
         }
         float cross=(dst[2]-dst[0])*(dst[5]-dst[1])-(dst[3]-dst[1])*(dst[4]-dst[0]);
-        if(cross>0.02)faces.add(new Face(image,new float[]{u,v,u+w,v,u+w,v+h,u,v+h},dst,sum*.25f));
+        if(cross>0.02){
+            int texels=image==skin?TEXEL_SCALE:1;
+            float left=u*texels,top=v*texels,right=(u+w)*texels,bottom=(v+h)*texels;
+            faces.add(new Face(image,new float[]{left,top,right,top,right,bottom,left,bottom},dst,sum*.25f));
+        }
     }
 }

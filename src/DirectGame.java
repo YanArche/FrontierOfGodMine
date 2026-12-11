@@ -238,6 +238,7 @@ final class DirectGame {
                 long started=System.nanoTime(), connecting=0;
                 boolean graphicsStartup=false,modLoading=false;
                 var p=builder.start();
+                var presence=DiscordPresence.track(p,verifyOnly);
                 try(var lines=p.inputReader()){
                     String line;
                     while((line=lines.readLine())!=null){
@@ -248,7 +249,10 @@ final class DirectGame {
                         if(line.contains("NeoForge mod loading"))log.accept("NeoForge загружает моды");
                         else if(line.contains("Reloading ResourceManager"))log.accept("Minecraft загружает ресурспаки");
                         else if(line.contains("Sound engine started"))log.accept("Звук игры готов");
-                        else if(line.contains("minecraft:textures/atlas/gui.png-atlas"))log.accept("Интерфейс Minecraft загружен");
+                        else if(DiscordPresence.isGameReadyLine(line)){
+                            presence.ready();
+                            log.accept("Интерфейс Minecraft загружен");
+                        }
                         else if(line.contains("ConnectScreen/")&&line.contains("Connecting to ")){
                             connecting=System.nanoTime();
                             log.accept("Подключение к серверу Frontier · запуск "+java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(connecting-started)+" с");
@@ -262,6 +266,7 @@ final class DirectGame {
                     }
                 }
                 int code=p.waitFor();
+                presence.exited();
                 if(code==0)break;
                 if(attempt==0&&!verifyOnly&&earlyWindow&&graphicsStartup&&!modLoading){
                     Path latest=game.resolve("logs/latest.log");

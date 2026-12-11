@@ -4,9 +4,12 @@ import time
 
 from flask import abort, jsonify, request
 
+import launcher_presence
+
 
 def install(app, database, digest):
     with database() as db:
+        launcher_presence.install(db)
         db.executescript("""
             CREATE TABLE IF NOT EXISTS friend_requests(sender TEXT, recipient TEXT,
                 PRIMARY KEY(sender,recipient));
@@ -26,6 +29,7 @@ def install(app, database, digest):
             return [row[0] for row in db.execute(sql,(name,))]
         return jsonify(
             friends=column("SELECT second FROM friends WHERE first=? ORDER BY second"),
+            launcherOnline=launcher_presence.online_friends(db,name),
             incoming=column("SELECT sender FROM friend_requests WHERE recipient=? ORDER BY sender"),
             outgoing=column("SELECT recipient FROM friend_requests WHERE sender=? ORDER BY recipient"),
             blocked=column("SELECT target FROM blocks WHERE owner=? ORDER BY target"),
@@ -52,6 +56,11 @@ def install(app, database, digest):
             if not user:
                 abort(401)
             name=user[0]
+            if action=="launcher_heartbeat":
+                if scoped:
+                    abort(403)
+                launcher_presence.heartbeat(db,name)
+                return jsonify(ttlSeconds=launcher_presence.TTL_SECONDS)
             if action=="view":
                 return overview(db,name)
             target=data.get("target")

@@ -121,7 +121,7 @@ final class Library {
             manager.addActionListener(e->{if(!playing[0])LauncherManager.open(frame,settings,imp);});
             friends.addActionListener(e->{if(!playing[0])new FriendsPanel(frame);});
             new Timer(3500,e->{try{Path f=LauncherUpdates.home().resolve("update-status.txt");if(Files.exists(f))updates.setToolTipText(Files.readString(f));}catch(IOException ignored){}}).start();
-            frame.setContentPane(root);frame.setMinimumSize(new Dimension(1020,530));frame.setSize(1110,680);frame.setLocationRelativeTo(null);frame.setVisible(true);if(ready!=null)Files.createFile(ready);
+            frame.setContentPane(root);frame.setMinimumSize(new Dimension(1020,530));frame.setSize(1110,680);frame.setLocationRelativeTo(null);frame.setVisible(true);LauncherPresence.start(frame);if(ready!=null)Files.createFile(ready);
         }catch(Exception ex){ex.printStackTrace();System.exit(1);}
     }
 }

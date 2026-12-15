@@ -3374,6 +3374,21 @@
       "sha256": "07ff85855451b2cb5a2bb1634b5fba373981cb8999468f398cbb9228f072873c",
       "server": true,
       "repo": "pack/config/zombifiedplayer-server.toml"
+    },
+    "config/backpacked.backpack.toml": {
+      "sha256": "56a89eed8f554bb4800aeed1261516fba870aa0767f46b4c47ae9ab9659ecc35",
+      "server": true,
+      "repo": "pack/frontier-r12-backpacks/backpacked.backpack.toml"
+    },
+    "mods/backpacked-neoforge-1.21.1-3.0.5-signed.jar": {
+      "sha256": "203f673ec7ea9e805ef10aff2725d770e0d9fba7add801dec5e31b312b419c01",
+      "server": true,
+      "url": "https://github.com/MrCrayfish/Backpacked/releases/download/v1.21.1-3.0.5/backpacked-neoforge-1.21.1-3.0.5-signed.jar"
+    },
+    "mods/frontier-backpack-policy-1.0.2.jar": {
+      "sha256": "6602e6e3768e8f75dd4adb414423d65a00ec66b881dbb996b2569c65714ea718",
+      "server": true,
+      "repo": "pack/frontier-r12-backpacks/frontier-backpack-policy-1.0.2.jar"
     }
   }
 }

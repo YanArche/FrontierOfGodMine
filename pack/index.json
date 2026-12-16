@@ -3389,6 +3389,11 @@
       "sha256": "6602e6e3768e8f75dd4adb414423d65a00ec66b881dbb996b2569c65714ea718",
       "server": true,
       "repo": "pack/frontier-r12-backpacks/frontier-backpack-policy-1.0.2.jar"
+    },
+    "resourcepacks/Frontier Russian/assets/backpacked/lang/ru_ru.json": {
+      "sha256": "dfd35f2e92b8ae34ce4c4d42949ed0a5dabba80d5dca04c2e11c210df36dd7b3",
+      "server": false,
+      "repo": "pack/frontier-backpacked-ru/ru_ru.json"
     }
   }
 }

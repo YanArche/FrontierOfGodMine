@@ -1,0 +1,552 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier_field_sons_of_sins"
+	group: ""
+	id: "3B8E367679C1B0EE"
+	images: [ ]
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:book"
+			}
+			id: "37F3152DA50724C7"
+			shape: "diamond"
+			tasks: [{
+				id: "424315877E38CC1E"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37F3152DA50724C7"]
+			icon: {
+				id: "sons_of_sins:osseous_sword"
+			}
+			id: "782907D8F1EB913A"
+			tasks: [{
+				consume_items: false
+				id: "6786470F40CED829"
+				item: { count: 1, id: "sons_of_sins:osseous_sword" }
+				type: "item"
+			}]
+			x: 2.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["782907D8F1EB913A"]
+			icon: {
+				id: "sons_of_sins:ether_ashes"
+			}
+			id: "2170D462A9B0C7EB"
+			rewards: [{
+				id: "795BAFCD492A79FE"
+				type: "xp"
+				xp: 105
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:to_dust_you_shall_return"
+				criterion: ""
+				id: "16DEA6AEA911A0A9"
+				type: "advancement"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2170D462A9B0C7EB"]
+			icon: {
+				id: "sons_of_sins:soul_steel"
+			}
+			id: "5BD5EB696213C75A"
+			rewards: [{
+				id: "1AD77A19CE8B9492"
+				type: "xp"
+				xp: 115
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:freddys_favorite_alloy"
+				criterion: ""
+				id: "318F62580CEDEEB0"
+				type: "advancement"
+			}]
+			x: 6.75d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BD5EB696213C75A"]
+			icon: {
+				id: "sons_of_sins:sickle_of_struggle"
+			}
+			id: "7C9A32E58F535E74"
+			tasks: [{
+				consume_items: false
+				id: "4BF81DE28070D0EA"
+				item: { count: 1, id: "sons_of_sins:sickle_of_struggle" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C9A32E58F535E74"]
+			icon: {
+				id: "sons_of_sins:bottle_of_blood"
+			}
+			id: "6C452AC18F328BDB"
+			rewards: [{
+				id: "059F7F802E21B96C"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:its_morbin_time"
+				criterion: ""
+				id: "7614A5F04AF6160C"
+				type: "advancement"
+			}]
+			x: 11.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C452AC18F328BDB"]
+			icon: {
+				id: "sons_of_sins:blood_bucket"
+			}
+			id: "162D658954B89759"
+			rewards: [{
+				id: "5980F803A1F622FB"
+				type: "xp"
+				xp: 80
+			}]
+			shape: "diamond"
+			tasks: [{
+				advancement: "sons_of_sins:lazarus_pit"
+				criterion: ""
+				id: "235B3300EDE93491"
+				type: "advancement"
+			}]
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C9A32E58F535E74"]
+			icon: {
+				id: "sons_of_sins:sickle_of_struggle"
+			}
+			id: "0B1ECB5E1CFE6801"
+			rewards: [{
+				id: "30794E3FAF7D9425"
+				type: "xp"
+				xp: 95
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:slice_all"
+				criterion: ""
+				id: "34F6C90C62E8C9D5"
+				type: "advancement"
+			}]
+			x: 9.0d
+			y: 2.25d
+		}
+		{
+			dependencies: ["0B1ECB5E1CFE6801"]
+			icon: {
+				id: "sons_of_sins:creeper_ribs"
+			}
+			id: "2E821C866D9D0153"
+			rewards: [{
+				id: "2F590EA61A614F56"
+				type: "xp"
+				xp: 90
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:slimy_and_satisfying"
+				criterion: ""
+				id: "210531793C5EAFA6"
+				type: "advancement"
+			}]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["0B1ECB5E1CFE6801"]
+			icon: {
+				id: "sons_of_sins:flesh_carcass"
+			}
+			id: "37621B58A20F9D11"
+			tasks: [{
+				consume_items: false
+				id: "48334066B2981B0B"
+				item: { count: 1, id: "sons_of_sins:flesh_carcass" }
+				type: "item"
+			}]
+			x: 11.25d
+			y: 2.25d
+		}
+		{
+			dependencies: [
+				"37621B58A20F9D11"
+				"162D658954B89759"
+			]
+			icon: {
+				id: "sons_of_sins:flesh_carcass"
+			}
+			id: "7C93CDD383B9CE8E"
+			rewards: [{
+				id: "5C22449648255783"
+				type: "xp"
+				xp: 85
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:original_sin"
+				criterion: ""
+				id: "19022C2F4C0EE815"
+				type: "advancement"
+			}]
+			x: 13.5d
+			y: 2.25d
+		}
+		{
+			dependencies: ["7C93CDD383B9CE8E"]
+			icon: {
+				id: "sons_of_sins:heart"
+			}
+			id: "15D045400065A3EA"
+			rewards: [{
+				id: "71574F37F3FF7F28"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:half_blood"
+				criterion: ""
+				id: "08A0AD68B8431A98"
+				type: "advancement"
+			}]
+			x: 15.75d
+			y: 2.25d
+		}
+		{
+			dependencies: ["162D658954B89759"]
+			icon: {
+				id: "sons_of_sins:crystallized_ether"
+			}
+			id: "4E176975FCE0AFC0"
+			rewards: [{
+				id: "719AA96DC182AFFB"
+				type: "xp"
+				xp: 110
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:ash_diamond"
+				criterion: ""
+				id: "0F9609B2A79429B8"
+				type: "advancement"
+			}]
+			x: 13.5d
+			y: -2.25d
+		}
+		{
+			dependencies: ["4E176975FCE0AFC0"]
+			icon: {
+				id: "sons_of_sins:urn"
+			}
+			id: "7956E5B0DA2FD44A"
+			tasks: [{
+				consume_items: false
+				id: "507D47DE8B2A0D54"
+				item: { count: 1, id: "sons_of_sins:urn" }
+				type: "item"
+			}]
+			x: 15.75d
+			y: -2.25d
+		}
+		{
+			dependencies: ["7956E5B0DA2FD44A"]
+			icon: {
+				id: "sons_of_sins:ether_sword"
+			}
+			id: "2A0DDB124466ECA3"
+			rewards: [{
+				id: "0E26FC671BCEB787"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:a_heal_stick"
+				criterion: ""
+				id: "6D252FBBCB998535"
+				type: "advancement"
+			}]
+			x: 18.0d
+			y: -2.25d
+		}
+		{
+			dependencies: ["7956E5B0DA2FD44A"]
+			icon: {
+				id: "sons_of_sins:remnant_chestplate"
+			}
+			id: "210599DC25C44456"
+			rewards: [{
+				id: "7693695A0AED2BBA"
+				type: "xp"
+				xp: 125
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:sinbuster_armor"
+				criterion: ""
+				id: "1DEE60980EB79362"
+				type: "advancement"
+			}]
+			x: 18.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["7956E5B0DA2FD44A"]
+			icon: {
+				id: "sons_of_sins:shape_shifting_tool"
+			}
+			id: "009271764013DE0F"
+			rewards: [{
+				id: "457B4484156DD967"
+				type: "xp"
+				xp: 130
+			}]
+			tasks: [{
+				advancement: "sons_of_sins:ghost_like_paxel"
+				criterion: ""
+				id: "1FD74E66321723BE"
+				type: "advancement"
+			}]
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["162D658954B89759"]
+			hide_dependency_lines: true
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			id: "10F9A4CA73D997C9"
+			shape: "diamond"
+			tasks: [{
+				id: "48A02C854A34A5D9"
+				type: "checkmark"
+			}]
+			x: 20.25d
+			y: 2.25d
+		}
+		{
+			dependencies: ["15D045400065A3EA"]
+			icon: {
+				id: "sons_of_sins:creeper_ribs"
+			}
+			id: "1E05365FF268382D"
+			tasks: [{
+				id: "0F89A2967F9F3A20"
+				type: "checkmark"
+			}]
+			x: 15.75d
+			y: 4.5d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:butcher_spawn_egg"
+			}
+			id: "748E461F66C1B9CC"
+			rewards: [{
+				id: "6507EADB7C298619"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "frontier:bestiary_butcher"
+				criterion: ""
+				id: "7558432540CB10F6"
+				type: "advancement"
+			}]
+			x: 20.25d
+			y: 4.5d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:prowler_spawn_egg"
+			}
+			id: "2296F9926C4C79A8"
+			rewards: [{
+				id: "6FDEED4EB681828A"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "frontier:bestiary_prowler"
+				criterion: ""
+				id: "798419E7CAD571B0"
+				type: "advancement"
+			}]
+			x: 22.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:wistiver_spawn_egg"
+			}
+			id: "6D266FBF95851B19"
+			rewards: [{
+				id: "2BD0A83751DB1245"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "frontier:bestiary_wistiver"
+				criterion: ""
+				id: "3600ACAE0DA8B60F"
+				type: "advancement"
+			}]
+			x: 24.75d
+			y: 4.5d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:curse_spawn_egg"
+			}
+			id: "356867A9735159DA"
+			rewards: [{
+				id: "6E5F3D46EBB6E3BD"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "frontier:bestiary_curse"
+				criterion: ""
+				id: "4E1B60F1D37AEDAE"
+				type: "advancement"
+			}]
+			x: 27.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:blud_spawn_egg"
+			}
+			id: "79004103BDE5D918"
+			rewards: [{
+				id: "15F56BE57F808792"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "frontier:bestiary_blud"
+				criterion: ""
+				id: "2264090E12F1EA51"
+				type: "advancement"
+			}]
+			x: 20.25d
+			y: 6.75d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:walking_bed_spawn_egg"
+			}
+			id: "64CD315A4EE85CBD"
+			tasks: [{
+				entity: "sons_of_sins:walking_bed"
+				id: "6AF1ED91283875AE"
+				type: "kill"
+				value: 1L
+			}]
+			x: 22.5d
+			y: 6.75d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:kelvin_spawn_egg"
+			}
+			id: "03902434201288D4"
+			tasks: [{
+				entity: "sons_of_sins:kelvin"
+				id: "4A8E3ADB3EB8347A"
+				type: "kill"
+				value: 1L
+			}]
+			x: 24.75d
+			y: 6.75d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:guzzler_spawn_egg"
+			}
+			id: "53802D7C4CDBBF65"
+			rewards: [{
+				id: "76BAA62F2F3B2D9C"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "frontier:bestiary_guzzler"
+				criterion: ""
+				id: "56E1C89B70F4DD1C"
+				type: "advancement"
+			}]
+			x: 20.25d
+			y: 9.0d
+		}
+		{
+			dependencies: ["10F9A4CA73D997C9"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:devourer_spawn_egg"
+			}
+			id: "5E787E479CF92D5A"
+			rewards: [{
+				id: "631E01DDC49B3F4A"
+				type: "xp"
+				xp: 120
+			}]
+			tasks: [{
+				advancement: "frontier:bestiary_devourer"
+				criterion: ""
+				id: "709B37C643029E52"
+				type: "advancement"
+			}]
+			x: 22.5d
+			y: 9.0d
+		}
+		{
+			dependencies: ["162D658954B89759"]
+			hide_dependency_lines: true
+			icon: {
+				id: "sons_of_sins:flesh_pickaxe"
+			}
+			id: "040789A5E02B845F"
+			tasks: [{
+				consume_items: false
+				id: "18AA53EF175C31EC"
+				item: { count: 1, id: "sons_of_sins:flesh_pickaxe" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: -4.5d
+		}
+	]
+}

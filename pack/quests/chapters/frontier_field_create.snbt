@@ -1,0 +1,1011 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier_field_create"
+	group: ""
+	id: "6B579D8C33502353"
+	images: [ ]
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "create:andesite_alloy"
+			}
+			id: "70EA2F74C7C65554"
+			shape: "diamond"
+			tasks: [{
+				id: "7576705515935C2D"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["70EA2F74C7C65554"]
+			icon: {
+				id: "create:cogwheel"
+			}
+			id: "57BDF74CA0E8E764"
+			tasks: [{
+				id: "4C80A2F22687B603"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["57BDF74CA0E8E764"]
+			icon: {
+				id: "create:andesite_alloy"
+			}
+			id: "321815BB6805DE3D"
+			tasks: [{
+				consume_items: false
+				id: "53591B7AD58713CE"
+				item: { count: 1, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"321815BB6805DE3D"
+				"5C042951B334AFAD"
+			]
+			icon: {
+				id: "create:water_wheel"
+			}
+			id: "34BC3469612E9B16"
+			rewards: [{
+				id: "009A31D269D96EC1"
+				type: "xp"
+				xp: 75
+			}]
+			tasks: [{
+				id: "7949D3C2030FE96D"
+				item: { count: 1, id: "create:water_wheel" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["34BC3469612E9B16"]
+			icon: {
+				id: "create:large_cogwheel"
+			}
+			id: "37C023F5C5F43EB6"
+			tasks: [{
+				advancement: "create:shifting_gears"
+				criterion: ""
+				id: "61146259B6B3717E"
+				type: "advancement"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37C023F5C5F43EB6"]
+			icon: {
+				id: "create:goggles"
+			}
+			id: "1F86A825505BFD13"
+			tasks: [{
+				consume_items: false
+				id: "12E8B08EEA74BF81"
+				item: { count: 1, id: "create:goggles" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F86A825505BFD13"]
+			icon: {
+				id: "create:windmill_bearing"
+			}
+			id: "0B19C6FFA7237A6E"
+			tasks: [{
+				consume_items: false
+				id: "4D77BFC48D8D9957"
+				item: { count: 1, id: "create:windmill_bearing" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["34BC3469612E9B16"]
+			hide_dependency_lines: true
+			icon: {
+				id: "create:mechanical_press"
+			}
+			id: "66F64081D089DB78"
+			rewards: [{
+				id: "6C8C58D4109FC564"
+				type: "xp"
+				xp: 80
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "427FAC8E904E1B67"
+				item: { count: 1, id: "create:mechanical_press" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["66F64081D089DB78"]
+			icon: {
+				id: "create:millstone"
+			}
+			id: "5ACABF884125F716"
+			tasks: [{
+				consume_items: false
+				id: "58193A8F4EB3760A"
+				item: { count: 1, id: "create:millstone" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["5ACABF884125F716"]
+			icon: {
+				id: "create:mechanical_mixer"
+			}
+			id: "72EE9D26888788E1"
+			rewards: [{
+				id: "413BDA3C68E4605F"
+				type: "xp"
+				xp: 85
+			}]
+			tasks: [{
+				id: "5D5D9DCDBA014216"
+				item: { count: 1, id: "create:mechanical_mixer" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["72EE9D26888788E1"]
+			icon: {
+				id: "create:brass_ingot"
+			}
+			id: "126AFCAB9FCB2CAE"
+			tasks: [{
+				consume_items: false
+				id: "039FF0AA4743E9EB"
+				item: { count: 1, id: "create:brass_ingot" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["126AFCAB9FCB2CAE"]
+			icon: {
+				id: "create:encased_fan"
+			}
+			id: "048BED385C26CBEA"
+			tasks: [{
+				advancement: "create:fan_processing"
+				criterion: ""
+				id: "49BD98CE753B0D31"
+				type: "advancement"
+			}]
+			x: 12.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["126AFCAB9FCB2CAE"]
+			icon: {
+				id: "create:deployer"
+			}
+			id: "354C2F72452A18CA"
+			rewards: [{
+				id: "7B47499431990769"
+				type: "xp"
+				xp: 90
+			}]
+			tasks: [{
+				id: "39EF5FBBFF68FF80"
+				item: { count: 1, id: "create:deployer" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["354C2F72452A18CA"]
+			icon: {
+				id: "create:precision_mechanism"
+			}
+			id: "50B8B74D818E30E2"
+			rewards: [{
+				id: "0536F3D6125B1A2A"
+				type: "xp"
+				xp: 105
+			}]
+			tasks: [{
+				id: "65C515CEB429D74E"
+				item: { count: 1, id: "create:precision_mechanism" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["50B8B74D818E30E2"]
+			icon: {
+				id: "create:mechanical_crafter"
+			}
+			id: "637CBBD327CF9BAF"
+			tasks: [{
+				consume_items: false
+				id: "7267270FDE738619"
+				item: { count: 1, id: "create:mechanical_crafter" }
+				type: "item"
+			}]
+			x: 21.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["637CBBD327CF9BAF"]
+			icon: {
+				id: "create:crushing_wheel"
+			}
+			id: "32477DE03CF26E4C"
+			rewards: [{
+				id: "3163931111B71C9E"
+				type: "xp"
+				xp: 95
+			}]
+			tasks: [{
+				id: "0BA0AA86798FADE0"
+				item: { count: 1, id: "create:crushing_wheel" }
+				type: "item"
+			}]
+			x: 24.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["50B8B74D818E30E2"]
+			icon: {
+				id: "create:rotation_speed_controller"
+			}
+			id: "0941ECEC6643C6F0"
+			rewards: [{
+				id: "724825568CF0E1DB"
+				type: "xp"
+				xp: 110
+			}]
+			tasks: [{
+				id: "66D87E3B4966A86E"
+				item: { count: 1, id: "create:rotation_speed_controller" }
+				type: "item"
+			}]
+			x: 21.0d
+			y: 6.65d
+		}
+		{
+			dependencies: [
+				"66F64081D089DB78"
+				"52C8B6B435AE8BDB"
+			]
+			hide_dependency_lines: true
+			icon: {
+				id: "minecraft:lantern"
+			}
+			id: "37E64940BDEDD658"
+			rewards: [{
+				id: "6DD3D6A1B18FBEA5"
+				type: "xp"
+				xp: 160
+			}]
+			tasks: [{
+				advancement: "frontier:workshop_create"
+				criterion: ""
+				id: "5AF01BAD1341E529"
+				type: "advancement"
+			}]
+			x: 24.0d
+			y: 6.65d
+		}
+		{
+			dependencies: ["34BC3469612E9B16"]
+			hide_dependency_lines: true
+			icon: {
+				id: "create:belt_connector"
+			}
+			id: "01C32A2D2BA2A99F"
+			shape: "diamond"
+			tasks: [{
+				id: "6D8373D41594621E"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["01C32A2D2BA2A99F"]
+			icon: {
+				id: "create:andesite_funnel"
+			}
+			id: "72E78700F106A2D4"
+			tasks: [{
+				consume_items: false
+				id: "5419D967203F7A6E"
+				item: { count: 1, id: "create:andesite_funnel" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["72E78700F106A2D4"]
+			icon: {
+				id: "create:mechanical_arm"
+			}
+			id: "6BC2EDD3E32E6E8E"
+			tasks: [{
+				consume_items: false
+				id: "2C5EA5815F420DB2"
+				item: { count: 1, id: "create:mechanical_arm" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["6BC2EDD3E32E6E8E"]
+			icon: {
+				id: "create:item_vault"
+			}
+			id: "50F3D870774707F3"
+			tasks: [{
+				consume_items: false
+				id: "1FDE35DF13EB4E1E"
+				item: { count: 1, id: "create:item_vault" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["50F3D870774707F3"]
+			icon: {
+				id: "create:packager"
+			}
+			id: "076C8D3F3CF7887E"
+			tasks: [{
+				consume_items: false
+				id: "28EF33C68A0BD862"
+				item: { count: 1, id: "create:packager" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["076C8D3F3CF7887E"]
+			icon: {
+				id: "create:stock_ticker"
+			}
+			id: "06DEDAB0505A2E2D"
+			tasks: [{
+				consume_items: false
+				id: "4A2CF8050D575155"
+				item: { count: 1, id: "create:stock_ticker" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["06DEDAB0505A2E2D"]
+			icon: {
+				id: "create:package_frogport"
+			}
+			id: "7B97A6CD7BAF1DE5"
+			tasks: [{
+				advancement: "create:frogport"
+				criterion: ""
+				id: "2E096BCFA02F8041"
+				type: "advancement"
+			}]
+			x: 18.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["06DEDAB0505A2E2D"]
+			icon: {
+				id: "create:factory_gauge"
+			}
+			id: "5621425FB79FFD5D"
+			tasks: [{
+				advancement: "create:factory_gauge"
+				criterion: ""
+				id: "300AF700A0D5086A"
+				type: "advancement"
+			}]
+			x: 21.0d
+			y: 10.45d
+		}
+		{
+			dependencies: ["72EE9D26888788E1"]
+			hide_dependency_lines: true
+			icon: {
+				id: "create:mechanical_pump"
+			}
+			id: "39676839D42814D0"
+			rewards: [{
+				id: "1FAD321B6C26FC03"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "250C7F5DDCB09FF4"
+				item: { count: 1, id: "create:mechanical_pump" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 14.25d
+		}
+		{
+			dependencies: ["39676839D42814D0"]
+			icon: {
+				id: "create:spout"
+			}
+			id: "5C62CEAFD9BBD4DE"
+			tasks: [{
+				consume_items: false
+				id: "49D7D8AD18928041"
+				item: { count: 1, id: "create:spout" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 14.25d
+		}
+		{
+			dependencies: ["39676839D42814D0"]
+			icon: {
+				id: "create:hose_pulley"
+			}
+			id: "058856F4CEF152B6"
+			tasks: [{
+				consume_items: false
+				id: "249BB5D2F876B8D2"
+				item: { count: 1, id: "create:hose_pulley" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 14.25d
+		}
+		{
+			dependencies: [
+				"5C62CEAFD9BBD4DE"
+				"058856F4CEF152B6"
+			]
+			icon: {
+				id: "create:steam_engine"
+			}
+			id: "11F2B6F81E2BBC3B"
+			tasks: [{
+				consume_items: false
+				id: "0802B258422DF5FC"
+				item: { count: 1, id: "create:steam_engine" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 14.25d
+		}
+		{
+			dependencies: ["11F2B6F81E2BBC3B"]
+			icon: {
+				id: "create:fluid_tank"
+			}
+			id: "4624F841CDE0EC42"
+			tasks: [{
+				id: "23BF3FC1F80C2C85"
+				type: "checkmark"
+			}]
+			x: 12.0d
+			y: 14.25d
+		}
+		{
+			dependencies: ["37C023F5C5F43EB6"]
+			hide_dependency_lines: true
+			icon: {
+				id: "create:super_glue"
+			}
+			id: "7AAE87022BA68C70"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "531E812639BACF8E"
+				item: { count: 1, id: "create:super_glue" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 18.05d
+		}
+		{
+			dependencies: ["7AAE87022BA68C70"]
+			icon: {
+				id: "create:mechanical_bearing"
+			}
+			id: "1A680B581D2662F7"
+			tasks: [{
+				consume_items: false
+				id: "3506228CAA601CBD"
+				item: { count: 1, id: "create:mechanical_bearing" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 18.05d
+		}
+		{
+			dependencies: ["1A680B581D2662F7"]
+			icon: {
+				id: "create:mechanical_harvester"
+			}
+			id: "7B3F70DD99F0136F"
+			tasks: [{
+				consume_items: false
+				id: "170A84536D978CAB"
+				item: { count: 1, id: "create:mechanical_harvester" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 18.05d
+		}
+		{
+			dependencies: ["1A680B581D2662F7"]
+			icon: {
+				id: "create:mechanical_saw"
+			}
+			id: "418C3765A74596FC"
+			tasks: [{
+				consume_items: false
+				id: "6462EDCE4E38F6EA"
+				item: { count: 1, id: "create:mechanical_saw" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 18.05d
+		}
+		{
+			dependencies: ["7B3F70DD99F0136F"]
+			icon: {
+				id: "create:portable_storage_interface"
+			}
+			id: "7DAC57CC5C53B9D2"
+			tasks: [{
+				consume_items: false
+				id: "1208EF4C8B7CCFED"
+				item: { count: 1, id: "create:portable_storage_interface" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 18.05d
+		}
+		{
+			dependencies: ["637CBBD327CF9BAF"]
+			hide_dependency_lines: true
+			icon: {
+				id: "create:track"
+			}
+			id: "33B35DB8E5E6F0BB"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "0AD70A1C1EDD4830"
+				item: { count: 1, id: "create:track" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 21.85d
+		}
+		{
+			dependencies: ["33B35DB8E5E6F0BB"]
+			icon: {
+				id: "create:railway_casing"
+			}
+			id: "52CE506020BA99BA"
+			tasks: [{
+				consume_items: false
+				id: "2B83340E88C7B167"
+				item: { count: 1, id: "create:railway_casing" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 21.85d
+		}
+		{
+			dependencies: ["52CE506020BA99BA"]
+			icon: {
+				id: "create:controls"
+			}
+			id: "35D2E3F8B52EEBDC"
+			tasks: [{
+				id: "693CE8A15CE55CB9"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 21.85d
+		}
+		{
+			dependencies: ["35D2E3F8B52EEBDC"]
+			icon: {
+				id: "create:schedule"
+			}
+			id: "3688B2336B3834AA"
+			tasks: [{
+				consume_items: false
+				id: "33985C4018A9EB9D"
+				item: { count: 1, id: "create:schedule" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 21.85d
+		}
+		{
+			dependencies: ["3688B2336B3834AA"]
+			icon: {
+				id: "create:track_signal"
+			}
+			id: "4A5AE7FD08CC6373"
+			tasks: [{
+				consume_items: false
+				id: "768926980EDD0D04"
+				item: { count: 1, id: "create:track_signal" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 21.85d
+		}
+		{
+			dependencies: ["4A5AE7FD08CC6373"]
+			icon: {
+				id: "create:portable_storage_interface"
+			}
+			id: "7B65DDED29F3FF31"
+			tasks: [{
+				id: "059B1380D649B5D7"
+				type: "checkmark"
+			}]
+			x: 15.0d
+			y: 21.85d
+		}
+		{
+			dependencies: ["7AAE87022BA68C70"]
+			hide_dependency_lines: true
+			icon: {
+				id: "create:schematicannon"
+			}
+			id: "6D65FB70030DDDBD"
+			tasks: [{
+				consume_items: false
+				id: "31DCF780217EB015"
+				item: { count: 1, id: "create:schematicannon" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 21.85d
+		}
+		{
+			dependencies: ["7AAE87022BA68C70"]
+			hide_dependency_lines: true
+			icon: {
+				id: "simulated:physics_assembler"
+			}
+			id: "3B359DEECB90FCB6"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "63129D112CEEC5AC"
+				item: { count: 1, id: "simulated:physics_assembler" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 25.65d
+		}
+		{
+			dependencies: ["3B359DEECB90FCB6"]
+			icon: {
+				id: "aeronautics:aviators_goggles"
+			}
+			id: "7AF1C2D4B62010C8"
+			tasks: [{
+				consume_items: false
+				id: "633A712017972CBE"
+				item: { count: 1, id: "aeronautics:aviators_goggles" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 25.65d
+		}
+		{
+			dependencies: ["7AF1C2D4B62010C8"]
+			icon: {
+				id: "aeronautics:white_envelope"
+			}
+			id: "0E5D92064B7F55C0"
+			tasks: [{
+				consume_items: false
+				id: "20F00E650ACFF716"
+				item: { count: 1, id: "aeronautics:white_envelope" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 25.65d
+		}
+		{
+			dependencies: ["0E5D92064B7F55C0"]
+			icon: {
+				id: "aeronautics:adjustable_burner"
+			}
+			id: "2E3C3A17291D5998"
+			tasks: [{
+				advancement: "aeronautics:head_in_the_clouds"
+				criterion: ""
+				id: "3066C54F71CF9BA0"
+				type: "advancement"
+			}]
+			x: 9.0d
+			y: 25.65d
+		}
+		{
+			dependencies: ["2E3C3A17291D5998"]
+			icon: {
+				id: "simulated:altitude_sensor"
+			}
+			id: "3160A86C12986BC8"
+			tasks: [{
+				id: "49E027854427EC57"
+				type: "checkmark"
+			}]
+			x: 12.0d
+			y: 25.65d
+		}
+		{
+			dependencies: ["7AF1C2D4B62010C8"]
+			icon: {
+				id: "simulated:white_portable_engine"
+			}
+			id: "1BBE672CBF284FF9"
+			tasks: [{
+				advancement: "simulated:steamless_engine"
+				criterion: ""
+				id: "55064834FA859C7B"
+				type: "advancement"
+			}]
+			x: 6.0d
+			y: 29.45d
+		}
+		{
+			dependencies: ["1BBE672CBF284FF9"]
+			icon: {
+				id: "aeronautics:propeller_bearing"
+			}
+			id: "3D25C7029970E649"
+			tasks: [{
+				advancement: "aeronautics:in_thrust_we_trust"
+				criterion: ""
+				id: "725BF6C57DF4A807"
+				type: "advancement"
+			}]
+			x: 9.0d
+			y: 29.45d
+		}
+		{
+			dependencies: ["3D25C7029970E649"]
+			icon: {
+				id: "simulated:throttle_lever"
+			}
+			id: "3F89291E3812294B"
+			tasks: [{
+				consume_items: false
+				id: "5DDACD3C309EEF94"
+				item: { count: 1, id: "simulated:throttle_lever" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 29.45d
+		}
+		{
+			dependencies: ["3F89291E3812294B"]
+			icon: {
+				id: "aeronautics:gyroscopic_propeller_bearing"
+			}
+			id: "6B57E7ADB405DEB2"
+			tasks: [{
+				consume_items: false
+				id: "57F4EF98B538FFD4"
+				item: { count: 1, id: "aeronautics:gyroscopic_propeller_bearing" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 29.45d
+		}
+		{
+			dependencies: ["1BBE672CBF284FF9"]
+			icon: {
+				id: "aeronautics:levitite"
+			}
+			id: "1FDB614D43B14C0F"
+			tasks: [{
+				advancement: "aeronautics:unidentified_floating_object"
+				criterion: ""
+				id: "7A36B4E53C18EA86"
+				type: "advancement"
+			}]
+			x: 6.0d
+			y: 33.25d
+		}
+		{
+			dependencies: ["2E3C3A17291D5998"]
+			hide_dependency_lines: true
+			icon: {
+				id: "aeronautics:steam_vent"
+			}
+			id: "0AA924F61C557E6A"
+			tasks: [{
+				consume_items: false
+				id: "3A4FD68944479C0F"
+				item: { count: 1, id: "aeronautics:steam_vent" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 33.25d
+		}
+		{
+			dependencies: [
+				"3160A86C12986BC8"
+				"3F89291E3812294B"
+			]
+			icon: {
+				id: "aeronautics:aviators_goggles"
+			}
+			id: "18446266978DFF00"
+			shape: "diamond"
+			tasks: [{
+				id: "284A2C7574635755"
+				type: "checkmark"
+			}]
+			x: 18.0d
+			y: 29.45d
+		}
+		{
+			dependencies: ["18446266978DFF00"]
+			icon: {
+				id: "simulated:docking_connector"
+			}
+			id: "6A9247E644912D33"
+			tasks: [{
+				advancement: "simulated:a_calculated_connection"
+				criterion: ""
+				id: "3D2E5C89278D1EE7"
+				type: "advancement"
+			}]
+			x: 21.0d
+			y: 33.25d
+		}
+		{
+			dependencies: ["18446266978DFF00"]
+			icon: {
+				id: "simulated:navigation_table"
+			}
+			id: "4DE8BDAA74FE000D"
+			tasks: [{
+				consume_items: false
+				id: "69F1CB39D82615EB"
+				item: { count: 1, id: "simulated:navigation_table" }
+				type: "item"
+			}]
+			x: 21.0d
+			y: 29.45d
+		}
+		{
+			dependencies: [
+				"6A9247E644912D33"
+				"4DE8BDAA74FE000D"
+			]
+			icon: {
+				id: "simulated:docking_connector"
+			}
+			id: "2FE12D6DD15A1829"
+			shape: "diamond"
+			tasks: [{
+				id: "05A0C24365C2692F"
+				type: "checkmark"
+			}]
+			x: 24.0d
+			y: 33.25d
+		}
+		{
+			dependencies: ["3B359DEECB90FCB6"]
+			hide_dependency_lines: true
+			icon: {
+				id: "offroad:wheel_mount"
+			}
+			id: "5EFCC3B4D2ED98C1"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "4C0DB1BA2EE262AA"
+				item: { count: 1, id: "offroad:wheel_mount" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 37.05d
+		}
+		{
+			dependencies: ["5EFCC3B4D2ED98C1"]
+			icon: {
+				id: "offroad:borehead_bearing"
+			}
+			id: "487352A11F2F75BA"
+			tasks: [{
+				consume_items: false
+				id: "69A03DAECA949CDB"
+				item: { count: 1, id: "offroad:borehead_bearing" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 37.05d
+		}
+		{
+			dependencies: ["0941ECEC6643C6F0"]
+			hide_dependency_lines: true
+			icon: {
+				id: "ars_creo:starbuncle_wheel"
+			}
+			id: "163BB4A221202767"
+			tasks: [{
+				consume_items: false
+				id: "27C1A50FFE8A59B5"
+				item: { count: 1, id: "ars_creo:starbuncle_wheel" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 37.05d
+		}
+		{
+			dependencies: ["163BB4A221202767"]
+			icon: {
+				id: "ars_technica:source_motor"
+			}
+			id: "0C71E494DE214825"
+			tasks: [{
+				consume_items: false
+				id: "19910F4E7BCD58CC"
+				item: { count: 1, id: "ars_technica:source_motor" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 37.05d
+		}
+		{
+			dependencies: ["0C71E494DE214825"]
+			icon: {
+				id: "ars_technica:calibrated_precision_mechanism"
+			}
+			id: "5C5B77C171ADFFC1"
+			tasks: [{
+				consume_items: false
+				id: "787E97E044EA5D68"
+				item: { count: 1, id: "ars_technica:calibrated_precision_mechanism" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 37.05d
+		}
+	]
+}

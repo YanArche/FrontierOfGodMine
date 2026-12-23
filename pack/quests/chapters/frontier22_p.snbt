@@ -1,0 +1,339 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier22_p"
+	group: ""
+	id: "4326452D546BE83E"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5C042951B334AFAD"
+			rewards: [
+				{
+					id: "229AA2499CF7AE78"
+					type: "xp"
+					xp: 30
+				}
+				{
+					count: 8
+					id: "3830845DA6D31365"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "046EAB6DE8AD0EF4"
+					item: { count: 1, id: "minecraft:crafting_table" }
+					type: "item"
+				}
+				{
+					id: "17262C807FABA9DD"
+					item: { count: 1, id: "minecraft:wooden_pickaxe" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C042951B334AFAD"]
+			id: "17ECF5057C211883"
+			rewards: [
+				{
+					id: "427447E02F063E29"
+					type: "xp"
+					xp: 45
+				}
+				{
+					count: 6
+					id: "069FD590EA292F45"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "44AC5977F6377EFF"
+					item: { count: 1, id: "minecraft:torch" }
+					type: "item"
+				}
+				{
+					id: "3AC1A9E632556267"
+					item: { count: 1, id: "minecraft:furnace" }
+					type: "item"
+				}
+				{
+					advancement: "frontier:bed"
+					criterion: ""
+					id: "62F0208B3AC3CCDD"
+					type: "advancement"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["17ECF5057C211883"]
+			id: "6452065BBA53BCC0"
+			rewards: [
+				{
+					id: "285778916278EB35"
+					type: "xp"
+					xp: 55
+				}
+				{
+					count: 12
+					id: "71BD89A5CBA769BF"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d01"
+					id: "504A41990A0263D7"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "32004EEAC61C1EBA"
+					item: { count: 1, id: "minecraft:wheat" }
+					type: "item"
+				}
+				{
+					id: "17951CBC7B262D2E"
+					item: { count: 1, id: "minecraft:water_bucket" }
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6452065BBA53BCC0"]
+			id: "396A0DB7F9755197"
+			rewards: [
+				{
+					id: "11D9ED37D6136B04"
+					type: "xp"
+					xp: 75
+				}
+				{
+					count: 16
+					id: "5FCF282819C3DDDA"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "04E08C9F6C5C561B"
+					item: { count: 1, id: "minecraft:chest" }
+					type: "item"
+				}
+				{
+					advancement: "frontier:bed"
+					criterion: ""
+					id: "7209D7EBA7E9A8D0"
+					type: "advancement"
+				}
+				{
+					advancement: "frontier:wooden_door"
+					criterion: ""
+					id: "7496749F11A9099D"
+					type: "advancement"
+				}
+				{
+					advancement: "frontier:planks32"
+					criterion: ""
+					id: "25606AB44AB76D53"
+					type: "advancement"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["396A0DB7F9755197"]
+			id: "67E856E9C0EAD2E0"
+			rewards: [
+				{
+					id: "1A873DCDF684F330"
+					type: "xp"
+					xp: 70
+				}
+				{
+					id: "4BD33402A9F516A5"
+					item: {
+						count: 1
+						id: "minecraft:shield"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				count: 12L
+				id: "3B102F8571F2101E"
+				item: { count: 1, id: "minecraft:iron_ingot" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["67E856E9C0EAD2E0"]
+			id: "7146B8BE9D9FEFC3"
+			rewards: [
+				{
+					id: "23B2AF9F69B2D10B"
+					type: "xp"
+					xp: 85
+				}
+				{
+					count: 16
+					id: "23CFFECD841B5CB6"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d03"
+					id: "2AF13AE8EC2C55AD"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "34399E18D612B0EC"
+					item: { count: 1, id: "minecraft:compass" }
+					type: "item"
+				}
+				{
+					id: "1EDCBC44507DACC5"
+					item: { count: 1, id: "minecraft:spyglass" }
+					type: "item"
+				}
+				{
+					advancement: "frontier:map"
+					criterion: ""
+					id: "4BEE1F81B1DAD81E"
+					type: "advancement"
+				}
+			]
+			x: 5.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7146B8BE9D9FEFC3"]
+			id: "7CB131056C5F15A7"
+			rewards: [
+				{
+					id: "7C54DD09BB39B386"
+					type: "xp"
+					xp: 120
+				}
+				{
+					count: 16
+					id: "0A7D7D63372F9122"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+				{
+					command: "cr points add @s 3"
+					id: "76C28BC7DEEEC248"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "4DD3E8E70E14A80E"
+					item: { count: 1, id: "minecraft:book" }
+					type: "item"
+				}
+				{
+					id: "17365292DF01D1CF"
+					item: { count: 1, id: "minecraft:iron_pickaxe" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "2B17CAA598E3B3CA"
+			rewards: [
+				{
+					id: "51136E5065565446"
+					type: "xp"
+					xp: 120
+				}
+				{
+					count: 4
+					id: "11F6FAAAE8EB85D6"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d02"
+					id: "0AD379BF294CEDF5"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "3A9CB14B7720FA5E"
+				item: { count: 1, id: "waystones:waystone" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			icon: {
+				id: "backpacked:backpack"
+			}
+			id: "46D5B31E2A8D9A15"
+			tasks: [{
+				advancement: "frontier:craft_first_backpack"
+				criterion: "crafted"
+				id: "63C56650E94BF10D"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 4.2d
+		}
+	]
+}

@@ -1,0 +1,437 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier22_x"
+	group: ""
+	hide_quest_until_deps_complete: true
+	id: "287EAE5CB9DE7145"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["524ECFF2EF6991C6"]
+			hide_until_deps_complete: true
+			id: "71EA677EFE66B230"
+			rewards: [
+				{
+					id: "466040159A7A9A68"
+					type: "xp"
+					xp: 300
+				}
+				{
+					count: 16
+					id: "68E6AB78F36689EF"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "minecraft:end/enter_end_gateway"
+				criterion: ""
+				id: "00989FA8A24732E0"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["71EA677EFE66B230"]
+			hide_until_deps_complete: true
+			id: "7EE1857FDABF2C2C"
+			rewards: [
+				{
+					id: "50EA0F93A5007954"
+					type: "xp"
+					xp: 320
+				}
+				{
+					count: 32
+					id: "56844299806E3A0A"
+					item: {
+						count: 1
+						id: "minecraft:end_stone_bricks"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:outer_end"
+				criterion: ""
+				id: "249748C1EA2FA31E"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7EE1857FDABF2C2C"]
+			hide_until_deps_complete: true
+			id: "45C104EDCF3DE171"
+			rewards: [
+				{
+					id: "46AE4044E8DAFF38"
+					type: "xp"
+					xp: 340
+				}
+				{
+					count: 2
+					id: "60D8DF589B94C890"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "minecraft:end/find_end_city"
+				criterion: ""
+				id: "49485AB7580D5B53"
+				type: "advancement"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45C104EDCF3DE171"]
+			hide_until_deps_complete: true
+			id: "5DCD838F1FEB435F"
+			rewards: [
+				{
+					id: "5375BB3151B02DFC"
+					type: "xp"
+					xp: 360
+				}
+				{
+					count: 16
+					id: "38592601C9B83FAC"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "frontier:end_ship"
+					criterion: ""
+					id: "5295420A3E2BD45F"
+					type: "advancement"
+				}
+				{
+					id: "1C3ED02B8A52877B"
+					item: { count: 1, id: "minecraft:dragon_head" }
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5DCD838F1FEB435F"]
+			hide_until_deps_complete: true
+			id: "26740CB0C45724DB"
+			rewards: [
+				{
+					id: "579DF690777D6C2F"
+					type: "xp"
+					xp: 400
+				}
+				{
+					count: 48
+					id: "0EEA3CD4A4813706"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "41D4B415F447B99A"
+				item: { count: 1, id: "minecraft:elytra" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["45C104EDCF3DE171"]
+			hide_until_deps_complete: true
+			id: "2C3A4FC7DC5FB748"
+			rewards: [
+				{
+					id: "10D1D1028BAEF6ED"
+					type: "xp"
+					xp: 280
+				}
+				{
+					count: 16
+					id: "6BA89F957415E400"
+					item: {
+						count: 1
+						id: "minecraft:oak_planks"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:shulker_box"
+				criterion: ""
+				id: "3B83BA31D9080A2B"
+				type: "advancement"
+			}]
+			x: 5.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7EE1857FDABF2C2C"]
+			hide_until_deps_complete: true
+			id: "5681C58F0DF85066"
+			rewards: [
+				{
+					id: "50576BE8577271C3"
+					type: "xp"
+					xp: 340
+				}
+				{
+					command: "loot give @s loot frontier:journal/d15"
+					id: "010FAEB545EF5560"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:x07"
+				criterion: ""
+				id: "6D0B86546A8A5FD2"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7EE1857FDABF2C2C"]
+			hide_until_deps_complete: true
+			id: "60C299CE5E95E16B"
+			rewards: [
+				{
+					id: "2FB9DF07D40B3A5A"
+					type: "xp"
+					xp: 340
+				}
+				{
+					count: 8
+					id: "02F91F8DF50150A6"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:end_overhaul"
+				criterion: ""
+				id: "2F9D564D0C6BB1ED"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["71EA677EFE66B230"]
+			hide_until_deps_complete: true
+			id: "616EF55BF9D6C047"
+			rewards: [
+				{
+					id: "27BCA6E5E57117B2"
+					type: "xp"
+					xp: 550
+				}
+				{
+					count: 2
+					id: "67167D2CC31707F0"
+					item: {
+						count: 1
+						id: "minecraft:end_crystal"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecraft:end/respawn_dragon"
+					criterion: ""
+					id: "20568EB86BFB45D5"
+					type: "advancement"
+				}
+				{
+					advancement: "frontier:second_dragon"
+					criterion: ""
+					id: "4A9C55FB7458D4AA"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 4.2d
+		}
+		{
+			dependencies: [
+				"524ECFF2EF6991C6"
+				"59F3A63C1AE7A65D"
+				"048633C4BBDE65D2"
+				"055E6A54F9197BB2"
+				"27E4F679B10F0480"
+				"5C0B1588E54D396B"
+				"6729D6B6FAFE9E46"
+				"6B2772AC4527D1F2"
+				"62F658EE19209410"
+				"59C3D07C50E7AB0C"
+				"7141D4631744FD37"
+				"65D92637CDA706E1"
+				"7D7848701B2ABD1B"
+				"11F8600419E38596"
+				"044F6824A52C0279"
+				"28F9358432596E21"
+				"4139FB7027AB7BD2"
+			]
+			hide_dependency_lines: true
+			hide_until_deps_complete: true
+			id: "3A45CF56ECCA7FA0"
+			rewards: [
+				{
+					id: "3FDC0E86F39E341C"
+					type: "xp"
+					xp: 600
+				}
+				{
+					command: "loot give @s loot frontier:journal/x10"
+					id: "3F8E59F1975BE212"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:after_return"
+				criterion: ""
+				id: "6FAFC61F4C8B62AB"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 4.2d
+		}
+		{
+			dependencies: [
+				"524ECFF2EF6991C6"
+				"7275342FA61AAFA6"
+			]
+			hide_until_deps_complete: true
+			id: "13B246D3125AE5AE"
+			rewards: [
+				{
+					id: "0FDB6AA29E620097"
+					type: "xp"
+					xp: 550
+				}
+				{
+					command: "loot give @s loot frontier:journal/x11"
+					id: "315D533912AA087C"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "020C8E97AF737175"
+				type: "checkmark"
+			}]
+			x: 5.0d
+			y: 4.2d
+		}
+		{
+			dependencies: ["524ECFF2EF6991C6"]
+			hide_until_deps_complete: true
+			id: "2BE26EB9D765EC09"
+			rewards: [
+				{
+					id: "6F4409AB159EFDD4"
+					type: "xp"
+					xp: 600
+				}
+				{
+					count: 16
+					id: "69573DC77179A8D6"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "454C27F7399A5BB0"
+					item: { count: 1, id: "minecraft:beacon" }
+					type: "item"
+				}
+				{
+					entity: "minecraft:wither"
+					id: "20838AB72E078669"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 7.5d
+			y: 4.2d
+		}
+		{
+			dependencies: [
+				"71EA677EFE66B230"
+				"7EE1857FDABF2C2C"
+				"45C104EDCF3DE171"
+				"5DCD838F1FEB435F"
+				"26740CB0C45724DB"
+				"2C3A4FC7DC5FB748"
+				"5681C58F0DF85066"
+				"60C299CE5E95E16B"
+				"616EF55BF9D6C047"
+				"3A45CF56ECCA7FA0"
+				"13B246D3125AE5AE"
+				"2BE26EB9D765EC09"
+			]
+			hide_until_deps_complete: true
+			id: "134B1B50919917A9"
+			min_required_dependencies: 3
+			rewards: [
+				{
+					id: "0CBC609168204492"
+					type: "xp"
+					xp: 750
+				}
+				{
+					command: "loot give @s loot frontier:journal/after"
+					id: "529414EBFE4B8114"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:heritage"
+				criterion: ""
+				id: "3A860B7799AFEF3C"
+				type: "advancement"
+			}]
+			x: 7.5d
+			y: 6.300000000000001d
+		}
+	]
+}

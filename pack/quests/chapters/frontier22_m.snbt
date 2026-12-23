@@ -1,0 +1,295 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier22_m"
+	group: ""
+	id: "633DEF6F667757DB"
+	images: [ ]
+	order_index: 2
+	quest_links: [
+		{
+			id: "6B11C86FEAC13AE1"
+			linked_quest: "16352CC1B32AB19C"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			id: "6184998EFCE5EC7F"
+			linked_quest: "55A0423BA05E27EB"
+			x: 7.5d
+			y: 2.1d
+		}
+		{
+			id: "6FAD0B825ABE15F6"
+			linked_quest: "4E7EA35334ABD356"
+			x: 5.0d
+			y: 2.1d
+		}
+		{
+			id: "6D6AFF8EEFD82724"
+			linked_quest: "2CFBA60E41E6CF9B"
+			x: 0.0d
+			y: 2.1d
+		}
+		{
+			id: "6611458A536A5EE8"
+			linked_quest: "07A1261F76E428C6"
+			x: 0.0d
+			y: 4.2d
+		}
+		{
+			id: "6ABC662E0080954C"
+			linked_quest: "55338E08CB58C86C"
+			x: 5.0d
+			y: 4.2d
+		}
+		{
+			id: "6524B08FBF46F7F3"
+			linked_quest: "486EC6B3D5145EA8"
+			x: 7.5d
+			y: 6.300000000000001d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "611B9D4C2571B1E9"
+			rewards: [
+				{
+					id: "10040C617FEFE9F8"
+					type: "xp"
+					xp: 80
+				}
+				{
+					count: 12
+					id: "3AD192E8E3299134"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "600B41F46CB23DCD"
+				item: { count: 1, id: "minecraft:enchanting_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "5B20F0C62BAAE126"
+			rewards: [
+				{
+					id: "298DB275DDE9772B"
+					type: "xp"
+					xp: 110
+				}
+				{
+					count: 8
+					id: "4D3F92D0FEC2EEDD"
+					item: {
+						count: 1
+						id: "minecraft:nether_wart"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6AAFE3B286316876"
+					item: { count: 1, id: "minecraft:brewing_stand" }
+					type: "item"
+				}
+				{
+					advancement: "minecraft:nether/brew_potion"
+					criterion: ""
+					id: "0F0E9844282DB5AA"
+					type: "advancement"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "6405F02706827041"
+			rewards: [
+				{
+					id: "23D4383B395DBBB1"
+					type: "xp"
+					xp: 100
+				}
+				{
+					count: 8
+					id: "578B0388080EA103"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7D8B6D70969B0E02"
+				item: { count: 1, id: "ars_nouveau:worn_notebook" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "7CB99F1B8BCB9FA7"
+			rewards: [
+				{
+					id: "7FCC3915015FDB1C"
+					type: "xp"
+					xp: 170
+				}
+				{
+					count: 16
+					id: "33D186D93266708B"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:crystals"
+				criterion: ""
+				id: "136C90ECFD00A708"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "4223F505F526D30F"
+			rewards: [
+				{
+					id: "1ED6E681A02EB893"
+					type: "xp"
+					xp: 130
+				}
+				{
+					count: 12
+					id: "2EB48ACDC79359BF"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d14"
+					id: "1EAD70531E936FCF"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "50BCA89691F04822"
+					item: { count: 1, id: "hexalia:mortar_and_pestle" }
+					type: "item"
+				}
+				{
+					id: "4C68EEC717B1A235"
+					item: { count: 1, id: "hexalia:brambleguard_salve" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.2d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "62FFBA6F33005CF8"
+			rewards: [
+				{
+					id: "5A05CF7A6B8FDF5B"
+					type: "xp"
+					xp: 220
+				}
+				{
+					count: 8
+					id: "5B6EAE5649518F05"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:charged_stone"
+				criterion: ""
+				id: "29D1CCB305283178"
+				type: "advancement"
+			}]
+			x: 7.5d
+			y: 4.2d
+		}
+		{
+			dependencies: ["2A377CF682908963"]
+			id: "4E700A99AE67BA4F"
+			rewards: [
+				{
+					id: "7D607F6C4E82FEFC"
+					type: "xp"
+					xp: 260
+				}
+				{
+					count: 8
+					id: "58CA784DDDCC8CA3"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "3CBE1BC3C5EA0739"
+				item: { count: 1, id: "ars_technica:glyph_press" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["39029A9B76FEF048"]
+			id: "67BA6129654A23F8"
+			rewards: [
+				{
+					id: "7E7A1781EB8DD6F0"
+					type: "xp"
+					xp: 320
+				}
+				{
+					count: 8
+					id: "69042F066B4BB302"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "5B50B68ACF1E2BEB"
+				item: { count: 1, id: "ars_nouveau:mob_jar" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 6.300000000000001d
+		}
+	]
+}

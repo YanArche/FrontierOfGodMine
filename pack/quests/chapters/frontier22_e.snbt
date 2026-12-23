@@ -1,0 +1,520 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier22_e"
+	group: ""
+	id: "773AF051C716448F"
+	images: [ ]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "59F3A63C1AE7A65D"
+			rewards: [
+				{
+					id: "15010430A3CA5203"
+					type: "xp"
+					xp: 130
+				}
+				{
+					count: 4
+					id: "47877B60BE99C873"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d12"
+					id: "153C76E6FBAA7BDE"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "0E6DC054FA5EA1EE"
+				item: { count: 1, id: "endrem:old_eye" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "048633C4BBDE65D2"
+			rewards: [
+				{
+					id: "09E4103674525277"
+					type: "xp"
+					xp: 130
+				}
+				{
+					count: 4
+					id: "2C2D03FA8241AA1D"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "40232479A50AC608"
+				item: { count: 1, id: "endrem:nether_eye" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "055E6A54F9197BB2"
+			rewards: [
+				{
+					id: "18B0A0E0711E5E6E"
+					type: "xp"
+					xp: 130
+				}
+				{
+					count: 4
+					id: "64B3621F65ACE0A0"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "0373229C334F8FA0"
+				item: { count: 1, id: "endrem:cold_eye" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "27E4F679B10F0480"
+			rewards: [
+				{
+					id: "3130174017F0CC92"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 4
+					id: "122391907833B2DA"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "24A634F035A7FDDA"
+				item: { count: 1, id: "endrem:rogue_eye" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "5C0B1588E54D396B"
+			rewards: [
+				{
+					id: "17A5E366EC6745E3"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 4
+					id: "728606B6F7342DF4"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "00884AC53D005181"
+				item: { count: 1, id: "endrem:black_eye" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "6729D6B6FAFE9E46"
+			rewards: [
+				{
+					id: "5A2759000601DDEA"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 4
+					id: "4BCB20C1BB6B49D7"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "763221142CC16D44"
+				item: { count: 1, id: "endrem:magical_eye" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "6B2772AC4527D1F2"
+			rewards: [
+				{
+					id: "70317E1AC13B3FEF"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 4
+					id: "465E638DCC45C354"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "6408DA78B4B585E8"
+				item: { count: 1, id: "endrem:lost_eye" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "62F658EE19209410"
+			rewards: [
+				{
+					id: "24294559DC6C9992"
+					type: "xp"
+					xp: 170
+				}
+				{
+					count: 4
+					id: "6AE1FABEC26EFA7E"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "78988FA2086113D6"
+				item: { count: 1, id: "endrem:corrupted_eye" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "59C3D07C50E7AB0C"
+			rewards: [
+				{
+					id: "1C39196D525E0652"
+					type: "xp"
+					xp: 170
+				}
+				{
+					count: 4
+					id: "348A1B00306629FD"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "1A6D9BC48F2EEEC9"
+				item: { count: 1, id: "endrem:wither_eye" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 4.2d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "7141D4631744FD37"
+			rewards: [
+				{
+					id: "07CC6EBE3BAA352A"
+					type: "xp"
+					xp: 170
+				}
+				{
+					count: 4
+					id: "47E7C5473F7C2624"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "1D298596BFA2D6CF"
+				item: { count: 1, id: "endrem:guardian_eye" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 4.2d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "65D92637CDA706E1"
+			rewards: [
+				{
+					id: "16713F50DC82A634"
+					type: "xp"
+					xp: 170
+				}
+				{
+					count: 4
+					id: "78F8369D530C0C54"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "108BA38372955C6F"
+				item: { count: 1, id: "endrem:witch_eye" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 4.2d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "7D7848701B2ABD1B"
+			rewards: [
+				{
+					id: "6DF29B30B73DC1FE"
+					type: "xp"
+					xp: 190
+				}
+				{
+					count: 4
+					id: "7AAB50FE6F3B8FF7"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "21DAAA4EF03FCADA"
+				item: { count: 1, id: "endrem:cursed_eye" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 4.2d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "11F8600419E38596"
+			rewards: [
+				{
+					id: "111B9843A571E315"
+					type: "xp"
+					xp: 190
+				}
+				{
+					count: 4
+					id: "486A987123DC2015"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "6117E47A08D5FE7C"
+				item: { count: 1, id: "endrem:exotic_eye" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "044F6824A52C0279"
+			rewards: [
+				{
+					id: "26830A9374593668"
+					type: "xp"
+					xp: 190
+				}
+				{
+					count: 4
+					id: "778384FF360FF1C9"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "6F0832CB6A98D481"
+				item: { count: 1, id: "endrem:evil_eye" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "28F9358432596E21"
+			rewards: [
+				{
+					id: "0136CF916543B034"
+					type: "xp"
+					xp: 190
+				}
+				{
+					count: 4
+					id: "34D4879CD6513140"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "3D89F5D1644595EC"
+				item: { count: 1, id: "endrem:undead_eye" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "4139FB7027AB7BD2"
+			rewards: [
+				{
+					id: "31E877E51D7878AF"
+					type: "xp"
+					xp: 210
+				}
+				{
+					count: 4
+					id: "03A5C9B802A2EB35"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "60EDA906FC8FE9CA"
+				item: { count: 1, id: "endrem:cryptic_eye" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: [
+				"59F3A63C1AE7A65D"
+				"048633C4BBDE65D2"
+				"055E6A54F9197BB2"
+				"27E4F679B10F0480"
+				"5C0B1588E54D396B"
+				"6729D6B6FAFE9E46"
+				"6B2772AC4527D1F2"
+				"62F658EE19209410"
+				"59C3D07C50E7AB0C"
+				"7141D4631744FD37"
+				"65D92637CDA706E1"
+				"7D7848701B2ABD1B"
+				"11F8600419E38596"
+				"044F6824A52C0279"
+				"28F9358432596E21"
+				"4139FB7027AB7BD2"
+			]
+			hide_dependency_lines: true
+			id: "0181AA2FD8A741E4"
+			min_required_dependencies: 12
+			rewards: [
+				{
+					id: "099B6A76C361711F"
+					type: "xp"
+					xp: 500
+				}
+				{
+					command: "loot give @s loot frontier:journal/d12"
+					id: "3E2AE7E5E11C1578"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				dimension: "minecraft:the_end"
+				id: "60113FE818D3D1F6"
+				type: "dimension"
+			}]
+			x: 0.0d
+			y: 8.4d
+		}
+		{
+			dependencies: ["0181AA2FD8A741E4"]
+			id: "524ECFF2EF6991C6"
+			rewards: [{
+				id: "295D5076CE5D185D"
+				type: "xp"
+				xp: 750
+			}]
+			tasks: [
+				{
+					advancement: "minecraft:end/kill_dragon"
+					criterion: ""
+					id: "3520303D19F6F1AB"
+					type: "advancement"
+				}
+				{
+					advancement: "frontier:after_return"
+					criterion: ""
+					id: "72724EDA97132B93"
+					type: "advancement"
+				}
+			]
+			x: 2.5d
+			y: 8.4d
+		}
+	]
+}

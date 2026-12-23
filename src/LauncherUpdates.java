@@ -9,8 +9,8 @@ import java.util.concurrent.TimeUnit;
 import javax.swing.JOptionPane;
 
 final class LauncherUpdates {
-    static final int BUILD = 37;
-    static final String VERSION = "1.11.25";
+    static final int BUILD = 38;
+    static final String VERSION = "1.11.26";
     static final String CHANNEL = "https://raw.githubusercontent.com/"+Pack.PROJECT+"/main/launcher/stable.json";
     static Path home(){return Frontier.game().getParent().resolve("woidwatch");}
     record Release(int build,String version,String hash,long bytes) {}
@@ -44,6 +44,25 @@ final class LauncherUpdates {
     static Path select(Path root,JsonObject envelope)throws Exception{
         if(envelope==null)return Frontier.resources.resolve("frontier.jar");
         Release r=verify(envelope);Path file=jar(root,r);checkFile(file,r);return file;
+    }
+    // A standalone launch, invalid signature, missing fallback, or different
+    // running JAR must never request rollback of the user's installed launcher.
+    static boolean canRollbackGame(Path ready, Path runningJar) {
+        try {
+            Path root=home();
+            if(ready==null || !ready.toAbsolutePath().normalize().equals(root.resolve("ready").toAbsolutePath().normalize())
+                || !Files.isRegularFile(ready) || !Files.isRegularFile(runningJar)) return false;
+            JsonObject state=Pack.read(root.resolve("active.json"));
+            JsonObject active=state.getAsJsonObject("active"), previous=state.getAsJsonObject("previous");
+            if(active==null || !Files.isSameFile(select(root,active),runningJar)) return false;
+            Path fallback=select(root,previous);
+            return Files.isRegularFile(fallback) && !Files.isSameFile(fallback,runningJar);
+        } catch(Exception denied) { return false; }
+    }
+    static boolean canRollbackGame(Path ready) {
+        try {
+            return canRollbackGame(ready,Path.of(LauncherUpdates.class.getProtectionDomain().getCodeSource().getLocation().toURI()));
+        } catch(Exception denied) { return false; }
     }
     static Process spawn(Path file,Path ready)throws IOException{
         String cp=file+File.pathSeparator+Frontier.resources.resolve("gson.jar");

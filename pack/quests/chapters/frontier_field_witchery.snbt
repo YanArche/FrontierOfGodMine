@@ -1,0 +1,938 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier_field_witchery"
+	group: ""
+	id: "3A568E8270B20539"
+	images: [ ]
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "witchery:guidebook"
+			}
+			id: "6499A2A9AA0E111E"
+			shape: "diamond"
+			tasks: [{
+				id: "4D725398DE35B233"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6499A2A9AA0E111E"]
+			icon: {
+				id: "witchery:belladonna_seeds"
+			}
+			id: "147382125509C2ED"
+			tasks: [{
+				consume_items: false
+				id: "172E13500BBC06A0"
+				item: { count: 1, id: "witchery:belladonna_seeds" }
+				type: "item"
+			}]
+			x: 2.85d
+			y: 0.0d
+		}
+		{
+			dependencies: ["147382125509C2ED"]
+			icon: {
+				id: "witchery:guidebook"
+			}
+			id: "77F4649FA6826BD6"
+			tasks: [{
+				consume_items: false
+				id: "68882BA1570379E7"
+				item: { count: 1, id: "witchery:guidebook" }
+				type: "item"
+			}]
+			x: 5.7d
+			y: 0.0d
+		}
+		{
+			dependencies: ["147382125509C2ED"]
+			icon: {
+				id: "witchery:jar"
+			}
+			id: "2BD9B4F79E424109"
+			tasks: [{
+				consume_items: false
+				id: "7977CA75FC1CA542"
+				item: { count: 1, id: "witchery:jar" }
+				type: "item"
+			}]
+			x: 8.55d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6499A2A9AA0E111E"
+				"5C042951B334AFAD"
+			]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:iron_witches_oven"
+			}
+			id: "79733AD7C3FA8FF5"
+			rewards: [{
+				id: "0B2B25F394F14083"
+				type: "xp"
+				xp: 75
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "05EBA59D686DD14A"
+				item: { count: 1, id: "witchery:iron_witches_oven" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"79733AD7C3FA8FF5"
+				"2BD9B4F79E424109"
+			]
+			icon: {
+				id: "witchery:exhale_of_the_horned_one"
+			}
+			id: "70F4A97DDE4BEF53"
+			tasks: [{
+				consume_items: false
+				id: "123F088866A54DF6"
+				item: { count: 1, id: "witchery:exhale_of_the_horned_one" }
+				type: "item"
+			}]
+			x: 2.85d
+			y: 3.0d
+		}
+		{
+			dependencies: ["70F4A97DDE4BEF53"]
+			icon: {
+				id: "witchery:breath_of_the_goddess"
+			}
+			id: "6B5AE64532F2554A"
+			tasks: [{
+				consume_items: false
+				id: "6BDBA56CE64E349F"
+				item: { count: 1, id: "witchery:breath_of_the_goddess" }
+				type: "item"
+			}]
+			x: 5.7d
+			y: 3.0d
+		}
+		{
+			dependencies: ["79733AD7C3FA8FF5"]
+			icon: {
+				id: "witchery:iron_witches_oven_fume_extension"
+			}
+			id: "3C077ED14FADF1F8"
+			rewards: [{
+				id: "651F22A8C8A44E8F"
+				type: "xp"
+				xp: 80
+			}]
+			tasks: [{
+				id: "0F1357FAADF62672"
+				item: { count: 1, id: "witchery:iron_witches_oven_fume_extension" }
+				type: "item"
+			}]
+			x: 8.55d
+			y: 3.0d
+		}
+		{
+			dependencies: ["02A90C6360347424"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:distillery"
+			}
+			id: "52C8B6B435AE8BDB"
+			rewards: [{
+				id: "034E5FC7002DFAA1"
+				type: "xp"
+				xp: 85
+			}]
+			tasks: [{
+				id: "573A106535556ABD"
+				item: { count: 1, id: "witchery:distillery" }
+				type: "item"
+			}]
+			x: 11.4d
+			y: 3.0d
+		}
+		{
+			dependencies: ["52C8B6B435AE8BDB"]
+			icon: {
+				id: "witchery:gypsum"
+			}
+			id: "78079A3D91AFB74A"
+			tasks: [{
+				consume_items: false
+				id: "54030F7247E97243"
+				item: { count: 1, id: "witchery:gypsum" }
+				type: "item"
+			}]
+			x: 14.25d
+			y: 3.0d
+		}
+		{
+			dependencies: ["52C8B6B435AE8BDB"]
+			icon: {
+				id: "witchery:tear_of_the_goddess"
+			}
+			id: "53AA3104E5D130AA"
+			tasks: [{
+				consume_items: false
+				id: "5CA2D07D0CC52F61"
+				item: { count: 1, id: "witchery:tear_of_the_goddess" }
+				type: "item"
+			}]
+			x: 17.1d
+			y: 3.0d
+		}
+		{
+			dependencies: ["78079A3D91AFB74A"]
+			icon: {
+				id: "witchery:phantom_vapor"
+			}
+			id: "329A3EB5D0A94C09"
+			tasks: [{
+				consume_items: false
+				id: "02DA725F1E131BFF"
+				item: { count: 1, id: "witchery:phantom_vapor" }
+				type: "item"
+			}]
+			x: 19.95d
+			y: 3.0d
+		}
+		{
+			dependencies: ["79733AD7C3FA8FF5"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:altar"
+			}
+			id: "02A90C6360347424"
+			rewards: [{
+				id: "06E0DF62DE40534D"
+				type: "xp"
+				xp: 90
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "38FC36A84B867EF1"
+				item: { count: 1, id: "witchery:altar" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["02A90C6360347424"]
+			icon: {
+				id: "witchery:altar"
+			}
+			id: "74BDBB6D733CBB33"
+			tasks: [{
+				id: "3D5028438DA26651"
+				type: "checkmark"
+			}]
+			x: 2.85d
+			y: 6.0d
+		}
+		{
+			dependencies: ["74BDBB6D733CBB33"]
+			icon: {
+				id: "witchery:chalice"
+			}
+			id: "60445FB2BD970C50"
+			rewards: [{
+				id: "4DF0FC7664CFF7A0"
+				type: "xp"
+				xp: 95
+			}]
+			tasks: [{
+				id: "3A60C50456F19E8A"
+				item: { count: 1, id: "witchery:chalice" }
+				type: "item"
+			}]
+			x: 5.7d
+			y: 6.0d
+		}
+		{
+			dependencies: ["02A90C6360347424"]
+			icon: {
+				id: "witchery:cauldron"
+			}
+			id: "2B181B28DAA9E37C"
+			tasks: [{
+				consume_items: false
+				id: "452676A7AC0D1EF5"
+				item: { count: 1, id: "witchery:cauldron" }
+				type: "item"
+			}]
+			x: 8.55d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2B181B28DAA9E37C"]
+			icon: {
+				id: "witchery:mutandis"
+			}
+			id: "439C49F73F76029D"
+			tasks: [{
+				consume_items: false
+				id: "71D21AF9302BD990"
+				item: { count: 1, id: "witchery:mutandis" }
+				type: "item"
+			}]
+			x: 11.4d
+			y: 6.0d
+		}
+		{
+			dependencies: ["439C49F73F76029D"]
+			icon: {
+				id: "witchery:rowan_sapling"
+			}
+			id: "03D23CE338AE7BC9"
+			tasks: [{
+				consume_items: false
+				id: "51ED2B6AF9A7298D"
+				item: { count: 1, id: "witchery:rowan_sapling" }
+				type: "item"
+			}]
+			x: 14.25d
+			y: 6.0d
+		}
+		{
+			dependencies: ["439C49F73F76029D"]
+			icon: {
+				id: "witchery:mutandis_extremis"
+			}
+			id: "1CC7531CD491D794"
+			tasks: [{
+				consume_items: false
+				id: "09AF04266AD894CB"
+				item: { count: 1, id: "witchery:mutandis_extremis" }
+				type: "item"
+			}]
+			x: 17.1d
+			y: 6.0d
+		}
+		{
+			dependencies: ["53AA3104E5D130AA"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:ritual_chalk"
+			}
+			id: "2BC778FFD35366FB"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "2EC866EA4E1E1252"
+				item: { count: 1, id: "witchery:ritual_chalk" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["2BC778FFD35366FB"]
+			icon: {
+				id: "witchery:golden_ritual_chalk"
+			}
+			id: "5B6E149EF8170C30"
+			tasks: [{
+				consume_items: false
+				id: "4A9B08B3BE0C4A6C"
+				item: { count: 1, id: "witchery:golden_ritual_chalk" }
+				type: "item"
+			}]
+			x: 2.85d
+			y: 9.0d
+		}
+		{
+			dependencies: ["5B6E149EF8170C30"]
+			icon: {
+				id: "witchery:golden_ritual_chalk"
+			}
+			id: "576E8A0FBEC13779"
+			tasks: [{
+				id: "62FCF012D44EF599"
+				type: "checkmark"
+			}]
+			x: 5.7d
+			y: 9.0d
+		}
+		{
+			dependencies: ["576E8A0FBEC13779"]
+			icon: {
+				id: "witchery:attuned_stone"
+			}
+			id: "36D848EE2502D975"
+			tasks: [{
+				consume_items: false
+				id: "539D59732D2AE5E3"
+				item: { count: 1, id: "witchery:attuned_stone" }
+				type: "item"
+			}]
+			x: 8.55d
+			y: 9.0d
+		}
+		{
+			dependencies: ["36D848EE2502D975"]
+			icon: {
+				id: "witchery:attuned_stone"
+			}
+			id: "6FB286F1A76A264E"
+			shape: "diamond"
+			tasks: [{
+				id: "0AC2A9946FFD281F"
+				type: "checkmark"
+			}]
+			x: 8.55d
+			y: 10.5d
+		}
+		{
+			dependencies: ["576E8A0FBEC13779"]
+			icon: {
+				id: "witchery:grassper"
+			}
+			id: "1FF80BCD5F7FE43E"
+			tasks: [{
+				consume_items: false
+				id: "1CC5AECE4F5B3824"
+				item: { count: 1, id: "witchery:grassper" }
+				type: "item"
+			}]
+			x: 11.4d
+			y: 9.0d
+		}
+		{
+			dependencies: ["5B6E149EF8170C30"]
+			icon: {
+				id: "witchery:infernal_chalk"
+			}
+			id: "3B7AB67B117BA520"
+			tasks: [{
+				consume_items: false
+				id: "3E9CB1ED14D49F00"
+				item: { count: 1, id: "witchery:infernal_chalk" }
+				type: "item"
+			}]
+			x: 14.25d
+			y: 9.0d
+		}
+		{
+			dependencies: ["5B6E149EF8170C30"]
+			icon: {
+				id: "witchery:otherwhere_chalk"
+			}
+			id: "61E7FC1F7215D54F"
+			tasks: [{
+				consume_items: false
+				id: "6241026F45625CB0"
+				item: { count: 1, id: "witchery:otherwhere_chalk" }
+				type: "item"
+			}]
+			x: 17.1d
+			y: 9.0d
+		}
+		{
+			dependencies: ["61E7FC1F7215D54F"]
+			icon: {
+				id: "witchery:waystone"
+			}
+			id: "07B6A2C09D84ED20"
+			tasks: [{
+				consume_items: false
+				id: "1DDEE7EB899C25DE"
+				item: { count: 1, id: "witchery:waystone" }
+				type: "item"
+			}]
+			x: 19.95d
+			y: 9.0d
+		}
+		{
+			dependencies: ["2B181B28DAA9E37C"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:brew_of_love"
+			}
+			id: "4B9C4E2F42FC7720"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "127E1606538BFA78"
+				item: { count: 1, id: "witchery:brew_of_love" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["4B9C4E2F42FC7720"]
+			icon: {
+				id: "witchery:witchery_potion"
+			}
+			id: "16DCD484C512DCDB"
+			tasks: [{
+				id: "3615E6826879B9DA"
+				type: "checkmark"
+			}]
+			x: 2.85d
+			y: 12.0d
+		}
+		{
+			dependencies: ["4B9C4E2F42FC7720"]
+			icon: {
+				id: "witchery:refined_evil"
+			}
+			id: "0D486AA5FAABEF68"
+			tasks: [{
+				consume_items: false
+				id: "073738DE9A8314F7"
+				item: { count: 1, id: "witchery:refined_evil" }
+				type: "item"
+			}]
+			x: 5.7d
+			y: 12.0d
+		}
+		{
+			dependencies: ["0D486AA5FAABEF68"]
+			icon: {
+				id: "witchery:drop_of_luck"
+			}
+			id: "17E63DD2838C01FE"
+			tasks: [{
+				consume_items: false
+				id: "64C27FF855B69B7E"
+				item: { count: 1, id: "witchery:drop_of_luck" }
+				type: "item"
+			}]
+			x: 8.55d
+			y: 12.0d
+		}
+		{
+			dependencies: ["17E63DD2838C01FE"]
+			icon: {
+				id: "witchery:redstone_soup"
+			}
+			id: "5556BF2921B44BA1"
+			tasks: [{
+				consume_items: false
+				id: "35499029DBE15F7A"
+				item: { count: 1, id: "witchery:redstone_soup" }
+				type: "item"
+			}]
+			x: 11.4d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5556BF2921B44BA1"]
+			icon: {
+				id: "witchery:flying_ointment"
+			}
+			id: "752674022CBCD387"
+			tasks: [{
+				consume_items: false
+				id: "0078600682EE3125"
+				item: { count: 1, id: "witchery:flying_ointment" }
+				type: "item"
+			}]
+			x: 14.25d
+			y: 12.0d
+		}
+		{
+			dependencies: ["752674022CBCD387"]
+			icon: {
+				id: "witchery:broom"
+			}
+			id: "4EAD690FC9CADAA3"
+			tasks: [{
+				id: "456F8AE8868C182D"
+				type: "checkmark"
+			}]
+			x: 17.1d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5556BF2921B44BA1"]
+			icon: {
+				id: "witchery:soul_of_the_world"
+			}
+			id: "587470B394083DCC"
+			tasks: [{
+				consume_items: false
+				id: "0003D89C1281A172"
+				item: { count: 1, id: "witchery:soul_of_the_world" }
+				type: "item"
+			}]
+			x: 19.95d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5556BF2921B44BA1"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:ent_twig"
+			}
+			id: "35F8C354BDC491D7"
+			tasks: [{
+				id: "7AFBD6EC3186CBBD"
+				type: "checkmark"
+			}]
+			x: 22.8d
+			y: 12.0d
+		}
+		{
+			dependencies: ["52C8B6B435AE8BDB"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:poppet"
+			}
+			id: "2B6AE9BBD466A3C0"
+			rewards: [{
+				id: "3CA81A8EBB35CE99"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "5D5508AF329915D9"
+				item: { count: 1, id: "witchery:poppet" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["2B6AE9BBD466A3C0"]
+			icon: {
+				id: "witchery:taglock"
+			}
+			id: "721E10B764E8E7D4"
+			tasks: [{
+				consume_items: false
+				id: "12150EFB766BC6DC"
+				item: { count: 1, id: "witchery:taglock" }
+				type: "item"
+			}]
+			x: 2.85d
+			y: 15.0d
+		}
+		{
+			dependencies: ["721E10B764E8E7D4"]
+			icon: {
+				id: "witchery:death_protection_poppet"
+			}
+			id: "042F46D113DE1943"
+			rewards: [{
+				id: "2678A36AD3EC7ACE"
+				type: "xp"
+				xp: 105
+			}]
+			tasks: [{
+				id: "415D6E2231A1F4A4"
+				item: { count: 1, id: "witchery:death_protection_poppet" }
+				type: "item"
+			}]
+			x: 5.7d
+			y: 15.0d
+		}
+		{
+			dependencies: ["721E10B764E8E7D4"]
+			icon: {
+				id: "witchery:crystal_ball"
+			}
+			id: "04065EB73D1066F4"
+			tasks: [{
+				id: "64572556EF501BA0"
+				type: "checkmark"
+			}]
+			x: 8.55d
+			y: 15.0d
+		}
+		{
+			dependencies: ["721E10B764E8E7D4"]
+			icon: {
+				id: "witchery:coven_contract"
+			}
+			id: "61B567C61CD15A81"
+			tasks: [{
+				consume_items: false
+				id: "103DAB8415E36EDA"
+				item: { count: 1, id: "witchery:coven_contract" }
+				type: "item"
+			}]
+			x: 11.4d
+			y: 15.0d
+		}
+		{
+			dependencies: ["61B567C61CD15A81"]
+			icon: {
+				id: "witchery:arthana"
+			}
+			id: "222A9FD324333746"
+			tasks: [{
+				id: "50CB158BFD4CFD67"
+				type: "checkmark"
+			}]
+			x: 14.25d
+			y: 15.0d
+		}
+		{
+			dependencies: ["147382125509C2ED"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:icy_needle"
+			}
+			id: "17A3F0F56ADA908E"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "72333CC94AA25EBB"
+				item: { count: 1, id: "witchery:icy_needle" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["17A3F0F56ADA908E"]
+			icon: {
+				id: "witchery:brew_of_sleeping"
+			}
+			id: "5DC1A3420DB3B462"
+			tasks: [{
+				consume_items: false
+				id: "325D6FCA25EF657D"
+				item: { count: 1, id: "witchery:brew_of_sleeping" }
+				type: "item"
+			}]
+			x: 2.85d
+			y: 18.0d
+		}
+		{
+			dependencies: ["5DC1A3420DB3B462"]
+			icon: {
+				id: "witchery:dream_weaver"
+			}
+			id: "54F2CC7BFECCF0CA"
+			tasks: [{
+				advancement: "witchery:spirit_world"
+				criterion: ""
+				id: "7779F44667070F51"
+				type: "advancement"
+			}]
+			x: 5.7d
+			y: 18.0d
+		}
+		{
+			dependencies: ["54F2CC7BFECCF0CA"]
+			icon: {
+				id: "witchery:wispy_cotton"
+			}
+			id: "1E0200E1FEC2DE80"
+			tasks: [{
+				consume_items: false
+				id: "511C493F1A10D791"
+				item: { count: 1, id: "witchery:wispy_cotton" }
+				type: "item"
+			}]
+			x: 8.55d
+			y: 18.0d
+		}
+		{
+			dependencies: ["1E0200E1FEC2DE80"]
+			icon: {
+				id: "witchery:brew_of_flowing_spirit"
+			}
+			id: "2C010B41F1897CDD"
+			tasks: [{
+				consume_items: false
+				id: "26AA6C7BF30B8D1A"
+				item: { count: 1, id: "witchery:brew_of_flowing_spirit" }
+				type: "item"
+			}]
+			x: 11.4d
+			y: 18.0d
+		}
+		{
+			dependencies: ["2C010B41F1897CDD"]
+			icon: {
+				id: "witchery:icy_needle"
+			}
+			id: "39E2D7F2DED6731C"
+			tasks: [{
+				id: "275E18BE75B75D65"
+				type: "checkmark"
+			}]
+			x: 14.25d
+			y: 18.0d
+		}
+		{
+			dependencies: ["576E8A0FBEC13779"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:brazier"
+			}
+			id: "1D90439AD7EF5203"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "4B13E698BAAC2A96"
+				item: { count: 1, id: "witchery:brazier" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["1D90439AD7EF5203"]
+			icon: {
+				id: "witchery:censer"
+			}
+			id: "251B65D78DB87CAB"
+			tasks: [{
+				consume_items: false
+				id: "0FDEFD1721B2CD09"
+				item: { count: 1, id: "witchery:censer" }
+				type: "item"
+			}]
+			x: 2.85d
+			y: 21.0d
+		}
+		{
+			dependencies: ["1D90439AD7EF5203"]
+			icon: {
+				id: "witchery:tarot_deck"
+			}
+			id: "621D515F542013B1"
+			tasks: [{
+				consume_items: false
+				id: "6E5486C9C4D2504F"
+				item: { count: 1, id: "witchery:tarot_deck" }
+				type: "item"
+			}]
+			x: 5.7d
+			y: 21.0d
+		}
+		{
+			dependencies: ["1D90439AD7EF5203"]
+			icon: {
+				id: "witchery:koboldite_dust"
+			}
+			id: "10532EC772F82BF3"
+			tasks: [{
+				id: "30817BD0DC8E3287"
+				type: "checkmark"
+			}]
+			x: 8.55d
+			y: 21.0d
+		}
+		{
+			dependencies: ["02A90C6360347424"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:werewolf_altar"
+			}
+			id: "6E086E049EEB12E8"
+			shape: "diamond"
+			tasks: [{
+				consume_items: false
+				id: "6AF023422718C971"
+				item: { count: 1, id: "witchery:werewolf_altar" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 24.0d
+		}
+		{
+			dependencies: ["6E086E049EEB12E8"]
+			icon: {
+				id: "witchery:moon_charm"
+			}
+			id: "372141FEF0088353"
+			tasks: [{
+				advancement: "witchery:werewolf/1"
+				criterion: ""
+				id: "16C674A8A3C27F77"
+				type: "advancement"
+			}]
+			x: 2.85d
+			y: 24.0d
+		}
+		{
+			dependencies: ["372141FEF0088353"]
+			icon: {
+				id: "witchery:moon_charm"
+			}
+			id: "6FA4852DB72A6304"
+			tasks: [{
+				id: "705828325E4B3C05"
+				type: "checkmark"
+			}]
+			x: 5.7d
+			y: 24.0d
+		}
+		{
+			dependencies: ["6FA4852DB72A6304"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:moon_charm"
+			}
+			id: "26F00231DBEA6571"
+			tasks: [{
+				id: "6092152E9B487786"
+				type: "checkmark"
+			}]
+			x: 8.55d
+			y: 24.0d
+		}
+		{
+			dependencies: ["77F4649FA6826BD6"]
+			hide_dependency_lines: true
+			icon: {
+				id: "witchery:wine_glass"
+			}
+			id: "105A20EBE0724E82"
+			shape: "diamond"
+			tasks: [{
+				id: "7FABF07ED7FB989A"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 27.0d
+		}
+		{
+			dependencies: ["105A20EBE0724E82"]
+			icon: {
+				id: "witchery:sunstone_pendant"
+			}
+			id: "4389CE170232758E"
+			tasks: [{
+				consume_items: false
+				id: "2A849F95DB4DBB5C"
+				item: { count: 1, id: "witchery:sunstone_pendant" }
+				type: "item"
+			}]
+			x: 2.85d
+			y: 27.0d
+		}
+		{
+			dependencies: ["105A20EBE0724E82"]
+			icon: {
+				id: "witchery:bloodstone_pendant"
+			}
+			id: "78017F1BE2499589"
+			tasks: [{
+				id: "167C6249F2FE7E42"
+				type: "checkmark"
+			}]
+			x: 5.7d
+			y: 27.0d
+		}
+	]
+}

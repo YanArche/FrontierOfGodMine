@@ -1,0 +1,394 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier_archive"
+	group: ""
+	id: "6469BBB1D219A5B1"
+	images: [ ]
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6405F02706827041"]
+			id: "2A377CF682908963"
+			rewards: [
+				{
+					id: "35D3FF4D4B527490"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 8
+					id: "46355EAAFBEA6E8E"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "03EC26BA277FA042"
+				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2A377CF682908963"]
+			id: "39029A9B76FEF048"
+			rewards: [
+				{
+					id: "1E18B26F4BD511DA"
+					type: "xp"
+					xp: 180
+				}
+				{
+					count: 4
+					id: "6580C1F8874703B8"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d17"
+					id: "022488AEDED10FF8"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "751B3F39896456A9"
+				item: { count: 1, id: "ars_nouveau:source_jar" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["39029A9B76FEF048"]
+			id: "134CA83E97946FED"
+			rewards: [
+				{
+					id: "176409E3660B7F77"
+					type: "xp"
+					xp: 180
+				}
+				{
+					count: 8
+					id: "27E40B5BAA85A26F"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "18623C7469FEE3E8"
+				item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB99F1B8BCB9FA7"]
+			id: "5A0803DD05A696F6"
+			rewards: [
+				{
+					id: "6204E70115FF9334"
+					type: "xp"
+					xp: 220
+				}
+				{
+					command: "loot give @s loot frontier:journal/d18"
+					id: "57DA63DB0F146E8D"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "42F656775B200FB6"
+				item: { count: 1, id: "thaumaturge:thaumonomicon" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["5A0803DD05A696F6"]
+			id: "56D6FC69849F360E"
+			rewards: [
+				{
+					id: "052228D141FECE8D"
+					type: "xp"
+					xp: 260
+				}
+				{
+					count: 8
+					id: "5EE41E3928892C8F"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "038CB63F37F14823"
+				item: { count: 1, id: "thaumaturge:nitor_yellow" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 4.2d
+		}
+		{
+			dependencies: ["4223F505F526D30F"]
+			id: "1618A5FEBC53EA23"
+			rewards: [
+				{
+					id: "23538C2DB8E2B22A"
+					type: "xp"
+					xp: 180
+				}
+				{
+					count: 8
+					id: "5B62E12D933E9EB1"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "77C463AA2E7DDB17"
+				item: { count: 1, id: "hexalia:censer" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 4.2d
+		}
+		{
+			dependencies: ["134CA83E97946FED"]
+			id: "675E610436FB0168"
+			rewards: [
+				{
+					id: "1ED8D9A76DC1A319"
+					type: "xp"
+					xp: 240
+				}
+				{
+					count: 8
+					id: "12550B3EC0030F01"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "57EAD94DBE23BC91"
+				item: { count: 1, id: "ars_creo:starbuncle_wheel" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "716D90B3BE727A71"
+			rewards: [
+				{
+					id: "546C70CFF9208E50"
+					type: "xp"
+					xp: 70
+				}
+				{
+					count: 8
+					id: "218F2CA0059CBFEF"
+					item: {
+						count: 1
+						id: "create:shaft"
+					}
+					type: "item"
+				}
+				{
+					command: "cr points add @s 3"
+					id: "3796E82D55ED9E10"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "332A3EE7EAFF6F8C"
+				item: { count: 1, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["716D90B3BE727A71"]
+			id: "29BE3140474FBBB8"
+			rewards: [
+				{
+					id: "5D828A3C39625C45"
+					type: "xp"
+					xp: 90
+				}
+				{
+					count: 4
+					id: "421521B4245475BA"
+					item: {
+						count: 1
+						id: "create:cogwheel"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d04"
+					id: "6C7E41DEE3744F36"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "1E12E515DFE377C1"
+				item: { count: 1, id: "create:water_wheel" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 14.0d
+		}
+		{
+			dependencies: ["49C5AF4DF15F3DBB"]
+			id: "4FB3A4C5A8266F0B"
+			rewards: [
+				{
+					id: "61DF1E00AF6C3EF5"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 24
+					id: "0DED74E2F50B6CE6"
+					item: {
+						count: 1
+						id: "minecraft:oak_log"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "0D41A7F004E2B976"
+				item: { count: 1, id: "create:mechanical_saw" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 18.2d
+		}
+		{
+			dependencies: ["1FEE844F4EE6994C"]
+			id: "0DA65131FB0C5482"
+			rewards: [
+				{
+					id: "0EFC2062970B07E3"
+					type: "xp"
+					xp: 220
+				}
+				{
+					count: 8
+					id: "7D0166F119C81AAE"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d05"
+					id: "423EBFAA91F05091"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					command: "cr points add @s 4"
+					id: "5524912E40C4167B"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "33DC0918B565755A"
+				item: { count: 1, id: "create:precision_mechanism" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 20.3d
+		}
+		{
+			dependencies: ["0DA65131FB0C5482"]
+			id: "572EEB18F3763905"
+			rewards: [
+				{
+					id: "1CEBA28DED67237D"
+					type: "xp"
+					xp: 240
+				}
+				{
+					count: 8
+					id: "2C2DA22629998AD0"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "71288A2263A4F15A"
+				item: { count: 1, id: "create:mechanical_crafter" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 20.3d
+		}
+		{
+			dependencies: ["271C00B6E3CB29FA"]
+			id: "63E17DF92AF26C21"
+			rewards: [
+				{
+					id: "228A47F46B1D5911"
+					type: "xp"
+					xp: 320
+				}
+				{
+					command: "loot give @s loot frontier:journal/d06"
+					id: "5BB1560CFE4BB85D"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "2F70B983C3C0A6B0"
+				item: { count: 1, id: "simulated:physics_assembler" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 24.5d
+		}
+	]
+}

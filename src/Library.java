@@ -113,6 +113,18 @@ final class Library {
                             }));
                             result="Игра закрыта.";
 
+                    }catch(DirectGame.GameProcessFailure ex){
+                        result=ex.getMessage();
+                        if(LauncherUpdates.canRollbackGame(ready)){
+                            try {
+                                final int[] decision={JOptionPane.NO_OPTION};
+                                SwingUtilities.invokeAndWait(()->decision[0]=JOptionPane.showConfirmDialog(frame,
+                                    ex.getMessage()+"\n\n"+(ex.gameReady?"Игра успела запуститься. ":"Игра не завершила запуск. ")+
+                                    "Вернуть предыдущую версию лаунчера? Миры, настройки и покупки не удаляются.",
+                                    "Восстановление лаунчера",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE));
+                                if(decision[0]==JOptionPane.YES_OPTION)System.exit(73);
+                            }catch(Exception ignored){/* retain the original game error */}
+                        }
                     }catch(Exception ex){result=ex.getMessage()==null?"Не удалось завершить запуск":ex.getMessage();}
                     String message=result;SwingUtilities.invokeLater(()->{playing[0]=false;play.setEnabled(true);settings.setEnabled(true);account.setEnabled(true);cards.show(pages,"library");refresh.run();status.setText(message);frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);});
                 }).start();

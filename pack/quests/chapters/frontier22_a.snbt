@@ -1,0 +1,731 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frontier22_a"
+	group: ""
+	id: "003E70743F3B72A4"
+	images: [ ]
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "1839A1A87D055968"
+			rewards: [
+				{
+					id: "77CA07A5E4A58C80"
+					type: "xp"
+					xp: 95
+				}
+				{
+					count: 6
+					id: "5050718C5B803447"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d07"
+					id: "0EFC46DF14F67231"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecraft:adventure/trade"
+					criterion: ""
+					id: "2495D1797A7AB41E"
+					type: "advancement"
+				}
+				{
+					advancement: "frontier:village"
+					criterion: ""
+					id: "07AF7B3D207C4FE7"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "09C19DF0F423191C"
+			rewards: [
+				{
+					id: "25F0FC74DE1568F3"
+					type: "xp"
+					xp: 110
+				}
+				{
+					count: 16
+					id: "3ACF0A2B7C4C644C"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:swords"
+				criterion: ""
+				id: "367474B8B556C3EF"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1839A1A87D055968"]
+			id: "71273BB8F8D8DF69"
+			rewards: [
+				{
+					id: "4A79E7C0F4792A1A"
+					type: "xp"
+					xp: 145
+				}
+				{
+					count: 8
+					id: "16770A650D6BE4A1"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d08"
+					id: "493B77798C968ACE"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a03"
+				criterion: ""
+				id: "690223CE8A663BAF"
+				type: "advancement"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["71273BB8F8D8DF69"]
+			id: "53572017FACF66D9"
+			rewards: [
+				{
+					id: "1A21FB7B79088953"
+					type: "xp"
+					xp: 240
+				}
+				{
+					count: 8
+					id: "62BC4D6AF3C6BE8D"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "minecraft:adventure/hero_of_the_village"
+				criterion: ""
+				id: "799C0B109E5288F7"
+				type: "advancement"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["09C19DF0F423191C"]
+			id: "52A314F7E6B7188A"
+			rewards: [
+				{
+					id: "796B7645B1645B69"
+					type: "xp"
+					xp: 160
+				}
+				{
+					count: 16
+					id: "2FCFEC544B6585E7"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "66EA30E0FDCC3DD4"
+				item: { count: 1, id: "gateways:gate_pearl" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["52A314F7E6B7188A"]
+			id: "0BEA977A3C1416E4"
+			rewards: [
+				{
+					id: "7A968F62DE212D51"
+					type: "xp"
+					xp: 260
+				}
+				{
+					command: "loot give @s loot frontier:journal/d13"
+					id: "142EDEE7196513A9"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:gateway"
+				criterion: ""
+				id: "0FF1CFDF2B4CF785"
+				type: "advancement"
+			}]
+			x: 5.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "07489A9E4BB313BC"
+			rewards: [
+				{
+					id: "3CE04A62715BA195"
+					type: "xp"
+					xp: 130
+				}
+				{
+					count: 16
+					id: "160C9E5A549CF855"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a07"
+				criterion: ""
+				id: "56B1A2A755693A25"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["09C19DF0F423191C"]
+			id: "0E658A5878515704"
+			rewards: [
+				{
+					id: "27743E59DDC65A5A"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 8
+					id: "5A2118B8643FBE9D"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d19"
+					id: "3317A309C11E2BDC"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "7DE21F49548F5FD8"
+				item: { count: 1, id: "sons_of_sins:ether_ashes" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "4C67093BB76555EC"
+			rewards: [
+				{
+					id: "6BCD33868787DDA4"
+					type: "xp"
+					xp: 170
+				}
+				{
+					count: 8
+					id: "71450F52D1B67A61"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a09"
+				criterion: ""
+				id: "5A8381F1E5E0D9A0"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 4.2d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "5B1FFD6CA15C67A8"
+			rewards: [
+				{
+					id: "65669D6324999F2B"
+					type: "xp"
+					xp: 170
+				}
+				{
+					count: 16
+					id: "33F831AB0F602410"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a10"
+				criterion: ""
+				id: "71986DE7332790C5"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 4.2d
+		}
+		{
+			dependencies: ["5B1FFD6CA15C67A8"]
+			id: "521F5B5E480374C5"
+			rewards: [
+				{
+					id: "2F2EFB2DBC9941F5"
+					type: "xp"
+					xp: 210
+				}
+				{
+					count: 2
+					id: "3CC034533BC690A6"
+					item: {
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:water_breathing"
+							}
+						}
+						count: 1
+						id: "minecraft:potion"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a11"
+				criterion: ""
+				id: "02ABFC1E2DD5F174"
+				type: "advancement"
+			}]
+			x: 5.0d
+			y: 4.2d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "6B519AD8874CAA5C"
+			rewards: [
+				{
+					id: "0C2CA5C11D0B15FD"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 16
+					id: "1F7D0711A698ED99"
+					item: {
+						count: 1
+						id: "minecraft:cooked_cod"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:ships"
+				criterion: ""
+				id: "09008E3DF3775EE1"
+				type: "advancement"
+			}]
+			x: 7.5d
+			y: 4.2d
+		}
+		{
+			dependencies: ["6B519AD8874CAA5C"]
+			id: "3FFFD3728D6B501A"
+			rewards: [
+				{
+					id: "0C532D860EFE2343"
+					type: "xp"
+					xp: 210
+				}
+				{
+					count: 2
+					id: "5AB0ADA84261C114"
+					item: {
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:night_vision"
+							}
+						}
+						count: 1
+						id: "minecraft:potion"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d09"
+					id: "499F2EC5D6C07C73"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "aquamirae:adventure/find_ice_maze"
+				criterion: ""
+				id: "77D11F977462D8E3"
+				type: "advancement"
+			}]
+			x: 7.5d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["3FFFD3728D6B501A"]
+			id: "584867DBDEAC1FFF"
+			rewards: [
+				{
+					id: "2380E1DAC46E83CE"
+					type: "xp"
+					xp: 240
+				}
+				{
+					count: 8
+					id: "2BCE9C3E45BF62AA"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+				{
+					command: "loot give @s loot frontier:journal/d09"
+					id: "0F44C362C4F23AC4"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a14"
+				criterion: ""
+				id: "5EC81F829696F06C"
+				type: "advancement"
+			}]
+			x: 5.0d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["0E658A5878515704"]
+			id: "4D047B5E6189C980"
+			rewards: [
+				{
+					id: "16F5D4A863E3F636"
+					type: "xp"
+					xp: 200
+				}
+				{
+					command: "loot give @s loot frontier:journal/d08"
+					id: "778870F5F4C67880"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "6D2932E47856DB54"
+				item: { count: 1, id: "ancient_remnants:research_scrap" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "4B7D53CD67F0463B"
+			rewards: [
+				{
+					id: "34DC637A93AEDE65"
+					type: "xp"
+					xp: 165
+				}
+				{
+					count: 2
+					id: "162E94B69242013F"
+					item: {
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:fire_resistance"
+							}
+						}
+						count: 1
+						id: "minecraft:potion"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "minecraft:story/enter_the_nether"
+				criterion: ""
+				id: "6A8079DF0C497D08"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 6.300000000000001d
+		}
+		{
+			dependencies: ["4B7D53CD67F0463B"]
+			id: "5D02A68A46D48259"
+			rewards: [
+				{
+					id: "67D500FF59CA3AF6"
+					type: "xp"
+					xp: 190
+				}
+				{
+					count: 8
+					id: "33823EE749A33A70"
+					item: {
+						count: 1
+						id: "minecraft:blaze_powder"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a17"
+				criterion: ""
+				id: "75CFC20B7179E131"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 8.4d
+		}
+		{
+			dependencies: ["5D02A68A46D48259"]
+			id: "208A02184ED733FF"
+			rewards: [
+				{
+					id: "6D501F8FA6F45B36"
+					type: "xp"
+					xp: 240
+				}
+				{
+					count: 16
+					id: "43A0CF0BE70B478B"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a18"
+				criterion: ""
+				id: "77E62E982C14431F"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 8.4d
+		}
+		{
+			dependencies: ["7CB131056C5F15A7"]
+			id: "01F39DB51451512C"
+			rewards: [
+				{
+					id: "075D01DA41AF774F"
+					type: "xp"
+					xp: 190
+				}
+				{
+					command: "loot give @s loot frontier:journal/d10"
+					id: "476518D83E16ECE3"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				dimension: "aether:the_aether"
+				id: "0A64D1EA6F99B9FD"
+				type: "dimension"
+			}]
+			x: 5.0d
+			y: 8.4d
+		}
+		{
+			dependencies: ["01F39DB51451512C"]
+			id: "46F990E7E3C5EEC4"
+			rewards: [
+				{
+					id: "7EA9556423C2FC76"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 24
+					id: "058747E135120136"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5F261F4AFE53DC4E"
+					item: { count: 1, id: "aether:skyroot_log" }
+					type: "item"
+				}
+				{
+					id: "103C5E33530C314B"
+					item: { count: 1, id: "aether:holystone" }
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 8.4d
+		}
+		{
+			dependencies: ["46F990E7E3C5EEC4"]
+			id: "21F9E728520E4DF8"
+			rewards: [
+				{
+					id: "011F6FDADDFBB4AA"
+					type: "xp"
+					xp: 300
+				}
+				{
+					command: "loot give @s loot frontier:journal/d11"
+					id: "6FDE7FBEF1F53DC4"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:aether_keys"
+				criterion: ""
+				id: "4540E218ADFCC2FF"
+				type: "advancement"
+			}]
+			x: 7.5d
+			y: 10.5d
+		}
+		{
+			dependencies: ["46F990E7E3C5EEC4"]
+			id: "188BCFFAC1322254"
+			rewards: [
+				{
+					id: "7F5989BB99271C5B"
+					type: "xp"
+					xp: 220
+				}
+				{
+					id: "358ABC55ED95E954"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:deep_aether"
+				criterion: ""
+				id: "1CA678B832CBD32D"
+				type: "advancement"
+			}]
+			x: 5.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["07489A9E4BB313BC"]
+			id: "1B824F5959DA267F"
+			rewards: [
+				{
+					id: "4C5563B7CCF95304"
+					type: "xp"
+					xp: 275
+				}
+				{
+					count: 16
+					id: "3A8C571D3997FE07"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					id: "1964FBF28341AD2F"
+					item: {
+						count: 1
+						id: "minecraft:compass"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "frontier:a23"
+				criterion: ""
+				id: "4DDBFD5C8AF69472"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: 10.5d
+		}
+		{
+			icon: {
+				id: "minecraft:zombie_head"
+			}
+			id: "48349933D3EB63C2"
+			optional: true
+			shape: "diamond"
+			tasks: [{
+				advancement: "frontier:zombie_self_first"
+				criterion: "owner_killed_self"
+				id: "3F24CB1C56E019C7"
+				type: "advancement"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+}

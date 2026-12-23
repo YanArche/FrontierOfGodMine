@@ -1,0 +1,19 @@
+{
+  "version": "2026-12-23",
+  "note": "Separate server-only overlay; Pack.update applies all player entries and server:true subset. These modules must never be added to client pack index. On current dedicated server Start-Game does not prepare/delete mods. Pack only retires previous-index managed entries, so untracked server-only mods stay, but fresh install needs these exact artifacts and operator-reviewed backend files. Keep online-mode=true; never restore databases over accepted transactions.",
+  "mods": {
+    "frontier-economy-input-1.0.2.jar": "aea407178a5db8e4e1d547051ca244578aab496a36266f914cf895de3e588da6",
+    "frontier-winter-event-1.0.3.jar": "235c17f978834a84f77ee9ba1cffdccedaefdbcef172c816f7b7628333d1cd81",
+    "frontier-holiday-gift-1.0.1.jar": "01d7848ae84257e86b809aa3929c768cc7df9216fa6a4f7a406f374e6a086dcb"
+  },
+  "shared_mods": {
+    "smp-smallships-shutdown-fix-1.0.0.jar": "1ba1dd131b9c99de35384e56fbbf58e05479b48c5e72ed461d19f1524835d52a"
+  },
+  "retire_only_after_backup": [
+    "frontier-economy-1.0.0.jar"
+  ],
+  "world_event_start_utc": "2026-12-22T23:00:00Z",
+  "world_event_end_utc": "2027-01-31T23:00:00Z",
+  "cosmetic_claim_double_end_utc": "2027-01-01T23:00:00Z",
+  "player_index_sha256": "e5e909f95d2951f6123d604bab59ddca52d8c6657a3a974a3e3ce5751a9d1683"
+}

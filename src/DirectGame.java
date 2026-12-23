@@ -9,6 +9,14 @@ import java.util.function.Consumer;
 
 /** Direct launch is restricted to the shipped 1.21.1 / NeoForge profile. */
 final class DirectGame {
+    // Only a genuinely started child process can request launcher rollback.
+    static final class GameProcessFailure extends IOException {
+        final int gameExitCode;
+        final boolean gameReady;
+        GameProcessFailure(int gameExitCode, boolean gameReady, String message) {
+            super(message); this.gameExitCode=gameExitCode; this.gameReady=gameReady;
+        }
+    }
     static boolean allowed(JsonObject o){
         if(!o.has("rules"))return true;
         boolean allow=false;String os=Frontier.MAC?"osx":"windows";
@@ -60,7 +68,7 @@ final class DirectGame {
         for(JsonObject version:List.of(neo,mc))for(var el:version.getAsJsonArray("libraries")){
             var lib=el.getAsJsonObject();if(!allowed(lib))continue;
             var art=lib.getAsJsonObject("downloads").getAsJsonObject("artifact");
-            String[] name=lib.get("name").getAsString().split(":");String key=name[0]+":"+name[1]+(name.length>3?":"+name[3]:"");
+            String[] name=lib.get("name").getAsString().split(":");if(!Frontier.MAC&&name.length>3&&!windowsNativeFor(name[3],System.getProperty("os.arch","")))continue;String key=name[0]+":"+name[1]+(name.length>3?":"+name[3]:"");
             if(files.containsKey(key))continue;
             Path path=libraries.resolve(art.get("path").getAsString()).normalize();
             if(!path.startsWith(libraries))throw new IOException("Путь библиотеки");
@@ -236,7 +244,7 @@ final class DirectGame {
             if(!verifyOnly)configureEarlyWindow(game,earlyWindow);
             for(int attempt=0;;attempt++){
                 long started=System.nanoTime(), connecting=0;
-                boolean graphicsStartup=false,modLoading=false;
+                boolean graphicsStartup=false,modLoading=false,gameReady=false;
                 var p=builder.start();
                 var presence=DiscordPresence.track(p,verifyOnly);
                 try(var lines=p.inputReader()){
@@ -250,6 +258,7 @@ final class DirectGame {
                         else if(line.contains("Reloading ResourceManager"))log.accept("Minecraft загружает ресурспаки");
                         else if(line.contains("Sound engine started"))log.accept("Звук игры готов");
                         else if(DiscordPresence.isGameReadyLine(line)){
+                            gameReady=true;
                             presence.ready();
                             log.accept("Интерфейс Minecraft загружен");
                         }
@@ -276,8 +285,18 @@ final class DirectGame {
                     log.accept("Повторный запуск без раннего окна NeoForge…");
                     continue;
                 }
-                throw new IOException("Minecraft завершился с кодом "+code+". Проверьте logs/latest.log и crash-reports в папке сборки.");
+                throw new GameProcessFailure(code,gameReady,"Minecraft завершился с кодом "+code+". Проверьте logs/latest.log и crash-reports в папке сборки.");
             }
         }finally{Files.deleteIfExists(argfile);}
+    }
+    static boolean windowsNativeFor(String classifier,String architecture){
+        if(!classifier.equals("natives-windows")&&!classifier.startsWith("natives-windows-"))return true;
+        String suffix=switch(architecture.toLowerCase(Locale.ROOT)){
+            case "amd64","x86_64","x64" -> "";
+            case "aarch64","arm64" -> "-arm64";
+            case "x86","i386","i486","i586","i686" -> "-x86";
+            default -> null;
+        };
+        return suffix!=null&&classifier.equals("natives-windows"+suffix);
     }
 }

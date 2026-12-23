@@ -1,0 +1,84 @@
+{
+  "schema": "frontier.server-only-optimization.v1",
+  "date": "2026-12-23",
+  "release": "Frontier 1.11.26 launcher build 38",
+  "base_stable_commit": "02e8c5517760e4b39e1b22687a00d73e7c5daa8c",
+  "prior_server_only_manifest": {
+    "path": "pack/server-only-release-20261223.json",
+    "sha256": "4127c3b77c524dff647e58e53c28d850f0473dfe90a44147454aab53a3ab6769"
+  },
+  "client_index": {
+    "path": "pack/index.json",
+    "sha256": "e5e909f95d2951f6123d604bab59ddca52d8c6657a3a974a3e3ce5751a9d1683",
+    "changed": false
+  },
+  "launcher_stable": {
+    "path": "launcher/stable.json",
+    "sha256": "459554e171085cb9141631de5069210cf1362b27ea55836249fe9c17d30832e8",
+    "changed": false
+  },
+  "base_dedicated_top_level_jars": 161,
+  "expected_dedicated_top_level_jars": 163,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.267",
+  "java": 21,
+  "additions": [
+    {
+      "filename": "ferritecore-7.0.3-neoforge.jar",
+      "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
+      "size": 121559,
+      "source": "https://modrinth.com/version/x7kQWVju",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+      "scope": "dedicated-server-only",
+      "install_path": "mods/ferritecore-7.0.3-neoforge.jar"
+    },
+    {
+      "filename": "create-kinetic-capacity-optimization-neoforge-1.1.0-beta.1.jar",
+      "sha256": "71ad08ef1bd5a0a54e044b93132724f50969ca156d7ae7f67a8e48268e489932",
+      "size": 42525,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-kinetic-capacity-optimization/files/9242818",
+      "url": "https://edge.forgecdn.net/files/9242/818/create-kinetic-capacity-optimization-neoforge-1.1.0-beta.1.jar",
+      "scope": "dedicated-server-only",
+      "install_path": "mods/create-kinetic-capacity-optimization-neoforge-1.1.0-beta.1.jar"
+    }
+  ],
+  "removals": [],
+  "portable_config_patches": [
+    {
+      "path": "config/sable-common.toml",
+      "section": [],
+      "key": "sub_level_tracking_range",
+      "from": 320.0,
+      "to": 192.0
+    },
+    {
+      "path": "config/zombieawareness/General.toml",
+      "section": [
+        "general"
+      ],
+      "key": "tickRateAILoop",
+      "from": 10,
+      "to": 15
+    },
+    {
+      "path": "config/watut-server.toml",
+      "section": [
+        "general"
+      ],
+      "key": "dynamicGuiUseOldSimpleGUIVisual",
+      "from": false,
+      "to": true
+    }
+  ],
+  "blocked_candidates": [
+    {
+      "filename": "createadvancedoptimization-1.7.jar",
+      "reason": "Native fatal required @Redirect conflict with existing Create: Constellation 3.2.5/createtree. Existing mod retained."
+    }
+  ],
+  "local_diagnostics": {
+    "published": false,
+    "note": "Operator-owned private local diagnostics retained separately. No diagnostics source, remote uploads, local path, logs or credentials included."
+  },
+  "deployment": "Dedicated server only. Download original external artifacts; verify length and SHA-256; stop and back up first; apply only matching old config values; abort on mismatch. Client manifest and existing artifacts unchanged. Rollback stop and remove only two confirmed additions; restore three config values only from verified backups, retain world and account data."
+}

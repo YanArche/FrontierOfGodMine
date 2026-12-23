@@ -1,0 +1,66 @@
+{
+  "schema": "frontier.server-overlay.release.v1",
+  "files": {
+    "backend/accounts/economy.py": "9e8129515d59bbcedbceb1b991f7b2fe3b079c37410b1cef04bb51aba0cca5f7",
+    "backend/accounts/wardrobe.py": "ea8c5a865c6aef15876d29a60bea85fee503eacbbcada0dca460c7f55459bd79",
+    "backend/accounts/wardrobe_catalog_v2.json": "d99a26965daa1757efe8ea5193f07823e76dcec7d5f49e0a98bc03da18f565b5",
+    "backend/accounts/wardrobe_policy_2026.py": "b262d5f2baa55a1301efc3cc76058917e51b1d8d71121bcb01e75e5a38ae2c16",
+    "mods/frontier-economy-input-1.0.2.jar": "aea407178a5db8e4e1d547051ca244578aab496a36266f914cf895de3e588da6",
+    "source/economy/ActivitySample.java": "0d15e05b0faff94360585ea8ec85613f4775e01e1cb485a1bc5b784075f19b6e",
+    "source/economy/ClientMovementIntent.java": "16bb79c924f60ae10742013d030ade6fee393e2bd7b7bec3d2b0bf9e4ee970ef",
+    "source/economy/ContestRound.java": "1b17f35b6494ff184ec63fc04094a52ef9b72ab7eb7201f17101aa088279b9a4",
+    "source/economy/EconomyBridge.java": "7ae9b43d571e3a3e1baee89b483fdb7e21e20692d937ff1d622b25d258ef2191",
+    "source/economy/InputAwareActivity.java": "f76794d23f67fc2236861c84727a9d9edfab012115540b0e7bdc7e201ff49cca",
+    "source/economy/MovementIntent.java": "4b3dc1cb5e7678f3661ca49fa8a0e371dc40de5bcc3110994e2f1d26aec6a9a5",
+    "source/economy/ServerContests.java": "c481a60e8889e401920494dddffcbfd80ff3561a7daebedbc85b1b83e7ba21d2",
+    "source/gift/HolidayGift.java": "15a5c8b0e04d6a1b6d71af6d0b7fcd41a4b063920c91f7e1d7b8a924afc773f8",
+    "source/gift/HolidayGiftLootMixin.java": "2082ec203b4e914fce08f58697285b3c3bc04187b311053590701576cb9ab853",
+    "mods/frontier-holiday-gift-1.0.1.jar": "01d7848ae84257e86b809aa3929c768cc7df9216fa6a4f7a406f374e6a086dcb",
+    "mods/frontier-winter-event-1.0.3.jar": "235c17f978834a84f77ee9ba1cffdccedaefdbcef172c816f7b7628333d1cd81"
+  },
+  "backend_cutover_records": [
+    {
+      "relative": "accounts/economy.py",
+      "new_sha256": "9e8129515d59bbcedbceb1b991f7b2fe3b079c37410b1cef04bb51aba0cca5f7",
+      "old_sha256": "83dbcebb048cf7ffcb2239f31da0458fe9496cde3479fce432f7b5e9385a8b70",
+      "included_source": true
+    },
+    {
+      "relative": "accounts/wardrobe.py",
+      "new_sha256": "ea8c5a865c6aef15876d29a60bea85fee503eacbbcada0dca460c7f55459bd79",
+      "old_sha256": "32909890f0cce07296ea439f5b2656c150806d824c710082d2d065be2aafc923",
+      "included_source": true
+    },
+    {
+      "relative": "accounts/wardrobe_catalog_v2.json",
+      "new_sha256": "d99a26965daa1757efe8ea5193f07823e76dcec7d5f49e0a98bc03da18f565b5",
+      "old_sha256": null,
+      "included_source": true
+    },
+    {
+      "relative": "accounts/wardrobe_policy_2026.py",
+      "new_sha256": "b262d5f2baa55a1301efc3cc76058917e51b1d8d71121bcb01e75e5a38ae2c16",
+      "old_sha256": null,
+      "included_source": true
+    },
+    {
+      "relative": "Start-Accounts.ps1",
+      "new_sha256": "fb4adf2cf4fde47416da9a64acbf2eb86d0fa6073807c6e2ad3a6269f4c2a6d7",
+      "old_sha256": "f1d3b0fbdbef10bf4f38548e1e1aa484e15cd01cb30ae0ba61c704b5c9c2e121",
+      "included_source": false
+    },
+    {
+      "relative": "Start-Game.ps1",
+      "new_sha256": "8663fcd9009e7f6396fc685c61c4eb9a59845de9812d7fe38c7600737ba8855e",
+      "old_sha256": "662c3bb76aa56a51a6325e7efb134232a0af6b1c244efff7f9c316a327eed487",
+      "included_source": false
+    },
+    {
+      "relative": "server/mods/frontier-economy-input-1.0.2.jar",
+      "new_sha256": "aea407178a5db8e4e1d547051ca244578aab496a36266f914cf895de3e588da6",
+      "old_sha256": "87053f2a6a984584a9e4d43045ab67dc18c1e95aa71ee87d53190d8d97f143b3",
+      "included_source": true
+    }
+  ],
+  "note": "Source-only reviewed backend patches and separate server-only mods. No live DB or credentials. Start script hashes recorded but not contents (site-specific launch environment)."
+}

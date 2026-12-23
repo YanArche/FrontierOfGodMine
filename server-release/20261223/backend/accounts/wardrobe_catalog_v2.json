@@ -1,0 +1,873 @@
+{
+  "schema": "frontier.wardrobe.catalog/2",
+  "items": {
+    "hood": {
+      "slot": "hat",
+      "label": "Голубо-белая кепка",
+      "price": 10,
+      "rarity": "common",
+      "legacy": true
+    },
+    "mushroom": {
+      "slot": "hat",
+      "label": "Грибная шляпа",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": true
+    },
+    "top_hat": {
+      "slot": "hat",
+      "label": "Цилиндр",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": true
+    },
+    "reed_hat": {
+      "slot": "hat",
+      "label": "Камышовая шляпа",
+      "price": 80,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "wool_cap": {
+      "slot": "hat",
+      "label": "Ушанка трактирщика",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "carpenter_visor": {
+      "slot": "hat",
+      "label": "Козырёк плотника",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "copper_foreman": {
+      "slot": "hat",
+      "label": "Каска бригадира",
+      "price": 185,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "meteor_beret": {
+      "slot": "hat",
+      "label": "Берет метеоролога",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "trapper_hat": {
+      "slot": "hat",
+      "label": "Шапка следопыта",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "thorn_circlet": {
+      "slot": "hat",
+      "label": "Терновый венец",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "aether_coronet": {
+      "slot": "hat",
+      "label": "Диадема эфира",
+      "price": 105,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "frog_hat": {
+      "slot": "hat",
+      "label": "Капюшон квакши",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "deep_diver": {
+      "slot": "hat",
+      "label": "Водолазный шлем",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "bee_veil_hat": {
+      "slot": "hat",
+      "label": "Шляпа пасечника",
+      "price": 175,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "brass_horns": {
+      "slot": "hat",
+      "label": "Рога плавильщика",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "antenna_hat": {
+      "slot": "hat",
+      "label": "Антенны Смотрителя",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "cathedral_mitre": {
+      "slot": "hat",
+      "label": "Митра разлома",
+      "price": 90,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "obsidian_crown": {
+      "slot": "hat",
+      "label": "Корона пустоты",
+      "price": 700,
+      "rarity": "legendary",
+      "legacy": false
+    },
+    "beacon_halo": {
+      "slot": "hat",
+      "label": "Ореол маяка",
+      "price": 155,
+      "rarity": "legendary",
+      "legacy": false
+    },
+    "rooster_cap": {
+      "slot": "hat",
+      "label": "Петушиный гребень",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "cape_1": {
+      "slot": "cape",
+      "label": "Янтарный плащ",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": true
+    },
+    "cape_2": {
+      "slot": "cape",
+      "label": "Бирюзовый плащ",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": true
+    },
+    "cape_3": {
+      "slot": "cape",
+      "label": "Плащ ночного неба",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": true
+    },
+    "cape_4": {
+      "slot": "cape",
+      "label": "Алый плащ",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": true
+    },
+    "moth_wings": {
+      "slot": "cape",
+      "label": "Крылья мотылька",
+      "price": 1100,
+      "rarity": "legendary",
+      "legacy": false
+    },
+    "scrap_wings": {
+      "slot": "cape",
+      "label": "Крылья из лома",
+      "price": 850,
+      "rarity": "legendary",
+      "legacy": false
+    },
+    "paper_kite": {
+      "slot": "cape",
+      "label": "Бумажный змей",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "aether_wings": {
+      "slot": "cape",
+      "label": "Крылья эфира",
+      "price": 200,
+      "rarity": "legendary",
+      "legacy": false
+    },
+    "scavenger_pack": {
+      "slot": "cape",
+      "label": "Ранец искателя",
+      "price": 325,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "captain_cape": {
+      "slot": "cape",
+      "label": "Штормовой плащ",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "web_cloak": {
+      "slot": "cape",
+      "label": "Паутинная накидка",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "bat_membrane": {
+      "slot": "cape",
+      "label": "Крылья ночницы",
+      "price": 70,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "firefly_case": {
+      "slot": "cape",
+      "label": "Фонарь светляков",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "sun_disc": {
+      "slot": "cape",
+      "label": "Солнечный диск",
+      "price": 100,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "tattered_banner": {
+      "slot": "cape",
+      "label": "Рваный штандарт",
+      "price": 43,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "greenhouse_pack": {
+      "slot": "cape",
+      "label": "Мини-теплица",
+      "price": 400,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "glacial_spines": {
+      "slot": "cape",
+      "label": "Ледяной хребет",
+      "price": 95,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "drake_fins": {
+      "slot": "cape",
+      "label": "Гребни дракона",
+      "price": 145,
+      "rarity": "legendary",
+      "legacy": false
+    },
+    "moon_scarf": {
+      "slot": "cape",
+      "label": "Шарф лунника",
+      "price": 55,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "rift_arch": {
+      "slot": "cape",
+      "label": "Арка разлома",
+      "price": 2000,
+      "rarity": "mythic",
+      "legacy": false
+    },
+    "welders_goggles": {
+      "slot": "face",
+      "label": "Очки сварщика",
+      "price": 24,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "soot_bandana": {
+      "slot": "face",
+      "label": "Сажевый платок",
+      "price": 24,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "frost_goggles": {
+      "slot": "face",
+      "label": "Снежные очки",
+      "price": 110,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "porcelain_mask": {
+      "slot": "face",
+      "label": "Фарфоровая маска",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "beak_mask": {
+      "slot": "face",
+      "label": "Маска вороньего лекаря",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "reed_monocle": {
+      "slot": "face",
+      "label": "Монокль картографа",
+      "price": 24,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "moth_mask": {
+      "slot": "face",
+      "label": "Маска мотылька",
+      "price": 200,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "mine_respirator": {
+      "slot": "face",
+      "label": "Респиратор рудокопа",
+      "price": 125,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "sqrt_visor": {
+      "slot": "face",
+      "label": "Прицел наблюдателя",
+      "price": 24,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "rift_mask": {
+      "slot": "face",
+      "label": "Лик разлома",
+      "price": 85,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "shell_mask": {
+      "slot": "face",
+      "label": "Маска из ракушки",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "fox_mask": {
+      "slot": "face",
+      "label": "Лисья полумаска",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "mill_apron": {
+      "slot": "torso",
+      "label": "Фартук мельника",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "traveler_vest": {
+      "slot": "torso",
+      "label": "Жилет путника",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "copper_harness": {
+      "slot": "torso",
+      "label": "Медная портупея",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "harbor_coat": {
+      "slot": "torso",
+      "label": "Куртка портового",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "glassblower_apron": {
+      "slot": "torso",
+      "label": "Фартук стеклодува",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "moth_mantle": {
+      "slot": "torso",
+      "label": "Оплечье мотылька",
+      "price": 45,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "frost_quilting": {
+      "slot": "torso",
+      "label": "Стёганка Норд-Хейма",
+      "price": 40,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "rift_surcoat": {
+      "slot": "torso",
+      "label": "Табард разлома",
+      "price": 95,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "beekeeper_jacket": {
+      "slot": "torso",
+      "label": "Куртка пасечника",
+      "price": 185,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "caravan_wrap": {
+      "slot": "torso",
+      "label": "Обмотка караванщика",
+      "price": 30,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "drake_harness": {
+      "slot": "torso",
+      "label": "Подвес драконовода",
+      "price": 60,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "aether_vest": {
+      "slot": "torso",
+      "label": "Жилет эфира",
+      "price": 66,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "canvas_trousers": {
+      "slot": "legs",
+      "label": "Холщовые штаны",
+      "price": 10,
+      "rarity": "common",
+      "legacy": false
+    },
+    "sawdust_pants": {
+      "slot": "legs",
+      "label": "Штаны плотника",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "copper_kneepads": {
+      "slot": "legs",
+      "label": "Медные наколенники",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "harbor_breeches": {
+      "slot": "legs",
+      "label": "Портовые бриджи",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "dune_wraps": {
+      "slot": "legs",
+      "label": "Обмотки перекати-поля",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "moth_trousers": {
+      "slot": "legs",
+      "label": "Штаны ночного мотылька",
+      "price": 45,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "frost_leggings": {
+      "slot": "legs",
+      "label": "Тепловые поножи",
+      "price": 85,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "rift_greaves": {
+      "slot": "legs",
+      "label": "Поножи разлома",
+      "price": 75,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "fisher_waders": {
+      "slot": "legs",
+      "label": "Заброды рыбака",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "caravan_chaps": {
+      "slot": "legs",
+      "label": "Краги караванщика",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "stilt_straps": {
+      "slot": "legs",
+      "label": "Ремни ходулиста",
+      "price": 23,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "aether_trousers": {
+      "slot": "legs",
+      "label": "Брюки небесного курьера",
+      "price": 66,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "felt_shoes": {
+      "slot": "feet",
+      "label": "Валенки путника",
+      "price": 10,
+      "rarity": "common",
+      "legacy": false
+    },
+    "sabot": {
+      "slot": "feet",
+      "label": "Сабо мельника",
+      "price": 15,
+      "rarity": "common",
+      "legacy": false
+    },
+    "harbor_boots": {
+      "slot": "feet",
+      "label": "Сапоги портового",
+      "price": 50,
+      "rarity": "common",
+      "legacy": false
+    },
+    "climber_boots": {
+      "slot": "feet",
+      "label": "Ботинки скалолаза",
+      "price": 15,
+      "rarity": "common",
+      "legacy": false
+    },
+    "leather_shoes": {
+      "slot": "feet",
+      "label": "Туфли трактирщика",
+      "price": 15,
+      "rarity": "common",
+      "legacy": false
+    },
+    "rope_sandals": {
+      "slot": "feet",
+      "label": "Сандалии лодочника",
+      "price": 15,
+      "rarity": "common",
+      "legacy": false
+    },
+    "moth_slippers": {
+      "slot": "feet",
+      "label": "Тапочки мотылька",
+      "price": 45,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "drake_sabatons": {
+      "slot": "feet",
+      "label": "Сапоги с чешуёй",
+      "price": 60,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "aether_spats": {
+      "slot": "feet",
+      "label": "Гетры эфира",
+      "price": 66,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "rift_sabatons": {
+      "slot": "feet",
+      "label": "Башмаки разлома",
+      "price": 75,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "rope_gloves": {
+      "slot": "hands",
+      "label": "Перчатки канатчика",
+      "price": 10,
+      "rarity": "common",
+      "legacy": false
+    },
+    "carpenter_cuffs": {
+      "slot": "hands",
+      "label": "Манжеты плотника",
+      "price": 16,
+      "rarity": "common",
+      "legacy": false
+    },
+    "miners_bracers": {
+      "slot": "hands",
+      "label": "Наручи рудокопа",
+      "price": 16,
+      "rarity": "common",
+      "legacy": false
+    },
+    "brass_gloves": {
+      "slot": "hands",
+      "label": "Медные перчатки",
+      "price": 16,
+      "rarity": "common",
+      "legacy": false
+    },
+    "glass_gloves": {
+      "slot": "hands",
+      "label": "Перчатки стеклодува",
+      "price": 16,
+      "rarity": "common",
+      "legacy": false
+    },
+    "beekeeper_gloves": {
+      "slot": "hands",
+      "label": "Перчатки пасечника",
+      "price": 45,
+      "rarity": "common",
+      "legacy": false
+    },
+    "storm_bracers": {
+      "slot": "hands",
+      "label": "Наручи штурмана",
+      "price": 16,
+      "rarity": "common",
+      "legacy": false
+    },
+    "frost_mittens": {
+      "slot": "hands",
+      "label": "Рукавицы Норд-Хейма",
+      "price": 90,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "moth_gloves": {
+      "slot": "hands",
+      "label": "Перчатки мотылька",
+      "price": 45,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "rift_bracers": {
+      "slot": "hands",
+      "label": "Наручи разлома",
+      "price": 235,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "amethyst": {
+      "slot": "accessory",
+      "label": "Аметистовая брошь",
+      "price": 0,
+      "rarity": "free",
+      "legacy": true
+    },
+    "copper": {
+      "slot": "accessory",
+      "label": "Медная брошь",
+      "price": 0,
+      "rarity": "free",
+      "legacy": true
+    },
+    "wheat_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Колос»",
+      "price": 25,
+      "rarity": "common",
+      "legacy": false
+    },
+    "anchor_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Якорь»",
+      "price": 35,
+      "rarity": "common",
+      "legacy": false
+    },
+    "moth_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Мотылёк»",
+      "price": 45,
+      "rarity": "common",
+      "legacy": false
+    },
+    "fox_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Лиса»",
+      "price": 0,
+      "rarity": "free",
+      "legacy": false
+    },
+    "pick_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Кирка»",
+      "price": 35,
+      "rarity": "common",
+      "legacy": false
+    },
+    "cog_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Шестерня»",
+      "price": 0,
+      "rarity": "free",
+      "legacy": false
+    },
+    "moon_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Полумесяц»",
+      "price": 0,
+      "rarity": "free",
+      "legacy": false
+    },
+    "far_beacon_pin": {
+      "slot": "accessory",
+      "label": "Брошь «Маяк»",
+      "price": 0,
+      "rarity": "free",
+      "legacy": false
+    },
+    "pathfinder": {
+      "slot": "title",
+      "label": "Следопыт",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": true
+    },
+    "mechanic": {
+      "slot": "title",
+      "label": "Механик",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": true
+    },
+    "keeper": {
+      "slot": "title",
+      "label": "Хранитель",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": true
+    },
+    "angler": {
+      "slot": "title",
+      "label": "Рыбак",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": true
+    },
+    "farmer": {
+      "slot": "title",
+      "label": "Земледелец",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": true
+    },
+    "wanderer": {
+      "slot": "title",
+      "label": "Странник",
+      "price": 10,
+      "rarity": "common",
+      "legacy": true
+    },
+    "mothkeeper": {
+      "slot": "title",
+      "label": "Сторож мотыльков",
+      "price": 45,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "wind_scribe": {
+      "slot": "title",
+      "label": "Писарь ветра",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "copper_hand": {
+      "slot": "title",
+      "label": "Медная рука",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "king_of_roof": {
+      "slot": "title",
+      "label": "Последний на крыше",
+      "price": 70,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "storm_guide": {
+      "slot": "title",
+      "label": "Свой среди штормов",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "drake_warden": {
+      "slot": "title",
+      "label": "Пастух драконов",
+      "price": 60,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "aether_courier": {
+      "slot": "title",
+      "label": "Курьер эфира",
+      "price": 95,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "rift_keeper": {
+      "slot": "title",
+      "label": "Смотритель разлома",
+      "price": 110,
+      "rarity": "epic",
+      "legacy": false
+    },
+    "light_in_mine": {
+      "slot": "title",
+      "label": "Огонёк под горой",
+      "price": 27,
+      "rarity": "uncommon",
+      "legacy": false
+    },
+    "biscuit_keeper": {
+      "slot": "title",
+      "label": "Хранитель печенья",
+      "price": 42,
+      "rarity": "rare",
+      "legacy": false
+    },
+    "bone_wings": {
+      "slot": "cape",
+      "label": "Костяные крылья",
+      "price": 1750,
+      "rarity": "mythic",
+      "legacy": false
+    },
+    "copper_elytra": {
+      "slot": "cape",
+      "label": "Медные сетчатые элитры",
+      "price": 1750,
+      "rarity": "mythic",
+      "legacy": false
+    }
+  }
+}
